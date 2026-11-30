@@ -1,0 +1,16 @@
+Original assets in this repository (the characters, backgrounds, props, templates'
+artwork and procedurally generated audio authored for ideareel under
+packages/catalog/assets and packages/renderer) are dedicated to the public domain
+under CC0 1.0 Universal:
+
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+To the extent possible under law, the ideareel authors have waived all copyright and
+related or neighboring rights to these original assets.
+
+This dedication does NOT cover third-party material. Third-party assets (for example
+icons from Lucide, fonts under the SIL Open Font License) keep their own licenses;
+see THIRD_PARTY_LICENSES.md (generated from the catalog manifests).
+
+Remotion is a separate, source-available dependency with its own license terms that
+apply to anyone running this project; see README.md.

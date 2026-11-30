@@ -1,0 +1,10 @@
+{
+  "name": "@ideareel/catalog",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Node-safe catalog data: manifests, tokens, slot specs, license enforcement, generated ids/menu/digest (no React)",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

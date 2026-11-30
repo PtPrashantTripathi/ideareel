@@ -1,0 +1,28 @@
+# dependencies and local stores
+node_modules/
+.pnpm-store/
+.pnpm-cache/
+# This project COMMITS its lockfile (exact pins + reproducible installs), even where a global gitignore ignores it.
+!pnpm-lock.yaml
+
+# generated / local state (see docs/ARCHITECTURE.md)
+.ideareel/
+videos/
+packages/*/generated/
+coverage/
+dist/
+
+# secrets: never commit. .env.example documents the names with empty values.
+.env
+.env.*
+!.env.example
+
+# heavy intermediates and user-supplied assets
+*.f32
+*.wav
+!fixtures/**/*.wav
+user-assets/
+
+# os / editor noise
+.DS_Store
+*.log

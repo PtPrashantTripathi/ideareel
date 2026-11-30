@@ -1,0 +1,22 @@
+{
+  "llm": {
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "maxCostUsd": 5,
+    "confirmAboveUsd": 1.5,
+    "concurrency": 3,
+    "fallbacks": "off"
+  },
+  "voice": {
+    "engine": "say",
+    "device": "auto"
+  },
+  "render": {
+    "final": { "crf": 18, "preset": "medium", "imageFormat": "jpeg", "jpegQuality": 95 },
+    "draft": { "scale": 0.5, "hardwareAcceleration": "if-possible", "videoBitrate": "6M" },
+    "concurrency": "auto",
+    "browserExecutable": null
+  },
+  "captions": { "burnIn": true, "style": "plate", "softSubs": false },
+  "duration": { "minS": 60, "maxS": 180, "defaultS": 90, "tolerance": 0.15 }
+}

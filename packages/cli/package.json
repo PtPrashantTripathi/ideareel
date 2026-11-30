@@ -1,0 +1,19 @@
+{
+  "name": "@ideareel/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The ideareel command line: make/plan/validate/voice/compile/preview/check/render/qa/doctor/setup/assets/web",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ideareel/audio": "workspace:*",
+    "@ideareel/catalog": "workspace:*",
+    "@ideareel/compiler": "workspace:*",
+    "@ideareel/contracts": "workspace:*",
+    "@ideareel/planner": "workspace:*",
+    "commander": "15.1.0",
+    "zod": "4.6.7"
+  }
+}

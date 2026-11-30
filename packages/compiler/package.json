@@ -1,0 +1,10 @@
+{
+  "name": "@ideareel/compiler",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure timeline compiler: Storyboard + utterance facts -> ResolvedTimeline (integer frames, no IO)",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@ideareel/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The two renderer-agnostic JSON contracts (Storyboard, ResolvedTimeline) plus anchor, hash and frame helpers",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

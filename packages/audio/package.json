@@ -1,0 +1,10 @@
+{
+  "name": "@ideareel/audio",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TTS engines (kokoro/say/fake), text prep, PCM, mixing and mastering, SRT/VTT",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

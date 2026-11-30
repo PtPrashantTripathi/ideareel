@@ -1,0 +1,30 @@
+{
+  "name": "ideareel",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Idea -> 60-180 s 2D animated video generator (narrated explainers and character cartoons)",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "ideareel": "node packages/cli/src/bin.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run --project unit",
+    "test:render": "vitest run --project render",
+    "test:live": "IDEAREEL_LIVE=1 vitest run --project live",
+    "catalog:build": "node packages/catalog/scripts/build-catalog.ts",
+    "verify": "pnpm catalog:build && pnpm typecheck && pnpm lint && pnpm test && node tools/check-large-files.ts",
+    "spike:mix": "node spikes/sp3-mix/run.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "fast-check": "4.11.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

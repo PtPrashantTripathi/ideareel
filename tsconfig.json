@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/test/**/*.ts",
+    "packages/*/scripts/**/*.ts",
+    "tools/**/*.ts",
+    "spikes/**/*.ts",
+    "vitest.config.ts"
+  ],
+  "exclude": ["node_modules", "**/generated/**"]
+}
