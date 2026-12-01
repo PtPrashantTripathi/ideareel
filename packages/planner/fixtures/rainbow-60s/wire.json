@@ -1,0 +1,456 @@
+{
+  "idea": "how rainbows form",
+  "ask": "about 60 seconds",
+  "seconds": 60,
+  "script": {
+    "title": "How Rainbows Form",
+    "logline": "Why every rainbow is the same arc of light.",
+    "style": "explainer",
+    "music_mood": "calm",
+    "palette": "pal.paper",
+    "cast": [
+      {
+        "id": "narr",
+        "name": "Narrator",
+        "role": "narrator",
+        "char": "none",
+        "variant": "default",
+        "voice": "voice.narrator_f"
+      }
+    ],
+    "scenes": [
+      {
+        "kind": "hook",
+        "takeaway": "A rainbow is sunlight split by raindrops.",
+        "bg": "bg.paper",
+        "energy": "mid",
+        "lead_template": "tpl.title",
+        "transition_in": "tr.cut",
+        "word_target": 16,
+        "visual_idea": "tpl.title with the key phrase on screen.",
+        "lines": [
+          {
+            "speaker": "narr",
+            "text": "Why does a rainbow only appear when it rains?",
+            "pause_after_ms": 500
+          },
+          {
+            "speaker": "narr",
+            "text": "The secret hides inside every single raindrop.",
+            "pause_after_ms": 800
+          }
+        ]
+      },
+      {
+        "kind": "explain",
+        "takeaway": "Sunlight looks white but hides every color.",
+        "bg": "bg.grid",
+        "energy": "mid",
+        "lead_template": "tpl.callout",
+        "transition_in": "tr.fade",
+        "word_target": 20,
+        "visual_idea": "tpl.callout with the key phrase on screen.",
+        "lines": [
+          {
+            "speaker": "narr",
+            "text": "Sunlight looks plain white, but it is a mix of every color.",
+            "pause_after_ms": 250
+          },
+          {
+            "speaker": "narr",
+            "text": "Each color bends by a slightly different amount.",
+            "pause_after_ms": 800
+          }
+        ]
+      },
+      {
+        "kind": "data",
+        "takeaway": "The rainbow angle is always about forty two degrees.",
+        "bg": "bg.whiteboard",
+        "energy": "mid",
+        "lead_template": "tpl.big_number",
+        "transition_in": "tr.cut",
+        "word_target": 20,
+        "visual_idea": "tpl.big_number with the key phrase on screen.",
+        "lines": [
+          {
+            "speaker": "narr",
+            "text": "A rainbow sits forty two degrees from the sun's shadow.",
+            "pause_after_ms": 250
+          },
+          {
+            "speaker": "narr",
+            "text": "That fixed angle is why you never reach its end.",
+            "pause_after_ms": 800
+          }
+        ]
+      },
+      {
+        "kind": "explain",
+        "takeaway": "Light bends in, bounces once and bends out.",
+        "bg": "bg.abstract",
+        "energy": "high",
+        "lead_template": "tpl.bullets",
+        "transition_in": "tr.fade",
+        "word_target": 22,
+        "visual_idea": "tpl.bullets with the key phrase on screen.",
+        "lines": [
+          {
+            "speaker": "narr",
+            "text": "Light bends as it enters the drop.",
+            "pause_after_ms": 250
+          },
+          {
+            "speaker": "narr",
+            "text": "Then it bounces off the back wall.",
+            "pause_after_ms": 250
+          },
+          {
+            "speaker": "narr",
+            "text": "Finally it bends again on the way out.",
+            "pause_after_ms": 800
+          }
+        ]
+      },
+      {
+        "kind": "recap",
+        "takeaway": "Millions of drops make one bright arc.",
+        "bg": "bg.grid",
+        "energy": "low",
+        "lead_template": "tpl.quote",
+        "transition_in": "tr.cut",
+        "word_target": 20,
+        "visual_idea": "tpl.quote with the key phrase on screen.",
+        "lines": [
+          {
+            "speaker": "narr",
+            "text": "Every drop sends its colors to a different place in the sky.",
+            "pause_after_ms": 250
+          },
+          {
+            "speaker": "narr",
+            "text": "Millions of drops together paint the whole arc.",
+            "pause_after_ms": 800
+          }
+        ]
+      },
+      {
+        "kind": "outro",
+        "takeaway": "Next time it rains, look away from the sun.",
+        "bg": "bg.paper",
+        "energy": "low",
+        "lead_template": "tpl.outro",
+        "transition_in": "tr.fade",
+        "word_target": 14,
+        "visual_idea": "tpl.outro with the key phrase on screen.",
+        "lines": [
+          {
+            "speaker": "narr",
+            "text": "Next time it rains, look away from the sun.",
+            "pause_after_ms": 500
+          },
+          {
+            "speaker": "narr",
+            "text": "Your own rainbow is waiting.",
+            "pause_after_ms": 0
+          }
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "shots": [
+        {
+          "layout": {
+            "template": "tpl.title",
+            "slots": {
+              "title": "How Rainbows Form",
+              "subtitle": "Sunlight, rain and a little geometry"
+            }
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "speaker": "narr",
+              "text": "{#a1}Why does a rainbow only appear when it rains?",
+              "pause_after_ms": 500
+            },
+            {
+              "speaker": "narr",
+              "text": "The secret hides inside {#a2}every single raindrop.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "emphasize",
+              "target": "title",
+              "style": "pulse"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "subtitle"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "shots": [
+        {
+          "layout": {
+            "template": "tpl.callout",
+            "slots": {
+              "kicker": "Key idea",
+              "headline": "White light hides every color",
+              "body": "Each color bends by a slightly different amount."
+            }
+          },
+          "camera": {
+            "move": "cam.drift",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "speaker": "narr",
+              "text": "Sunlight looks plain {#a1}white, but it is a mix of every color.",
+              "pause_after_ms": 250
+            },
+            {
+              "speaker": "narr",
+              "text": "Each color {#a2}bends by a slightly different amount.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "headline"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "body"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "shots": [
+        {
+          "layout": {
+            "template": "tpl.big_number",
+            "slots": {
+              "value": "42",
+              "label": "degrees from the sun",
+              "context": "The same angle for every rainbow"
+            }
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "speaker": "narr",
+              "text": "A rainbow sits {#a1}forty two degrees from the sun's shadow.",
+              "pause_after_ms": 250
+            },
+            {
+              "speaker": "narr",
+              "text": "That {#a2}fixed angle is why you never reach its end.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "value"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "label"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "shots": [
+        {
+          "layout": {
+            "template": "tpl.bullets",
+            "slots": {
+              "title": "Inside a raindrop",
+              "items": [
+                {
+                  "text": "Light bends as it enters",
+                  "icon": "icon.lucide.sun"
+                },
+                {
+                  "text": "It bounces off the back",
+                  "icon": "icon.lucide.droplets"
+                },
+                {
+                  "text": "It bends again on the way out",
+                  "icon": "icon.lucide.arrow_right"
+                }
+              ]
+            }
+          },
+          "camera": {
+            "move": "cam.drift",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "speaker": "narr",
+              "text": "Light {#a1}bends as it enters the drop.",
+              "pause_after_ms": 250
+            },
+            {
+              "speaker": "narr",
+              "text": "Then it {#a2}bounces off the back wall.",
+              "pause_after_ms": 250
+            },
+            {
+              "speaker": "narr",
+              "text": "Finally it {#a3}bends again on the way out.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item1"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item2"
+            },
+            {
+              "at": "a3",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item3"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "shots": [
+        {
+          "layout": {
+            "template": "tpl.quote",
+            "slots": {
+              "quote": "Millions of drops, one bright arc.",
+              "attribution": "Sunlight and rain"
+            }
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "speaker": "narr",
+              "text": "Every drop sends its colors to a different {#a1}place in the sky.",
+              "pause_after_ms": 250
+            },
+            {
+              "speaker": "narr",
+              "text": "{#a2}Millions of drops together paint the whole arc.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "quote"
+            },
+            {
+              "at": "a2",
+              "sync": "on",
+              "act": "emphasize",
+              "target": "quote",
+              "style": "highlight"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "shots": [
+        {
+          "layout": {
+            "template": "tpl.outro",
+            "slots": {
+              "headline": "Look away from the sun",
+              "sub": "Your rainbow is waiting",
+              "cta": "Follow for more"
+            }
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "speaker": "narr",
+              "text": "Next time it rains, {#a1}look away from the sun.",
+              "pause_after_ms": 500
+            },
+            {
+              "speaker": "narr",
+              "text": "Your own {#a2}rainbow is waiting.",
+              "pause_after_ms": 0
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "sub"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "cta"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    }
+  ]
+}

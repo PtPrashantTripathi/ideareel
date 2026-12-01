@@ -1,0 +1,82 @@
+CATALOG DIGEST v1
+Use only the ids listed here, spelled exactly (lowercase). Slot notation: key:tN = text of at most N characters; "?" = optional (use "" to leave it empty); key:A-BxL(tN+icon) = A to B items, each text at most N characters, each with an icon.
+
+## TEMPLATES (id | family | guidance | slots | beat targets)
+tpl.big_number | explainer | use: a single striking number, percentage, price, date or quantity is the point of the scene; avoid: several numbers have to be compared (use bullets) or there is no figure; not within 2 scenes of itself | slots value:t8 label:t40 context:t70? | beats value, label, context
+tpl.bullets | explainer | use: listing 2-5 parallel points, features, steps or causes; avoid: a single big idea, a number, or a comparison of two sides; not within 1 scene of itself | slots title:t40 items:2-5x(t60+icon) | beats title, item1..item5
+tpl.callout | explainer | use: one key idea, a myth versus fact, a warning, a tip or a takeaway should stand out from the rest of the video; avoid: listing several parallel points (use bullets) or showing a single number (use big_number); not within 2 scenes of itself | slots kicker:t24? headline:t44 body:t130? | beats kicker, headline, body
+tpl.outro | explainer | use: the last scene of a video; avoid: anywhere except the end; once per video | slots headline:t50 sub:t60? cta:t30? | beats headline, sub, cta
+tpl.quote | explainer | use: a principle, a famous saying, a rule of thumb or a definition deserves to be read in full; avoid: the sentence is long, technical or needs several parts (use bullets or a callout); not within 3 scenes of itself | slots quote:t130 attribution:t48? | beats quote, attribution
+tpl.title | explainer | use: the first scene of a video, or a chapter heading; avoid: the middle of an explanation that needs detail or numbers; once per video | slots title:t40 subtitle:t80? | beats title, subtitle
+
+## BACKGROUNDS
+bg.abstract | Soft overlapping circles in the palette colours drifting slowly. Good for hooks, big ideas and conclusions.
+bg.grid | Paper with a soft graph-paper grid. Good for technical, data or how-it-works topics.
+bg.paper | Warm off-white paper with a faint texture. Safe default for any explainer.
+bg.whiteboard | A clean whiteboard in a thin frame with faint marker smudges. Good for teaching, definitions and step-by-step scenes.
+
+## TRANSITIONS (between scenes only; at most two kinds besides tr.cut)
+tr.cut | Instant hard cut. Default between scenes; use for fast pacing or an abrupt topic change.
+tr.fade | Soft cross-fade of about a third of a second. Use between related scenes or when time passes.
+
+## CAMERA MOVES
+cam.drift | Barely perceptible slow push-in (about 3% over the shot) so the frame never feels frozen.
+cam.hold | Locked-off frame, no movement.
+
+## ICONS
+icon.lucide.arrow_right | direction, movement, horizontal
+icon.lucide.book_open | reading, paperback, booklet
+icon.lucide.brain | medical, mind, mental
+icon.lucide.building_2
+icon.lucide.calendar | day, date, month
+icon.lucide.circle_check | checkmark, done, completed
+icon.lucide.clock | time, hour, minute
+icon.lucide.cloud | weather
+icon.lucide.droplets | water, weather, liquid
+icon.lucide.file_text | document, text, typography
+icon.lucide.gavel | justice, law, court
+icon.lucide.globe | world, browser, language
+icon.lucide.heart | favorite, favourite, like
+icon.lucide.landmark | bank, building, capitol
+icon.lucide.lightbulb | idea, bright, lights
+icon.lucide.message_circle | comment, chat, conversation
+icon.lucide.rocket | release, boost, launch
+icon.lucide.scale | balance, legal, license
+icon.lucide.search | magnifier, scan, scanning
+icon.lucide.settings | cog, cogwheel, gear
+icon.lucide.shield_check | shield, privacy, safeguard
+icon.lucide.star | starred, featured, favorite
+icon.lucide.sun | brightness, weather, light
+icon.lucide.target | logo, bullseye, deadline
+icon.lucide.trending_up | diagram, graph, visualization
+icon.lucide.users | user, people, identity
+icon.lucide.vote | poll, ballot, political
+icon.lucide.zap | flash, camera, lightning
+
+## SFX
+sfx.ding | Bright single bell ding. Use to mark a key point or a correct answer.
+sfx.pop | Short soft pop. Default for an item appearing.
+sfx.whoosh | Quick airy whoosh. Use for movement and scene changes.
+
+## VOICES
+voice.narrator_f | narrator, female, warm, clear
+voice.narrator_m | narrator, male, steady, calm
+
+## CHARACTERS
+none in this catalog: every cast member uses char "none" (voice only)
+
+## MUSIC MOODS
+calm, curious, dramatic, playful, upbeat
+
+## PALETTES
+pal.midnight, pal.paper, pal.pop
+
+## SHARED
+scene kinds: hook, explain, data, story, dialogue, recap, outro
+energy: low, mid, high
+pause_after_ms: 0, 250, 500, 800, 1200
+hold_ms: 0, 1000, 2000, 3000
+anchors: a1..a8 are inline markers {#a1} written immediately before the word a visual hits; start and end are the shot edges
+sync: lead, on, after (lead: settled when the word starts; on: begins at the word; after: begins when the word ends)
+beat acts: reveal(target); emphasize(target, style pulse|underline|highlight|shake); sfx(ref); camera(move, focus)
+camera focus: full, or a beat target of the layout
