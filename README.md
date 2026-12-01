@@ -5,8 +5,8 @@ Claude writes the script and storyboard from a catalog of prebuilt things (chara
 props, scene templates, transitions, music and SFX); a deterministic pipeline turns that plus a free
 local voice into video. Narrated explainers and character cartoons share one scene format.
 
-> **Status: M1 (walking skeleton).** A hand-written storyboard already becomes two finished videos (16:9 and 9:16) with captions, a
-> mastered audio track and QA gates. The Claude planner (`make "<idea>"`), the web page and the real voice are the next milestones;
+> **Status: M2 (planner + web page, tested offline).** A storyboard, hand-written or planned by Claude from an idea, becomes two finished videos (16:9 and 9:16)
+> with captions, a mastered audio track and QA gates, from the CLI or the local page. The live Claude path has not been run against the real API yet; the real voice is next;
 > see `docs/DECISIONS.md` for the plan and `docs/SPIKES.md` for the measured numbers.
 
 ```
@@ -36,8 +36,13 @@ pnpm ideareel render -p demo --allow-dev-voice
 Every command is documented in `docs/CLI.md`. Edit `videos/<date>-demo/storyboard.json`, re-run `voice`, `compile`, `render`:
 only the lines you changed are re-synthesized.
 
-Planned: `pnpm ideareel make "how a bill becomes law" --seconds 90 --formats both` and `pnpm ideareel web`
-(a small local page with a prompt box, progress, review and player).
+From an idea (needs `ANTHROPIC_API_KEY` in `.env`: `cp env.example .env`, then add your key; or add `--llm mock` to try the flow without a key):
+
+```bash
+pnpm ideareel make "how a bill becomes law" --seconds 90 --engine say      # script, scenes, voice, timeline; stops for review
+pnpm ideareel render -p how-a-bill-becomes-law --allow-dev-voice           # the two MP4s
+pnpm ideareel web                                                          # the same thing as a small local page (prints a private link)
+```
 
 Requirements: macOS on Apple Silicon, Node >= 24 (see `.nvmrc`), pnpm 12, ffmpeg. Later milestones add
 Python 3.12 (Kokoro voice worker, `ideareel setup voice`) and an `ANTHROPIC_API_KEY` (`cp env.example .env`).

@@ -92,6 +92,23 @@ export function createProject(repoRoot: string, slug: string, storyboardFile: st
   return paths;
 }
 
+/** Create videos/<date>-<slug>/ with no storyboard yet (the planner writes it). A taken name gets -2, -3 ... so `make` never refuses on a repeated idea. */
+export function createEmptyProject(repoRoot: string, slug: string, source: string, now = new Date()): ProjectPaths {
+  const clean = slugify(slug) || 'video';
+  let root = path.join(projectsDir(repoRoot), `${dateStamp(now)}-${clean}`);
+  for (let n = 2; existsSync(root); n++) root = path.join(projectsDir(repoRoot), `${dateStamp(now)}-${clean.slice(0, 44)}-${n}`);
+  mkdirSync(root, { recursive: true });
+  const paths = pathsFor(root);
+  const meta: ProjectMeta = { schema: 'ideareel.project/1', slug: path.basename(root).replace(/^\d{8}-/, ''), createdAt: now.toISOString(), source };
+  writeJsonAtomic(paths.projectJson, meta);
+  return paths;
+}
+
+/** A short file-system-safe name from the first words of an idea. */
+export function slugFromIdea(idea: string): string {
+  return slugify(idea.split(/\s+/).slice(0, 6).join(' '));
+}
+
 export function readJson<T>(file: string): T {
   if (!existsSync(file)) throw new Error(`missing ${file}`);
   return JSON.parse(readFileSync(file, 'utf8')) as T;

@@ -1,14 +1,29 @@
 import { parseFormats } from '@ideareel/contracts';
+import type { StyleName } from '@ideareel/planner';
 import type { Command } from 'commander';
 import { makeContext } from '../context.ts';
 import { resolveProject } from '../project.ts';
+import { LLM_MODES, type LlmMode } from '../llm.ts';
+import { CliError, EXIT } from '../errors.ts';
+import { runMake, runPlan } from './plan.ts';
 import { runNew, runStatus, runValidate } from './project-commands.ts';
+import { runWeb } from './web.ts';
 import { runSetupBrowser } from './setup.ts';
 import { ENGINE_IDS, runCheck, runCompile, runQaCommand, runRender, runVoice } from './stages.ts';
 
 interface Common {
   project?: string;
   json?: boolean;
+}
+interface PlanOpts extends Common {
+  seconds?: string;
+  style?: string;
+  slug?: string;
+  llm?: string;
+  model?: string;
+  maxCost?: string;
+  yes?: boolean;
+  stopAfter?: string;
 }
 interface WithFormats extends Common {
   formats?: string;
@@ -17,6 +32,32 @@ interface WithFormats extends Common {
 /** Wire every pipeline command into the program. Planner commands (make, plan) and the web page are added as their packages land. */
 export function registerCommands(program: Command): void {
   const withProject = (cmd: Command): Command => cmd.option('-p, --project <slug|path>', 'project slug or directory (default: the most recent project)').option('--json', 'machine-readable JSON-lines output');
+  const llmMode = (value: string | undefined): LlmMode => {
+    const mode = value ?? process.env.IDEAREEL_LLM ?? 'live';
+    if (!(LLM_MODES as readonly string[]).includes(mode)) throw new CliError(`--llm must be one of ${LLM_MODES.join(', ')} (got "${mode}")`, EXIT.environment);
+    return mode as LlmMode;
+  };
+  const seconds = (value: string | undefined): number | undefined => {
+    if (value === undefined) return undefined;
+    const n = Number(value);
+    if (!Number.isFinite(n) || n <= 0) throw new CliError(`--seconds must be a positive number (got "${value}")`, EXIT.environment);
+    return n;
+  };
+  const style = (value: string | undefined): StyleName | undefined => {
+    if (value === undefined) return undefined;
+    if (value !== 'explainer' && value !== 'cartoon' && value !== 'mixed') throw new CliError(`--style must be explainer, cartoon or mixed (got "${value}")`, EXIT.environment);
+    return value;
+  };
+  const withIdea = (cmd: Command): Command =>
+    cmd
+      .option('--seconds <n>', 'target length in seconds (60-180); beats any length in your words')
+      .option('--style <s>', 'explainer | cartoon | mixed')
+      .option('--slug <name>', 'project name (default: from the idea)')
+      .option('--llm <mode>', 'live | replay | mock (default: live, or $IDEAREEL_LLM)')
+      .option('--model <id>', 'model id (default: ideareel.config.json)')
+      .option('--max-cost <usd>', 'stop before spending more than this')
+      .option('--yes', 'approve the spend confirmation')
+      .option('--json', 'machine-readable JSON-lines output');
   const withFormats = (cmd: Command): Command => withProject(cmd).option('--formats <list>', 'both | 16:9 | 9:16 | a comma list', 'both');
 
   program
@@ -71,6 +112,33 @@ export function registerCommands(program: Command): void {
     .action((opts: WithFormats & { allowDevVoice?: boolean }) => {
       const ctx = makeContext(opts);
       runQaCommand(ctx, resolveProject(ctx.repoRoot, opts.project), { formats: parseFormats(opts.formats ?? 'both'), allowDevVoice: opts.allowDevVoice === true });
+    });
+
+  withIdea(program.command('plan <idea>').description('Write the script and the scenes for an idea (storyboard.json + storyboard.md); no voice, no video'))
+    .option('--stop-after <stage>', 'script | stage')
+    .action(async (idea: string, opts: PlanOpts) => {
+      const ctx = makeContext(opts);
+      await runPlan(ctx, { idea, seconds: seconds(opts.seconds), style: style(opts.style), slug: opts.slug, llm: llmMode(opts.llm), model: opts.model, maxCost: opts.maxCost === undefined ? undefined : Number(opts.maxCost), yes: opts.yes === true, stopAfter: opts.stopAfter === 'script' || opts.stopAfter === 'stage' ? opts.stopAfter : undefined });
+    });
+
+  withIdea(program.command('make <idea>').description('Idea to reviewed video: plan, voice, timeline, length fit; stops at the review gate unless --render'))
+    .option('--formats <list>', 'both | 16:9 | 9:16 | a comma list', 'both')
+    .option('--engine <id>', 'voice engine: say | kokoro')
+    .option('--render', 'continue through render after the review gate')
+    .option('--allow-dev-voice', 'let a development voice pass the dev-voice gate when rendering')
+    .action(async (idea: string, opts: PlanOpts & { formats: string; engine?: string; render?: boolean; allowDevVoice?: boolean }) => {
+      const ctx = makeContext(opts);
+      await runMake(ctx, { idea, seconds: seconds(opts.seconds), style: style(opts.style), slug: opts.slug, llm: llmMode(opts.llm), model: opts.model, maxCost: opts.maxCost === undefined ? undefined : Number(opts.maxCost), yes: opts.yes === true, formats: opts.formats, engine: opts.engine, render: opts.render === true, allowDevVoice: opts.allowDevVoice === true });
+    });
+
+  program
+    .command('web')
+    .description('Start the local web page (127.0.0.1 only; open the private link it prints)')
+    .option('--port <n>', 'port (default: any free port)')
+    .option('--llm <mode>', 'live | replay | mock (mock = demo mode without an API key)')
+    .action(async (opts: { port?: string; llm?: string }) => {
+      const ctx = makeContext({});
+      await runWeb(ctx, { port: opts.port === undefined ? undefined : Number(opts.port), llm: llmMode(opts.llm) });
     });
 
   const setup = program.command('setup').description('One-time installs. Each one prints what it will download, how big it is and where it goes, then asks first');

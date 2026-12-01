@@ -118,6 +118,18 @@ What the two build agents changed relative to `docs/design/` (all accepted):
 - **Golden fixture length.** 247 words give 86.2 s with `say` (3.4 words/s) and fake facts give 92 s; Kokoro is slower (about 2.7 words/s), so expect about 105 s and
   re-baseline the fixture and the compiler snapshot in M3.
 
+## M2 notes (2026-12-01)
+
+- **Planner** = deterministic core (briefs, word budgets, wire schemas generated from the catalog, digest, parsing, validators L5-L8, autofix, assembly, storyboard.md) + model layer
+  (`LlmClient` live/replay/scripted/mock, cost cap, scoped repair, revise/restage/refit). Everything is tested offline; the live client is verified against the real SDK typings and a fake
+  transport, NOT against the API. `@anthropic-ai/sdk` 1.14.0 is installed (owner approved). Verified from the docs: `output_config.format`, `output_config.effort`, 1h cache breakpoints before 5m,
+  512-token minimum, fallback beta header, pricing.
+- **Variety rules scale with the catalog**; the hand-written explainer golden (4 bullets scenes in a row, long single shots) predates them and is validated against an "era view" of the catalog.
+  `fixtures/demo` is a planner-compliant sample that `--llm mock` plays back.
+- **Web page** = pure router + thin node:http adapter; token cookie, Host/Origin checks, content-type for writes, real-path containment, command whitelist (argv only). Checked by hand: 401/403/302 with curl,
+  and the page driving make (demo) -> review -> edit one line (voice synthesized 1, cached 18) -> render -> players.
+- **Not done yet**: `doctor --llm/--schema`, `validate` with planner layers + storyboard.md, `preview`/Studio, the M1 audit workflow (stopped by the restart; resumable), first live run (needs the owner's key and go-ahead).
+
 ## Verification debt (claims the integrator flagged; each is owned by a spike)
 
 | Claim | Owner |

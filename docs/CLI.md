@@ -7,6 +7,19 @@ pnpm ideareel <command> [options]       # Node runs the TypeScript directly; the
 Every command that works on a video takes `-p, --project <slug|path>` (default: the most recently modified project) and `--json`
 (machine-readable JSON-lines events on stdout instead of human text; the web page uses this).
 
+## Making a video from an idea (M2)
+
+| Command | What it does |
+|---|---|
+| `make "<idea>" [--seconds N] [--style S] [--formats F] [--engine E] [--slug S] [--llm live\|replay\|mock] [--model ID] [--max-cost USD] [--yes] [--render]` | The planner writes the script and scenes, then `voice`, `compile` and up to two length-fit rewrites; stops at the review gate (`storyboard.md`, event `review`). `--yes` only approves the spend confirmation (above `confirmAboveUsd`); `--render` continues through render |
+| `plan "<idea>" [--stop-after script\|stage]` | Only the planning part: `storyboard.json`, `storyboard.md`, `report.json`, `llm.jsonl`, `script.json`, `brief.json` |
+| `web [--port N] [--llm mode]` | The local page (127.0.0.1 only). Prints a private link containing a one-time key; the page runs the same CLI commands |
+
+`--llm live` needs `ANTHROPIC_API_KEY` (from `.env`, loaded by the CLI at start-up, or the shell); every live answer is also recorded in `.ideareel/cache/llm/`, so an identical
+request is free. `--llm replay` answers only from that cache. `--llm mock` plays back the built-in sample storyboard (`fixtures/demo`) with no key and no network: use it to try the
+flow (the video is about the sample, not your idea; `IDEAREEL_LLM=mock` sets it for everything, including `web`). Exit codes: 3 model refusal, 4 length not fitted, 5 cost cap, 2 the
+storyboard still has errors (it is written anyway: edit it, then run `voice`, `compile`, `render`).
+
 ## Commands in M1 (hand-written storyboard to two MP4s)
 
 | Command | What it does | Reads | Writes |
