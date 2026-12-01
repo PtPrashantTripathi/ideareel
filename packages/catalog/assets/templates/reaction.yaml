@@ -1,0 +1,24 @@
+id: tpl.reaction
+kind: template
+schemaVersion: 1
+version: '1'
+family: character
+tags: [reaction, close-up, emotion, punchline, beat, character]
+description_for_llm: One character, big, reacting (surprise, doubt, joy). A short silent beat or one line, with an optional caption word.
+use_when: a punchline, a surprise or a moment of thinking needs a face; keep it short
+avoid_when: the scene has real content to read
+license: LicenseRef-ideareel-original
+source: original
+author: ideareel
+attribution_required: false
+redistributable: true
+files: []
+talkingHead: true
+usesBackground: true
+avoidRepeatWithin: 2
+slots:
+  label: { kind: text, role: label, maxChars: 30, maxLines: 1, optional: true }
+actors: { slots: [center], min: 1, max: 1 }
+beatTargets: [label, center]
+acts: [reveal, emphasize, sfx, camera, pose, expr, look, emote]
+timing: { leadIn: 6, min: 60, tail: 12, beatTail: 18 }

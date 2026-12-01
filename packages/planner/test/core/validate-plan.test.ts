@@ -3,7 +3,7 @@ import { validateStoryboard } from '@ideareel/contracts/validate';
 import type { Storyboard } from '@ideareel/contracts';
 import { describe, expect, it } from 'vitest';
 import { parseAsk, validatePlan, type Brief, type PlannerDiag } from '../../src/core/index.ts';
-import { briefFor, catalog, codesOf, errorsOf, gallery, golden, goldenEraView, syntheticCatalog, view } from './helpers.ts';
+import { briefFor, cartoon, catalog, codesOf, errorsOf, gallery, golden, goldenEraView, syntheticCatalog, view } from './helpers.ts';
 
 // validatePlan: the whole assembled storyboard. The contracts' validateStoryboard (L1-L5) plus the budgets, variety, cast and hygiene
 // that only a whole video can show. Both golden storyboards must pass without errors.
@@ -32,14 +32,22 @@ describe('the golden storyboards', () => {
     expect(find(diags, 'L6_BG_VARIETY')?.level).toBe('warn'); // a scene-level choice: only the script can change it, so it is not an error here
   });
 
-  it('is clean under a catalog four times the size (a superset of the real one) for the gallery', () => {
-    const big = catalogView(syntheticCatalog(4));
-    expect(errorsOf(validatePlan(gallery, briefFor(gallery), big))).toEqual([]);
+  it('the cartoon storyboard (Juno and Kai: all three talking-head templates, a voice-only narrator, four explainer templates) has no findings at all', () => {
+    const brief = briefFor(cartoon);
+    expect(brief).toMatchObject({ style: 'cartoon', styleSource: 'parsed', targetSeconds: 75, budget: { profile: 'cartoon', sceneCount: 8, words: 172 } });
+    expect(validatePlan(cartoon, brief, view)).toEqual([]);
   });
 
-  it('agrees with the contracts: both goldens are valid there too', () => {
+  it('is clean under a catalog four times the size (a superset of the real one) for the gallery and the cartoon', () => {
+    const big = catalogView(syntheticCatalog(4));
+    expect(errorsOf(validatePlan(gallery, briefFor(gallery), big))).toEqual([]);
+    expect(errorsOf(validatePlan(cartoon, briefFor(cartoon), big))).toEqual([]);
+  });
+
+  it('agrees with the contracts: all three goldens are valid there too', () => {
     expect(validateStoryboard(golden, view).ok).toBe(true);
     expect(validateStoryboard(gallery, view).ok).toBe(true);
+    expect(validateStoryboard(cartoon, view).diags).toEqual([]);
   });
 
   it('never reports an error twice: every finding is distinct', () => {
@@ -268,7 +276,8 @@ describe('text hygiene (L8) across the whole video', () => {
   });
 });
 
-describe('talking heads on a catalog that has them', () => {
+describe('talking heads', () => {
+  // tpl.duet is a synthetic talking-head template (the real ones are exercised through the cartoon golden below)
   const duet = (sb: Storyboard): Storyboard => {
     sb.cast = [
       { id: 'narr', name: 'Narrator', role: 'narrator', char: 'none', variant: 'default', voice: 'voice.narrator_f' },
@@ -276,8 +285,8 @@ describe('talking heads on a catalog that has them', () => {
     ];
     return sb;
   };
-  const juno = { id: 'char.juno', kind: 'character', schemaVersion: 1, version: '1', tags: ['human'], description_for_llm: 'Juno', license: 'LicenseRef-ideareel-original', source: 'original', author: 'ideareel', attribution_required: false, redistributable: true, files: [] } as unknown as AnyManifest;
-  const chars = catalogView({ ...syntheticCatalog(1), manifests: [...syntheticCatalog(1).manifests, juno] });
+  const chars = catalogView(syntheticCatalog(1));
+  const stand = (who: string, slot: string): Record<string, string> => ({ who, slot, pose: 'pose.talk', expr: 'expr.neutral', facing: 'auto' });
 
   it('a speaker with a body who is not on stage raises L7_SPEAKER_OFF_STAGE; an actor twice raises L7_ACTOR_DUP', () => {
     const sb = duet(fresh(gallery));
@@ -286,20 +295,37 @@ describe('talking heads on a catalog that has them', () => {
     shot.beats = [{ at: 'a1', sync: 'lead', act: 'reveal', target: 'title' }];
     shot.lines[0]!.speaker = 'ben';
     const off = validatePlan(sb, briefFor(gallery), chars);
-    expect(find(off, 'L7_SPEAKER_OFF_STAGE')).toMatchObject({ level: 'error', scene: 's2', path: 'shots[0].layout.actors' });
-    shot.layout.actors = [{ who: 'ben', slot: 'left', pose: 'pose.talk', expr: 'expr.neutral', facing: 'auto' }, { who: 'ben', slot: 'right', pose: 'pose.idle', expr: 'expr.neutral', facing: 'auto' }];
+    expect(find(off, 'L7_SPEAKER_OFF_STAGE')).toMatchObject({ level: 'error', scene: 's2', path: 'shots[0].layout.actors', ref: 's2.1.layout.actors' });
+    shot.layout.actors = [stand('ben', 'left'), stand('ben', 'right')];
     const dup = validatePlan(sb, briefFor(gallery), chars);
-    expect(find(dup, 'L7_ACTOR_DUP')).toMatchObject({ level: 'error', path: 'shots[0].layout.actors[1].who' });
+    expect(find(dup, 'L7_ACTOR_DUP')).toMatchObject({ level: 'error', scene: 's2', path: 'shots[0].layout.actors[1]', ref: 's2.1.layout.actors[1]' });
     expect(find(dup, 'L7_SPEAKER_OFF_STAGE')).toBeUndefined();
-    shot.layout.actors = [{ who: 'nobody', slot: 'left', pose: 'pose.talk', expr: 'expr.neutral', facing: 'auto' }];
-    expect(find(validatePlan(sb, briefFor(gallery), chars), 'L7_UNKNOWN_ACTOR')).toMatchObject({ path: 'shots[0].layout.actors[0].who' });
+    shot.layout.actors = [stand('nobody', 'left')];
+    expect(find(validatePlan(sb, briefFor(gallery), chars), 'L7_UNKNOWN_ACTOR')).toMatchObject({ path: 'shots[0].layout.actors[0]' });
+  });
+
+  it('the contracts\' stage findings are reported once, with the scene and a path to the actor or the beat', () => {
+    const sb = fresh(cartoon);
+    const shot = sb.scenes[1]!.shots[0]!;
+    const actors = shot.layout.actors as Record<string, string>[];
+    actors[0]!.pose = 'pose.moonwalk';
+    actors[1]!.slot = 'left';
+    (shot.beats[1] as { value: string }).value = 'expr.sad-ish';
+    const diags = validatePlan(sb, briefFor(cartoon), view);
+    const stage = diags.filter((d) => ['L2_UNKNOWN_ID', 'L3_ACTOR_SLOT', 'L4_BEAT_VALUE'].includes(d.code));
+    expect(stage.map((d) => [d.code, d.scene, d.path])).toEqual([
+      ['L2_UNKNOWN_ID', 's2', 'shots[0].layout.actors[0]'],
+      ['L3_ACTOR_SLOT', 's2', 'shots[0].layout.actors[1]'],
+      ['L4_BEAT_VALUE', 's2', 'shots[0].beats[1]'],
+    ]);
+    expect(new Set(diags.map((d) => `${d.code}|${d.scene}|${d.path}|${d.msg}`)).size).toBe(diags.length);
   });
 
   it('more than two talking-head shots in a row is an error on the third (three in a cartoon)', () => {
     const sb = duet(fresh(gallery));
     for (const i of [1, 2, 3]) {
       const shot = sb.scenes[i]!.shots[0]!;
-      shot.layout = { template: 'tpl.duet', slots: { title: 'Talk', subtitle: '' }, actors: [{ who: 'ben', slot: 'left', pose: 'pose.talk', expr: 'expr.neutral', facing: 'auto' }] };
+      shot.layout = { template: 'tpl.duet', slots: { title: 'Talk', subtitle: '' }, actors: [stand('ben', 'left')] };
       shot.beats = [{ at: 'a1', sync: 'lead', act: 'reveal', target: 'title' }];
       shot.camera.focus = i % 2 === 0 ? 'full' : 'title'; // alternating focus lets the template repeat; the run limit still applies
       for (const line of shot.lines) line.speaker = 'ben';
@@ -307,7 +333,7 @@ describe('talking heads on a catalog that has them', () => {
     const runs = validatePlan(sb, briefFor(gallery), chars).filter((d) => d.code === 'L6_TALKING_HEAD_RUN');
     expect(runs.map((d) => [d.level, d.scene])).toEqual([['error', 's4']]);
     expect(runs[0]?.msg).toBe('more than 2 talking-head shots in a row (at s4.1); cut to a data or list shot');
-    const cartoon = { ...sb, meta: { ...sb.meta, style: 'cartoon' as const } };
-    expect(codesOf(validatePlan(cartoon, parseAsk({ idea: gallery.meta.idea, ask: gallery.meta.ask, style: 'cartoon' }, { wpsByVoice: { v: 3 } }), chars))).not.toContain('L6_TALKING_HEAD_RUN');
+    const asCartoon = { ...sb, meta: { ...sb.meta, style: 'cartoon' as const } };
+    expect(codesOf(validatePlan(asCartoon, parseAsk({ idea: gallery.meta.idea, ask: gallery.meta.ask, style: 'cartoon' }, { wpsByVoice: { v: 3 } }), chars))).not.toContain('L6_TALKING_HEAD_RUN');
   });
 });

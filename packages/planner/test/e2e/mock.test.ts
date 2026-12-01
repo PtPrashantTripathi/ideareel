@@ -29,7 +29,7 @@ describe('createStoryboardMock', () => {
     for (const file of FILES) expect(readFileSync(path.join(dir, file), 'utf8').length).toBeGreaterThan(0);
   });
 
-  it.each(['explainer-90s', 'gallery'] as const)('rebuilds the %s golden storyboard structurally, whatever the validators say about its hand-authored wording', async (name) => {
+  it.each(['explainer-90s', 'gallery', 'cartoon'] as const)('rebuilds the %s golden storyboard structurally, whatever the validators say about its hand-authored wording', async (name) => {
     const golden = goldenStoryboard(name);
     const dir = dirs.make();
     const result = await plan(planOptions({ brief: briefFor(golden), llm: createStoryboardMock(golden, view), projectDir: dir }));

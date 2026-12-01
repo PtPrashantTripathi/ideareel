@@ -1,4 +1,5 @@
 import type { TemplateManifest } from '@ideareel/catalog';
+import { layoutActors } from './stage.ts';
 
 // Layout flattening: the storyboard's per-template `layout.slots` (strings, item arrays) become the flat maps the compiler puts
 // in the ResolvedTimeline and the renderer reads: `text` (title, subtitle, item1..itemN ...) and `data` (icons per item ...).
@@ -9,7 +10,7 @@ export interface FlatLayout {
   text: Record<string, string>;
   /** Non-text per-target data: { icons: { item1: 'icon.lucide.rocket' } }. */
   data: Record<string, unknown>;
-  /** Everything that can be a beat target in THIS shot (ordinals beyond the item count do not exist). */
+  /** Everything that can be a beat target in THIS shot (ordinals beyond the item count do not exist; an actor slot exists when an actor stands on it). */
   targets: string[];
 }
 
@@ -67,6 +68,11 @@ export function flattenLayout(layout: Record<string, unknown>, template: Templat
         }
       });
     }
+  }
+
+  // an occupied actor slot (left, host ...) is a target too: a camera can focus on it and a `point` beat can aim at it
+  if (template.actors) {
+    for (const { slot } of layoutActors(layout)) if (template.actors.slots.includes(slot) && !targets.includes(slot)) targets.push(slot);
   }
 
   const data: Record<string, unknown> = {};

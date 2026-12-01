@@ -1,0 +1,24 @@
+id: tpl.dialogue_two
+kind: template
+schemaVersion: 1
+version: '1'
+family: character
+tags: [dialogue, conversation, two characters, debate, banter, cartoon]
+description_for_llm: Two characters face each other and talk; the one speaking gestures, the other reacts. An optional line of text sits below them.
+use_when: two characters talk, argue, joke or teach each other; the cartoon workhorse
+avoid_when: one voice explains alone (use host) or the scene needs data or lists
+license: LicenseRef-ideareel-original
+source: original
+author: ideareel
+attribution_required: false
+redistributable: true
+files: []
+talkingHead: true
+usesBackground: true
+avoidRepeatWithin: 0
+slots:
+  lower_third: { kind: text, role: label, maxChars: 48, maxLines: 1, optional: true }
+actors: { slots: [left, right], min: 2, max: 2 }
+beatTargets: [lower_third, left, right]
+acts: [reveal, emphasize, sfx, camera, pose, expr, look, emote, point]
+timing: { leadIn: 9, min: 90, tail: 15, beatTail: 24 }

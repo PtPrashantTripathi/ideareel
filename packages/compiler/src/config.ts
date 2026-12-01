@@ -50,6 +50,8 @@ export interface CompilerConfig {
   sfxDedupeFrames: number;
   /** Gain written on every sfx cue; the audio package normalises each asset's own level. */
   sfxGainDb: number;
+  /** The mouth moves this many frames before the sound it belongs to. */
+  visemeLeadFrames: number;
   duck: DuckConfig;
   music: { fadeInFrames: number; fadeOutMinFrames: number };
   narration: {
@@ -73,6 +75,7 @@ export const DEFAULT_COMPILER_CONFIG: CompilerConfig = {
   minRevealSpacingFrames: 6,
   sfxDedupeFrames: 2,
   sfxGainDb: 0,
+  visemeLeadFrames: 1,
   duck: { depthDb: -8, preFrames: 5, releaseFrames: 12, mergeFrames: 24 },
   music: { fadeInFrames: 15, fadeOutMinFrames: 30 },
   narration: { targetRmsDb: -20, maxGainDb: 8, peakCeilingDb: -1 },
@@ -81,7 +84,7 @@ export const DEFAULT_COMPILER_CONFIG: CompilerConfig = {
 };
 
 /** Bumped whenever the algorithm changes output for the same input (it is hashed into the timeline key). */
-export const COMPILER_VERSION = 'compiler/1' as const;
+export const COMPILER_VERSION = 'compiler/2' as const;
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 

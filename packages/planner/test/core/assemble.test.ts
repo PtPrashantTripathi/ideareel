@@ -16,7 +16,7 @@ import {
   type SceneBodyWire,
   type ScriptWire,
 } from '../../src/core/index.ts';
-import { briefFor, codesOf, errorsOf, gallery, golden, goldenEraView, schemas, view, wireOf } from './helpers.ts';
+import { briefFor, cartoon, codesOf, errorsOf, gallery, golden, goldenEraView, schemas, view, wireOf } from './helpers.ts';
 
 // assembleStoryboard, its inverse storyboardToWire, sceneHash, sceneContextFor. The round trip is the acceptance test of the core:
 // golden -> wire -> JSON text -> parse -> validate -> assemble gives back the golden, except provenance and hashes.
@@ -60,6 +60,7 @@ function roundTrip(sb: Storyboard, v = view) {
 describe.each([
   ['the explainer golden', golden],
   ['the gallery golden', gallery],
+  ['the cartoon golden', cartoon],
 ])('the round trip of %s', (_name, sb) => {
   it('gives back the storyboard, except provenance and hashes', () => {
     const { assembled } = roundTrip(sb);

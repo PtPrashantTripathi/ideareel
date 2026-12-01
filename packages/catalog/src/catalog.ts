@@ -11,6 +11,7 @@ import {
   type AnyManifest,
   type BeatAct,
   type CameraManifest,
+  type CharacterManifest,
   type IconManifest,
   type Kind,
   type MusicManifest,
@@ -150,6 +151,8 @@ export function loadCatalog(assetsDir: string = defaultAssetsDir()): Catalog {
       if (m.frames !== 0 && (m.frames < minFrames || m.frames > maxFrames)) problems.push(`${m.id}: frames ${m.frames} outside ${minFrames}..${maxFrames}`);
       if ((m.frames === 0) !== (m.presentation === null)) problems.push(`${m.id}: frames 0 must pair with presentation null (and vice versa)`);
     }
+    if (m.kind === 'character' && !('default' in m.variants)) problems.push(`${m.id}: needs a "default" variant`);
+    if (m.kind === 'template' && m.talkingHead !== (m.actors !== undefined)) problems.push(`${m.id}: actors must be declared exactly when talkingHead is true`);
     if (m.kind === 'voice' && !m.kokoro && !m.say) problems.push(`${m.id}: needs at least one of kokoro/say`);
   }
   void byId;
@@ -177,6 +180,7 @@ export interface CatalogView {
   get(id: string): AnyManifest | undefined;
   template(id: string): TemplateManifest;
   voice(id: string): VoiceManifest;
+  character(id: string): CharacterManifest;
   music(id: string): MusicManifest;
   sfx(id: string): SfxManifest;
   icon(id: string): IconManifest;
@@ -208,6 +212,7 @@ export function catalogView(catalog: Catalog): CatalogView {
     get: (id) => byId.get(id),
     template: (id) => expectKind(byId.get(id), id, 'template'),
     voice: (id) => expectKind(byId.get(id), id, 'voice'),
+    character: (id) => expectKind(byId.get(id), id, 'character'),
     music: (id) => expectKind(byId.get(id), id, 'music'),
     sfx: (id) => expectKind(byId.get(id), id, 'sfx'),
     icon: (id) => expectKind(byId.get(id), id, 'icon'),

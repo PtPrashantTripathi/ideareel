@@ -10,7 +10,7 @@ export const SCENE_KINDS = ['hook', 'explain', 'data', 'story', 'dialogue', 'rec
 export const ENERGIES = ['low', 'mid', 'high'] as const;
 export const CAST_ROLES = ['narrator', 'actor'] as const;
 export const SYNCS = ['lead', 'on', 'after'] as const;
-export const FACINGS = ['auto', 'front', 'left', 'right'] as const;
+export { FACING_VALUES as FACINGS, LOOK_VALUES } from '@ideareel/contracts';
 /** pause_after_ms: the only values a line may carry (contracts' PauseMsSchema). */
 export const PAUSE_VALUES = [0, 250, 500, 800, 1200] as const;
 /** hold_ms: a minimum shot length (contracts' HoldMsSchema). */
@@ -32,8 +32,9 @@ export const ACT_FIELDS = {
 } as const;
 export type ActName = keyof typeof ACT_FIELDS;
 export const ACT_NAMES = Object.keys(ACT_FIELDS) as ActName[];
-/** Acts whose `who` is a cast member standing on stage. */
-export const ACTOR_ACTS: readonly string[] = ['pose', 'expr', 'look', 'emote', 'point'];
+/** Beat acts whose `value` is a name from a closed list: the characters' vocabularies (pose, expr, emote) or the gaze targets (look). */
+export const VALUE_ACTS = ['pose', 'expr', 'look', 'emote'] as const;
+export type ValueAct = (typeof VALUE_ACTS)[number];
 
 // ---------------------------------------------------------------- the brief (algorithms A and B)
 
@@ -113,4 +114,4 @@ export const ALLOWED_LIMIT = 20;
 /** Edit distance within which an unknown id may be snapped to its unique nearest neighbour. */
 export const SNAP_DISTANCE = 2;
 /** Bumped whenever the digest layout changes (it is part of the cached prompt prefix). */
-export const DIGEST_VERSION = 1;
+export const DIGEST_VERSION = 2;

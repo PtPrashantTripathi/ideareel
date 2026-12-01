@@ -16,10 +16,14 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 export const loadFixture = (name: string): Storyboard => JSON.parse(readFileSync(path.join(repoRoot, 'fixtures', 'golden', name, 'storyboard.json'), 'utf8')) as Storyboard;
 export const golden: Storyboard = loadFixture('explainer-90s');
 export const gallery: Storyboard = loadFixture('gallery');
+/** The two-character cartoon: Juno and Kai argue about the grandfather paradox (all three talking-head templates, a narrator, four explainer templates). */
+export const cartoon: Storyboard = loadFixture('cartoon');
 
-/** Both fixtures were written at three words per second (their hint.seconds are words / 3): the pace the Brief is calibrated to. */
+/** The explainer fixtures were written at three words per second (their hint.seconds are words / 3): the pace the Brief is calibrated to. */
 export const FIXTURE_PACE: Calibration = { wpsByVoice: { 'voice.narrator_f': 3 } };
-export const briefFor = (sb: Storyboard, calibration: Calibration = FIXTURE_PACE): Brief => parseAsk({ idea: sb.meta.idea, ask: sb.meta.ask }, calibration);
+/** The cartoon is a little faster (3.2 words per second: hint.seconds are words / 3.2), as quick-fire dialogue is. */
+export const CARTOON_PACE: Calibration = { wpsByVoice: { 'voice.narrator_f': 3.2 } };
+export const briefFor = (sb: Storyboard, calibration: Calibration = sb.meta.style === 'cartoon' ? CARTOON_PACE : FIXTURE_PACE): Brief => parseAsk({ idea: sb.meta.idea, ask: sb.meta.ask }, calibration);
 
 // ---------------------------------------------------------------- catalog views
 
@@ -43,7 +47,7 @@ export function restrictView(base: CatalogView, keep: (id: string, kind: Kind) =
 const GOLDEN_ERA = new Set(['tpl.title', 'tpl.bullets', 'tpl.outro', 'bg.paper', 'bg.grid']);
 export const goldenEraView: CatalogView = restrictView(view, (id, kind) => (kind === 'template' || kind === 'background' ? GOLDEN_ERA.has(id) : true));
 
-/** The real catalog plus (factor - 1) renamed clones of its templates, backgrounds, icons, sfx, cameras and voices, and one talking-head template. */
+/** The real catalog plus (factor - 1) renamed clones of its templates, backgrounds, icons, sfx, cameras and voices, and one talking-head template (tpl.duet: a title card with two actor slots, any number of actors). */
 export function syntheticCatalog(factor: number): Catalog {
   const cloned: AnyManifest[] = [];
   for (const m of catalog.manifests) {
@@ -53,7 +57,7 @@ export function syntheticCatalog(factor: number): Catalog {
   }
   const title = catalog.manifests.find((m): m is TemplateManifest => m.id === 'tpl.title');
   if (!title) throw new Error('tpl.title is missing from the real catalog');
-  cloned.push({ ...structuredClone(title), id: 'tpl.duet', family: 'character', talkingHead: true, avoidRepeatWithin: 0 });
+  cloned.push({ ...structuredClone(title), id: 'tpl.duet', family: 'character', talkingHead: true, avoidRepeatWithin: 0, actors: { slots: ['left', 'right'], min: 0, max: 2 }, beatTargets: [...title.beatTargets, 'left', 'right'] });
   cloned.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   return { ...catalog, manifests: cloned, hash: `synthetic-${factor}x` };
 }

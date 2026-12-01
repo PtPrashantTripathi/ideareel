@@ -47,7 +47,7 @@ const typeName = (v: unknown): string => (v === null ? 'null' : Array.isArray(v)
 function reportIssue(issue: z.core.$ZodIssue, root: unknown, table: readonly IdPath[], vocab: Vocab, out: Findings): void {
   const segments = issue.path.map((s) => (typeof s === 'number' ? s : String(s)));
   const path = jsonPath(...segments);
-  const kind = kindAt(table, segments);
+  const kind = kindAt(table, segments, root);
   const got = valueAt(root, segments);
   const where = path === '' ? 'the response' : path;
 

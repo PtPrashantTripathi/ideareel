@@ -78,6 +78,16 @@ describe('system rules', () => {
     expect(STAGE_SYSTEM_RULES).toMatch(/hold_ms is one of 0, 1000, 2000, 3000/);
   });
 
+  it('tell the script stage how to cast a cartoon and the staging stage how to put characters on stage', () => {
+    for (const rules of [SCRIPT_SYSTEM_RULES, STAGE_SYSTEM_RULES]) {
+      expect(rules).toMatch(/A cartoon or mixed video has two actors, each with a different catalog character, a variant and a different voice, plus a voice-only narrator/);
+    }
+    expect(SCRIPT_SYSTEM_RULES).toMatch(/Scenes of kind dialogue lead with the two-actor template; an explainer may use the host template with a narrator character/);
+    expect(STAGE_SYSTEM_RULES).toMatch(/lists its actors, each once: who .* slot, pose, expr and facing "auto"/);
+    expect(STAGE_SYSTEM_RULES).toMatch(/the other actor reacts with an expr or pose beat/);
+    expect(STAGE_SYSTEM_RULES).toMatch(/include a reaction shot now and then/);
+  });
+
   it('tell the model not to add reasoning or double-check, and never ask for either', () => {
     for (const rules of [SCRIPT_SYSTEM_RULES, STAGE_SYSTEM_RULES]) {
       expect(rules).toMatch(/Do not add reasoning, rationale, notes or self-checks anywhere in the answer, and do not re-verify your work/);
@@ -101,8 +111,8 @@ describe('system rules', () => {
   it('are pinned: a change must come with a PROMPT_VERSION bump and a new pin here', () => {
     // When this fails you changed the frozen prompt text (or the few-shots, or a validator constant the rules print).
     // 1. bump PROMPT_VERSION in src/prompts/version.ts (every replay-cache key changes with it); 2. paste the new hash below.
-    expect(PROMPT_VERSION).toBe('ideareel-planner/2');
-    expect(hashOf({ script: SCRIPT_SYSTEM_RULES, stage: STAGE_SYSTEM_RULES, fewShots: renderFewShots() })).toBe('b5da0edeedca4cdac09c53b78505e6b9b6809551c0c30d96233f9f21bd1661b6');
+    expect(PROMPT_VERSION).toBe('ideareel-planner/3');
+    expect(hashOf({ script: SCRIPT_SYSTEM_RULES, stage: STAGE_SYSTEM_RULES, fewShots: renderFewShots() })).toBe('82cea5728b87471b1426e81f9c08aa540a2ddd93254018a295c46e1db8943d76');
   });
 
   it('are short enough to be a cheap cached prefix (about 1.5K tokens of rules, 3K with the examples)', () => {
@@ -144,12 +154,13 @@ describe('system blocks', () => {
 describe('few-shot examples', () => {
   const { schemas, view } = realCatalog();
 
-  it('are two, rendered with the real scene_task format and the answer JSON', () => {
-    expect(FEW_SHOTS).toHaveLength(2);
+  it('are three, rendered with the real scene_task format and the answer JSON', () => {
+    expect(FEW_SHOTS).toHaveLength(3);
     const text = renderFewShots();
     expect(text).toMatch(/^EXAMPLES of staged scenes/);
     expect(text).toContain('EXAMPLE 1:');
     expect(text).toContain('EXAMPLE 2:');
+    expect(text).toContain('EXAMPLE 3:');
     expect(text).toContain(buildSceneTask(FEW_SHOTS[0]!.facts, { mode: 'STAGE' }));
     expect(text).toContain(`Answer:\n${JSON.stringify(FEW_SHOTS[1]!.body)}`);
   });
@@ -166,7 +177,7 @@ describe('few-shot examples', () => {
     const ctx: SceneContext = {
       index: Number(shot.facts.sceneId.slice(1)) - 1,
       script: shot.facts.scene,
-      cast: [{ id: 'narr', name: 'Narrator', role: 'narrator', char: 'none', variant: 'default', voice: 'voice.narrator_f' }],
+      cast: shot.cast,
       brief,
       prevLastTemplate: shot.facts.prevLastTemplate,
       nextLeadTemplate: shot.facts.nextLeadTemplate,

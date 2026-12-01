@@ -54,6 +54,9 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 export const goldenPath = path.join(repoRoot, 'fixtures', 'golden', 'explainer-90s', 'storyboard.json');
 export const loadGolden = (): Storyboard => JSON.parse(readFileSync(goldenPath, 'utf8')) as Storyboard;
 
+export const cartoonPath = path.join(repoRoot, 'fixtures', 'golden', 'cartoon', 'storyboard.json');
+export const loadCartoon = (): Storyboard => JSON.parse(readFileSync(cartoonPath, 'utf8')) as Storyboard;
+
 /** Flat list of every line of a storyboard in reading order, with its shot. */
 export function allLines(storyboard: Storyboard): { id: string; speaker: string; text: string; pause: number; shotId: string; sceneId: string }[] {
   return storyboard.scenes.flatMap((scene) =>

@@ -1,7 +1,7 @@
 import { catalogView } from '@ideareel/catalog';
 import { describe, expect, it } from 'vitest';
-import { buildPlannerSchemas, DEFAULT_LINT_LIMITS, ENUM_BUDGET, lintSchema, SCHEMA_BYTE_BUDGET, type PlannerSchemas } from '../../src/core/index.ts';
-import { catalog, gallery, golden, jsonSchemaErrors, restrictView, schemas, syntheticCatalog, view, wireOf } from './helpers.ts';
+import { buildPlannerSchemas, DEFAULT_LINT_LIMITS, ENUM_BUDGET, lintSchema, parseSceneJson, SCHEMA_BYTE_BUDGET, type PlannerSchemas } from '../../src/core/index.ts';
+import { cartoon, catalog, gallery, golden, jsonSchemaErrors, restrictView, schemas, syntheticCatalog, view, wireOf } from './helpers.ts';
 
 // The wire schemas generated from the catalog: structure, budget, agreement between zod and the JSON Schema, scaling.
 
@@ -108,13 +108,37 @@ describe('schema shape', () => {
   });
 
   it('adds actors and props to talking-head templates only', () => {
-    const withActors = layoutBranches(syntheticSchemas).filter((b) => 'actors' in b.properties);
-    expect(withActors).toHaveLength(1);
-    expect(Object.keys(withActors[0]?.properties ?? {})).toEqual(['template', 'slots', 'actors', 'props']);
+    const talkers = layoutBranches(schemas).filter((b) => 'actors' in b.properties);
+    expect(talkers.map((b) => b.properties.template.const)).toEqual(['tpl.dialogue_two', 'tpl.host', 'tpl.reaction']);
+    for (const branch of talkers) expect(Object.keys(branch.properties)).toEqual(['template', 'slots', 'actors', 'props']);
+    // the synthetic catalog has four copies of each real talking-head template and one more of its own
+    expect(layoutBranches(syntheticSchemas).filter((b) => 'actors' in b.properties)).toHaveLength(3 * 4 + 1);
+  });
+
+  it('closes the characters\' vocabularies: actor pose and expression, and the value of each actor beat, are enums built from the catalog', () => {
+    const defs = schemas.sceneJsonSchema.$defs as Record<string, { enum?: string[] }>;
+    expect(defs.PoseId?.enum).toEqual(schemas.vocab.pose);
+    expect(defs.ExprId?.enum).toEqual(schemas.vocab.expr);
+    expect(defs.EmoteId?.enum).toEqual(schemas.vocab.emote);
+    expect(defs.LookId?.enum).toEqual(['viewer', 'left', 'right', 'up', 'down']);
+    expect(schemas.vocab.pose).toContain('pose.shrug');
+    expect(schemas.vocab.expr).toContain('expr.smug');
+    expect(schemas.vocab.emote).toContain('emote.idea');
+    const text = JSON.stringify(schemas.sceneJsonSchema);
+    // pose appears in the actor and in the pose beat, expr in the actor and the expr beat: always as a reference, never as a second list
+    expect(text.split('"$ref":"#/$defs/PoseId"')).toHaveLength(3);
+    expect(text.split('"$ref":"#/$defs/ExprId"')).toHaveLength(3);
+  });
+
+  it('leaves pose and expression free strings when the catalog has no character to list them', () => {
+    const bare = buildPlannerSchemas(restrictView(view, (_id, kind) => kind !== 'character'));
+    expect(bare.vocab.pose).toEqual([]);
+    expect(Object.keys((bare.sceneJsonSchema.$defs ?? {}) as object)).not.toContain('PoseId');
+    expect(lintSchema(bare.sceneJsonSchema).ok).toBe(true);
   });
 
   it('offers only the beat acts some template supports', () => {
-    expect(schemas.vocab.acts).toEqual(['reveal', 'emphasize', 'sfx', 'camera']);
+    expect(schemas.vocab.acts).toEqual(['reveal', 'emphasize', 'pose', 'expr', 'look', 'emote', 'point', 'sfx', 'camera']);
     const beats = (schemas.sceneJsonSchema.$defs as Record<string, { properties: { beats: { items: { anyOf: { properties: { act: { const: string } } }[] } } } }>).Shot?.properties.beats.items.anyOf ?? [];
     expect(beats.map((b) => b.properties.act.const)).toEqual(schemas.vocab.acts);
   });
@@ -157,6 +181,7 @@ describe('zod and the JSON Schema agree', () => {
   it.each([
     ['the explainer golden', golden],
     ['the gallery golden', gallery],
+    ['the cartoon golden', cartoon],
   ])('both accept the wire form of %s', (_name, sb) => {
     const wire = wireOf(sb);
     expect(schemas.script.safeParse(wire.script).success).toBe(true);
@@ -205,7 +230,7 @@ describe('zod and the JSON Schema agree', () => {
     ['an unknown mood', (d) => (d.music_mood = 'furious')],
     ['an unknown style', (d) => (d.style = 'documentary')],
     ['an unknown voice', (d) => (d.cast[0].voice = 'voice.ghost')],
-    ['an unknown character', (d) => (d.cast[0].char = 'char.juno')],
+    ['an unknown character', (d) => (d.cast[0].char = 'char.ghost')],
     ['an unknown background', (d) => (d.scenes[0].bg = 'bg.nowhere')],
     ['an unknown lead template', (d) => (d.scenes[0].lead_template = 'tpl.nope')],
     ['an unknown transition', (d) => (d.scenes[1].transition_in = 'tr.teleport')],
@@ -221,6 +246,35 @@ describe('zod and the JSON Schema agree', () => {
     mutate(script);
     expect(schemas.script.safeParse(script).success).toBe(false);
     expect(jsonSchemaErrors(schemas.scriptJsonSchema, script).length).toBeGreaterThan(0);
+  });
+});
+
+describe('zod and the JSON Schema agree on characters', () => {
+  type Mutate = (draft: any) => void; // eslint-disable-line @typescript-eslint/no-explicit-any
+  // scene 2 of the cartoon: a dialogue shot with two actors and look, expr, emote beats, then a silent reaction shot
+  const mutations: [string, Mutate][] = [
+    ['an unknown actor pose', (d) => (d.shots[0].layout.actors[0].pose = 'pose.moonwalk')],
+    ['an unknown actor expression', (d) => (d.shots[0].layout.actors[0].expr = 'expr.furious')],
+    ['an empty actor pose (the wire always names one)', (d) => (d.shots[0].layout.actors[1].pose = '')],
+    ['a facing that does not exist', (d) => (d.shots[0].layout.actors[0].facing = 'up')],
+    ['an expression as the value of a pose beat', (d) => ((d.shots[1].beats[0].act = 'pose'), (d.shots[1].beats[0].value = 'expr.smug'))],
+    ['an unknown emote', (d) => (d.shots[0].beats[3].value = 'emote.party')],
+    ['an unknown gaze', (d) => (d.shots[0].beats[0].value = 'backwards')],
+  ];
+  it.each(mutations)('both reject %s', (_name, mutate) => {
+    const scene = wireOf(cartoon).scenes[1];
+    mutate(scene);
+    expect(schemas.scene.safeParse(scene).success).toBe(false);
+    expect(jsonSchemaErrors(schemas.sceneJsonSchema, scene).length).toBeGreaterThan(0);
+  });
+
+  it('names the nearest poses for an unknown one, and checks each beat value against the list of its own act', () => {
+    const scene = wireOf(cartoon).scenes[1] as { shots: { layout: { actors: { pose: string }[] }; beats: { value: string }[] }[] };
+    scene.shots[0]!.layout.actors[0]!.pose = 'pose.talking';
+    scene.shots[0]!.beats[2]!.value = 'emote.exclaim'; // beats[2] is an expr beat: an emote is not an expression
+    const parsed = parseSceneJson(JSON.stringify(scene), schemas);
+    expect(parsed.diags.map((d) => d.path)).toContain('shots[0].beats[2].value');
+    expect(parsed.diags.find((d) => d.path === 'shots[0].layout.actors[0].pose')).toMatchObject({ code: 'L1_ENUM' });
   });
 });
 
@@ -256,7 +310,7 @@ describe('catalogs the schema cannot be built from', () => {
 
   it('drops the sfx act when the catalog has no sfx, and the camera act when it has no camera moves', () => {
     const noSfx = buildPlannerSchemas(restrictView(view, (_id, kind) => kind !== 'sfx'));
-    expect(noSfx.vocab.acts).toEqual(['reveal', 'emphasize', 'camera']);
+    expect(noSfx.vocab.acts).toEqual(['reveal', 'emphasize', 'pose', 'expr', 'look', 'emote', 'point', 'camera']);
     expect(lintSchema(noSfx.sceneJsonSchema).ok).toBe(true);
   });
 

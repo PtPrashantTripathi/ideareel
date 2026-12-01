@@ -13,9 +13,9 @@ Style explainer, mood calm, palette pal.paper. Target 90 s. 6 scenes, 247 spoken
 
 ## Cast
 
-| id | name | role | character | voice |
-|---|---|---|---|---|
-| narr | Narrator | narrator | none | voice.narrator_f |
+| id | name | role | character | variant | voice |
+|---|---|---|---|---|---|
+| narr | Narrator | narrator | none | - | voice.narrator_f |
 
 ## s1: hook (bg.paper, tr.cut, energy mid, about 11 s, 34 words)
 

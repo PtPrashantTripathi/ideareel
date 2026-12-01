@@ -1,13 +1,17 @@
 import type { FitReport, Storyboard } from '@ideareel/contracts';
 import { describe, expect, it } from 'vitest';
 import { formatRepairErrors, renderAnchoredLine, renderStoryboardMarkdown, type PlannerDiag } from '../../src/core/index.ts';
-import { gallery, golden } from './helpers.ts';
+import { cartoon, gallery, golden } from './helpers.ts';
 
 // storyboard.md and the repair-prompt error list: pure text, so snapshots and exact strings are the tests.
 
 describe('renderStoryboardMarkdown', () => {
   it('snapshot: the gallery storyboard (every template of the real catalog)', async () => {
     await expect(renderStoryboardMarkdown(gallery)).toMatchFileSnapshot('./__snapshots__/storyboard-gallery.md');
+  });
+
+  it('snapshot: the cartoon storyboard (three cast members, actors with their pose and expression, actor beats)', async () => {
+    await expect(renderStoryboardMarkdown(cartoon)).toMatchFileSnapshot('./__snapshots__/storyboard-cartoon.md');
   });
 
   it('snapshot: the explainer golden with warnings and the duration fit', async () => {

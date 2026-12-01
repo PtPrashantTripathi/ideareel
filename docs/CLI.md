@@ -20,6 +20,23 @@ request is free. `--llm replay` answers only from that cache. `--llm mock` plays
 flow (the video is about the sample, not your idea; `IDEAREEL_LLM=mock` sets it for everything, including `web`). Exit codes: 3 model refusal, 4 length not fitted, 5 cost cap, 2 the
 storyboard still has errors (it is written anyway: edit it, then run `voice`, `compile`, `render`).
 
+## Voice, models and setup (M3)
+
+| Command | What it does |
+|---|---|
+| `voice --samples [--engine kokoro]` | One sample WAV per catalog voice in `.ideareel/samples/`, to listen to before choosing (no project needed) |
+| `setup voice [--yes] [--model-dir DIR]` | One-time Kokoro install: a Python venv in `~/.ideareel/venv` and the model in `~/.ideareel/models/Kokoro-82M` (about 1-2 GB, asks first). `--model-dir` uses a local clone instead of downloading; moving the folder and re-running re-points the lock |
+| `models` | Lists the model names the `ANTHROPIC_API_KEY` is allowed to use (useful behind a gateway) |
+
+Kokoro is the default voice engine (`ideareel.config.json` `voice.engine`); the narrator is `voice.narrator_f` (af_heart). Mastering starts at a true-peak ceiling of -0.8 dB and retries at -1.8.
+
+## Characters (M4)
+
+Two original, bald, pencil-style stick figures (`char.juno`, `char.kai`) are drawn in code by `packages/renderer/src/engine/rig.ts` (joint-angle poses, 8 expressions, mouth shapes A-H/X driven
+by the compiler's viseme tracks, a wobble that is a pure function of (actor, frame)). There are no files to download. A storyboard cast member names a `char` and a `variant`; a shot's
+`layout.actors` puts them in slots and beats (`pose`, `expr`, `look`, `emote`) direct them. Templates: `tpl.host` (one character beside text), `tpl.dialogue_two` (two face each other, the speaker talks),
+`tpl.reaction` (one large close-up). The planner may only pick poses, expressions and emotes from the catalog lists.
+
 ## Commands in M1 (hand-written storyboard to two MP4s)
 
 | Command | What it does | Reads | Writes |
@@ -35,8 +52,7 @@ storyboard still has errors (it is written anyway: edit it, then run `voice`, `c
 | `status` | Which stages exist and which are stale (a derived file older than its input) | | |
 | `setup browser [--yes]` | Download Remotion's pinned Chrome Headless Shell (about 140 MB). Asks first | | `packages/renderer/node_modules/.remotion` |
 
-Planned (later milestones): `make`, `plan [--revise|--restage|--refit]`, `preview`, `clean`, `review --vision`, `setup voice|assets`,
-`assets build|verify-limits|licenses|gallery`, `web`, `voice --samples`.
+Planned (later milestones): `plan [--revise|--restage|--refit]`, `preview`, `clean`, `review --vision`, `setup assets`, `assets build|verify-limits|licenses|gallery`, `doctor --llm|--schema`.
 
 ### Typical session
 

@@ -30,11 +30,11 @@ Because the renderer only ever sees the ResolvedTimeline, it can be swapped (Hyp
 | `catalog` | YAML manifests, design tokens, beat actions, licence policy, procedural audio generators; `loadCatalog()` / `CatalogView`; `generated/browser.ts` (plain data for the Remotion bundle) | nothing internal |
 | `contracts` | the two contracts (zod), anchor parser, canonical JSON + sha256, frame math, `flattenLayout`, storyboard validators L1-L5 | catalog (types) |
 | `compiler` | pure `compileTimeline(storyboard, facts, catalog)`: line/shot/scene timing, transitions, beats, ducking, captions | contracts, catalog |
-| `audio` | TTS engines (fake, macOS `say`, Kokoro in M3), content-addressed per-line cache, stems, mastering, mux, SRT/VTT | contracts, catalog |
+| `audio` | TTS engines (fake, macOS `say`, Kokoro via a Python worker), content-addressed per-line cache, stems, mastering, mux, SRT/VTT | contracts, catalog |
 | `planner` | Claude planner (M2): `LlmClient` live/replay/mock, schema generated from the catalog, validators L6-L8, repair, fit loop | contracts, catalog |
 | `renderer` | **the only package with Remotion and React**: interpreter, templates, backgrounds, captions; `src/engine` (pure TS) and `src/node` (bundle, render, check, worker) | contracts, catalog |
 | `cli` | `ideareel` commands, projects, QA gates, the approval protocol | everything |
-| `web` | local web page (M2b) | contracts, catalog |
+| `web` | local web page | contracts, catalog |
 
 Rules enforced by `tools/boundaries.test.ts` and eslint: packages never import each other sideways; only `renderer` imports `remotion`, `react`
 or `@fontsource/*`; only `planner` imports `@anthropic-ai/sdk`; only `cli` reads `process.env`; the browser bundle never imports the Node
@@ -55,6 +55,12 @@ and the interpreter refuses a timeline that disagrees.
 - The video is rendered muted; ffmpeg masters the audio (adaptive pre-limiter, two-pass linear loudnorm to -14 LUFS) and muxes it, copying the video stream.
 - Captions are drawn by the renderer (this machine's ffmpeg has no libass/drawtext); SRT and VTT are written too.
 
+## Characters
+
+`src/engine/rig.ts` is pure geometry: a pose is joint angles, an expression is a few numbers, the mouth shape comes from the compiler's viseme track for the speaking actor, and the pencil
+look is a double stroke whose wobble is a deterministic function of (actor seed, frame // 4). `figureAt(actor, shot, visemes, frame)` returns the figure; `figurePrimitives` turns it into SVG paths that
+`rig/Stick.tsx` prints. `templates/actors.tsx` places it. Characters are listed in `characters.yaml` (variants: only sunglasses on or off) and generated into `CHARACTERS`.
+
 ## Caches and state
 
 | Where | What |
@@ -62,6 +68,6 @@ and the interpreter refuses a timeline that disagrees.
 | `videos/<yyyymmdd-slug>/` | one project: `storyboard.json`, `facts.json`, `timeline.json`, `report.json`, `work/`, `out/` (gitignored) |
 | `.ideareel/cache/` | content-addressed caches: `pcm/` (per-line audio), `bundle/<hash>/` (Remotion bundle) (gitignored) |
 | `packages/catalog/generated/` | procedural audio + `browser.ts` (gitignored; rebuilt by `pnpm catalog:build`) |
-| `~/.ideareel/` | per-user state: Kokoro venv and weights from M3 |
+| `~/.ideareel/` | per-user state: Kokoro venv (`venv/`) and weights (`models/Kokoro-82M`) |
 
 Editing one line re-synthesizes one line (its cache key changes, nothing else); rendering the second format needs no new synthesis or compile.

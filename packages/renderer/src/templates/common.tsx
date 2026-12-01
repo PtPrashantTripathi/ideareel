@@ -1,5 +1,5 @@
 import { TEMPLATES, TOKENS } from '@ideareel/catalog/browser';
-import type { ResolvedShot } from '@ideareel/contracts';
+import type { ResolvedShot, ResolvedTimeline } from '@ideareel/contracts';
 import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import { spring } from 'remotion';
 import { emphasisFx, type Fx } from '../engine/fx.ts';
@@ -14,6 +14,9 @@ export interface TemplateProps {
   /** frame counted from the start of this shot */
   frame: number;
   fps: number;
+  /** who the characters are and how their mouths move (templates with a stage draw them) */
+  cast: ResolvedTimeline['cast'];
+  visemes: ResolvedTimeline['visemes'];
 }
 
 /** Slot limits from the catalog manifest (maxLines etc.), so the renderer and the validators share one source. */

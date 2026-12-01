@@ -22,7 +22,7 @@ code is written. Full specs live in `docs/design/` (exported from the research a
 | LLM | `@anthropic-ai/sdk`, `bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator`, effort `high`, adaptive thinking (always on), streaming, structured outputs, prompt caching, `stop_reason` handling first. `claude-sonnet-5-5` is a config switch. Server-side fallbacks stay `off` until SP4 proves they work with structured outputs + streaming. |
 | Voice | Kokoro-82M (Apache-2.0) in a Python 3.12 venv worker (`~/.ideareel/venv`, JSON lines over stdio) for native word/phoneme times; macOS `say` for dev/tests only (final renders refuse it). Config default is `say` until M3. |
 | Audio | 48 kHz; music ducked by an envelope computed in Node; `amix normalize=0`; two-pass loudnorm to -14 LUFS, true peak <= -1.5; AAC 192k. This machine's ffmpeg has NO libass/freetype/drawtext -> Remotion draws captions; SRT/VTT + mov_text soft subs are also written. |
-| Characters | Code-authored layered-SVG puppets (React): 2-bone IK arms, 9 mouth shapes (A-H + X), seeded idle. Juno (human-ish) + Bolt (robot mascot). Front view only in v1. |
+| Characters | Code-authored pencil-style stick figures drawn as SVG paths (React): joint-angle poses, 9 mouth shapes (A-H + X), seeded pencil wobble. Two bald characters (placeholder names Juno and Kai; the owner is choosing final names). Front view only in v1. |
 | Catalog | YAML manifests with SPDX licenses + allow-list; Lucide icons; fontsource OFL fonts; procedural backgrounds/props/audio; `credits.txt` per video. |
 | Responsive | Storyboard names slots; each template resolves per format; safe area 5% (+12% bottom in 9:16); text sized by `fitText`; every shot checked in both formats. |
 
@@ -132,6 +132,16 @@ What the two build agents changed relative to `docs/design/` (all accepted):
   and the page driving make (demo) -> review -> edit one line (voice synthesized 1, cached 18) -> render -> players.
 - **Not done yet**: `doctor --llm/--schema`, `validate` with planner layers + storyboard.md, `preview`/Studio, the M1 audit workflow (stopped by the restart; resumable), first live run (needs the owner's key and go-ahead).
 
+## M3 / M4 notes (2026-12-01)
+
+- **Voice.** Kokoro-82M (Apache-2.0) runs in a Python worker (`python/voice-worker`, JSON lines) from a venv in `~/.ideareel/venv`; the model is read from a local folder (`~/.ideareel/models/Kokoro-82M`, kept in `voice.lock.json`) because
+  Hugging Face downloads failed (403). MPS device, real-time factor about 0.036. Native token timestamps are mapped to the display words. Eight voices in `voices.yaml`; the owner chose `voice.narrator_f` (af_heart) as narrator.
+  Chatterbox (MIT) was suggested as a possible second engine; deferred until the owner has heard Kokoro for a while.
+- **Characters.** Stick figures drawn in code in the pencil-and-ink style of the owner's reference (`.ideareel/stick-figure/sample.jpg`, kept out of git). Decisions after owner review: legs about as long as the body; **no hair** (a swoosh of hair was drawn and
+  rejected; both characters are bald), so the only variant axis is sunglasses; Kai wears sunglasses by default. The character names are placeholders until the owner picks final ones.
+- **Contracts/compiler.** Actor slots (`left`, `right`, `host`, `center`) are legal beat targets and camera focus; `checkStage` validates actors, cast variants and actor beats; `buildVisemes` replaces the viseme stub; `COMPILER_VERSION` is `compiler/2`; `visemeLeadFrames` defaults to 1.
+- **Planner.** `PROMPT_VERSION` `ideareel-planner/3`; closed vocabularies for pose, expression, emote and look; a third few-shot (dialogue + reaction). Known gaps: `L5_NO_NARRATOR` still needs a narrator-role cast member; no validator makes `mixed` style require two characters.
+
 ## Verification debt (claims the integrator flagged; each is owned by a spike)
 
 | Claim | Owner |
@@ -149,5 +159,5 @@ What the two build agents changed relative to `docs/design/` (all accepted):
 ## Milestones
 
 M0 scaffold + spikes -> M1 hand-written storyboard to two MP4s -> M2 Claude planner (`make`) -> M2b local web page ->
-M3 Kokoro voice -> M4 Juno rig (owner reviews character sheet) -> M5 explainer breadth + audio beds (owner reviews gallery)
+M3 Kokoro voice -> M4 stick-figure rig (owner reviews character sheet; done) -> M5 explainer breadth + audio beds (owner reviews gallery)
 -> M6 Bolt + two-character cartoons -> M7 hardening, revise loop, docs. Details and acceptance numbers: `docs/design/`.

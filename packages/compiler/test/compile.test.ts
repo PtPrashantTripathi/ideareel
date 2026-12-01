@@ -1,7 +1,7 @@
 import { canonicalJson, ResolvedTimelineSchema, SPF, type Beat, type ResolvedTimeline, type Storyboard } from '@ideareel/contracts';
 import type { CatalogView, MusicManifest } from '@ideareel/catalog';
 import { describe, expect, it } from 'vitest';
-import { buildFitReport, buildSfxCues, buildVisemeStub, COMPILER_VERSION, compileTimeline, DEFAULT_COMPILER_CONFIG, narrationGainDb, resolveActors, resolveConfig, resolveProps } from '../src/index.ts';
+import { buildFitReport, buildSfxCues, COMPILER_VERSION, compileTimeline, DEFAULT_COMPILER_CONFIG, narrationGainDb, resolveActors, resolveConfig, resolveProps } from '../src/index.ts';
 import { catalog, fakeFacts, factsFor, loadGolden } from './helpers.ts';
 
 const golden = loadGolden();
@@ -347,12 +347,26 @@ describe('audio plan', () => {
 });
 
 describe('visemes, actors and props', () => {
-  it('emits no visemes unless a cast member has a character, then a closed-mouth stub', () => {
+  it('emits no visemes unless a cast member has a character; a character who never speaks keeps a closed mouth', () => {
     expect(run(fresh()).timeline.visemes).toEqual({});
     const sb = fresh();
     sb.cast.push({ id: 'juno', name: 'Juno', role: 'actor', char: 'char.juno', variant: 'default', voice: 'voice.narrator_f' });
     expect(run(sb).timeline.visemes).toEqual({ juno: [[0, 'X']] });
-    expect(buildVisemeStub(sb.cast)).toEqual({ juno: [[0, 'X']] });
+  });
+
+  it('moves the mouth of a character who speaks, only while a line of theirs is played', () => {
+    const sb = fresh();
+    sb.cast[0]!.char = 'char.juno'; // the narrator becomes a mascot
+    const { timeline } = run(sb);
+    const track = timeline.visemes.narr!;
+    expect(track[0]).toEqual([0, 'X']);
+    expect(track.length).toBeGreaterThan(100);
+    expect(new Set(track.map(([, shape]) => shape)).size).toBeGreaterThan(3);
+    const missing = factsFor(sb);
+    delete missing['s1.1.1'];
+    const first = shotOf(run(sb, missing).timeline, 's1.1').lines[0]!;
+    // a line without audio (MISSING_FACTS) plays nothing, so its mouth does not move either
+    expect(run(sb, missing).timeline.visemes.narr!.filter(([f]) => f >= first.from && f < first.to)).toEqual([]);
   });
 
   it('resolves facing:auto from the slot and defaults the gaze to the viewer', () => {
@@ -372,6 +386,15 @@ describe('visemes, actors and props', () => {
       { ref: 'dan', slot: 'right', view: 'front', facing: 'left', pose: 'idle', expr: 'neutral', look: 'viewer' },
     ]);
     expect(resolveActors({})).toEqual([]);
+  });
+
+  it('gives an actor without a pose or expression the character\'s rest: pose.idle, expr.neutral, and a gaze at the viewer', () => {
+    const actors = resolveActors({ actors: [{ who: 'juno', slot: 'left', pose: '', expr: '' }, { who: 'kai', slot: 'right' }, { who: 'host', slot: 'host', pose: 'pose.talk', expr: 'expr.happy', facing: 'auto' }] });
+    expect(actors).toEqual([
+      { ref: 'juno', slot: 'left', view: 'front', facing: 'right', pose: 'pose.idle', expr: 'expr.neutral', look: 'viewer' },
+      { ref: 'kai', slot: 'right', view: 'front', facing: 'left', pose: 'pose.idle', expr: 'expr.neutral', look: 'viewer' },
+      { ref: 'host', slot: 'host', view: 'front', facing: 'right', pose: 'pose.talk', expr: 'expr.happy', look: 'viewer' },
+    ]);
   });
 
   it('maps props, keeping heldBy only when someone holds it', () => {
@@ -467,7 +490,7 @@ describe('key and determinism', () => {
   it('does not depend on the cast, meta or title beyond what it copies', () => {
     expect(base.meta).toEqual({ title: 'How a Bill Becomes Law', palette: 'pal.paper', musicMood: 'calm' });
     expect(base.cast).toEqual([{ id: 'narr', name: 'Narrator', char: 'none', variant: 'default', role: 'narrator' }]);
-    expect(COMPILER_VERSION).toBe('compiler/1');
+    expect(COMPILER_VERSION).toBe('compiler/2');
   });
 
   it('flattens layouts: text, data and the template id', () => {

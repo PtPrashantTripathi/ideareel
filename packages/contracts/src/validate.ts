@@ -1,11 +1,12 @@
 import type { CatalogView, TemplateManifest } from '@ideareel/catalog';
 import type { Diag } from './common.ts';
 import { flattenLayout } from './layout.ts';
-import { StoryboardSchema, type Shot, type Storyboard } from './storyboard/schema.ts';
+import { checkStage } from './stage.ts';
+import { StoryboardSchema, type Cast, type Shot, type Storyboard } from './storyboard/schema.ts';
 import { parseShotAnchors } from './text.ts';
 
-// Storyboard validators, layers L1-L5 (L6-L8: variety, word budget, scoped repair arrive with the planner in M2).
-// Pure and fast (< 1 s): schema parse, catalog references, slot limits, anchors and beats, cast and id integrity.
+// Storyboard validators, layers L1-L5 plus the stage of talking-head shots (L7_*; the planner owns the rest of L6-L8).
+// Pure and fast (< 1 s): schema parse, catalog references, slot limits, anchors and beats, cast, actors and id integrity.
 // Never throws on bad input: every problem becomes a Diag with a stable code and a ref ("s2.1", "cast.narr", "meta.palette").
 // This module has no runtime imports from @ideareel/catalog (only types), so it stays safe to bundle anywhere.
 
@@ -37,7 +38,7 @@ export function validateStoryboard(input: unknown, catalog: CatalogView): Valida
   const sb = parsed.data;
 
   validateMeta(sb, catalog, err);
-  const castIds = validateCast(sb, catalog, err);
+  const cast = validateCast(sb, catalog, err);
 
   const seenIds = new Set<string>();
   const nonCutTransitions = new Set<string>();
@@ -52,7 +53,7 @@ export function validateStoryboard(input: unknown, catalog: CatalogView): Valida
     scene.shots.forEach((shot) => {
       checkId(shot.id, SHOT_ID, 'shot', shot.id, seenIds, err);
       if (!shot.id.startsWith(`${scene.id}.`)) err('L5_ID_FORMAT', `shot id "${shot.id}" must start with its scene id "${scene.id}."`, shot.id);
-      validateShot(shot, castIds, catalog, seenIds, { err, warn });
+      validateShot(shot, cast, catalog, seenIds, { err, warn });
     });
   });
 
@@ -71,16 +72,20 @@ function validateMeta(sb: Storyboard, catalog: CatalogView, err: Report): void {
   if (!catalog.moods.includes(sb.meta.music_mood)) err('L2_UNKNOWN_ID', `unknown music mood "${sb.meta.music_mood}" (known: ${catalog.moods.join(', ')})`, 'meta.music_mood');
 }
 
-function validateCast(sb: Storyboard, catalog: CatalogView, err: Report): Set<string> {
-  const ids = new Set<string>();
+function validateCast(sb: Storyboard, catalog: CatalogView, err: Report): Map<string, Cast> {
+  const cast = new Map<string, Cast>();
   for (const member of sb.cast) {
-    if (ids.has(member.id)) err('L5_DUP_ID', `duplicate cast id "${member.id}"`, `cast.${member.id}`);
-    ids.add(member.id);
+    if (cast.has(member.id)) err('L5_DUP_ID', `duplicate cast id "${member.id}"`, `cast.${member.id}`);
+    cast.set(member.id, member);
     if (!catalog.has(member.voice, 'voice')) err('L2_UNKNOWN_ID', `unknown voice "${member.voice}"`, `cast.${member.id}`);
-    if (member.char !== 'none' && !catalog.has(member.char, 'character')) err('L2_UNKNOWN_ID', `unknown character "${member.char}"`, `cast.${member.id}`);
+    if (member.char === 'none') continue;
+    if (!catalog.has(member.char, 'character')) err('L2_UNKNOWN_ID', `unknown character "${member.char}"`, `cast.${member.id}`);
+    else if (!(member.variant in catalog.character(member.char).variants)) {
+      err('L2_UNKNOWN_ID', `unknown variant "${member.variant}" of ${member.char} (known: ${Object.keys(catalog.character(member.char).variants).join(', ')})`, `cast.${member.id}`);
+    }
   }
   if (!sb.cast.some((c) => c.role === 'narrator')) err('L5_NO_NARRATOR', 'the cast needs at least one narrator', 'cast');
-  return ids;
+  return cast;
 }
 
 function checkId(id: string, pattern: RegExp, what: string, ref: string, seen: Set<string>, err: Report): void {
@@ -89,7 +94,7 @@ function checkId(id: string, pattern: RegExp, what: string, ref: string, seen: S
   seen.add(id);
 }
 
-function validateShot(shot: Shot, castIds: Set<string>, catalog: CatalogView, seenIds: Set<string>, r: { err: Report; warn: Report }): void {
+function validateShot(shot: Shot, cast: ReadonlyMap<string, Cast>, catalog: CatalogView, seenIds: Set<string>, r: { err: Report; warn: Report }): void {
   const { err, warn } = r;
   const ref = shot.id;
 
@@ -125,7 +130,7 @@ function validateShot(shot: Shot, castIds: Set<string>, catalog: CatalogView, se
   shot.lines.forEach((line) => {
     checkId(line.id, LINE_ID, 'line', line.id, seenIds, err);
     if (!line.id.startsWith(`${shot.id}.`)) err('L5_ID_FORMAT', `line id "${line.id}" must start with its shot id "${shot.id}."`, line.id);
-    if (!castIds.has(line.speaker)) err('L5_UNKNOWN_SPEAKER', `line speaks as "${line.speaker}", who is not in the cast`, line.id);
+    if (!cast.has(line.speaker)) err('L5_UNKNOWN_SPEAKER', `line speaks as "${line.speaker}", who is not in the cast`, line.id);
   });
 
   // ---------------------------------------------------------------- L4: anchors and beats
@@ -137,6 +142,9 @@ function validateShot(shot: Shot, castIds: Set<string>, catalog: CatalogView, se
   });
   const present = new Set<string>(['start', 'end']);
   for (const l of anchors.lines) for (const a of l.anchors) present.add(a.id);
+
+  // ---------------------------------------------------------------- stage: actors and actor beats (refs: s2.1.layout.actors[1], s2.1.beats[0]; the `point` target is an ordinary target below)
+  for (const p of checkStage(shot.layout, shot.beats, template, cast, catalog)) err(p.code, p.msg, `${ref}.${p.at.replace(/\]\.[a-z]+$/, ']')}`);
 
   const legalTargets = new Set(flat.targets.filter((t) => template.beatTargets.includes(t)));
   let wordBeats = 0;

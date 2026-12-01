@@ -1,6 +1,7 @@
 // L7 cast and voice: who the cast is, whether the voices are distinct, whether the style's cast rules hold.
 // Rules that need something the catalog may not have yet are scaled to it: "a cartoon needs two actors with a character" only
 // applies when the catalog offers characters, and "distinct voices" never asks for more voices than the catalog has.
+import type { CatalogView } from '@ideareel/catalog';
 import type { Cast } from '@ideareel/contracts';
 import { CAST_ID_PATTERN } from './constants.ts';
 import type { Findings } from './findings.ts';
@@ -9,6 +10,7 @@ import type { StyleName, Vocab } from './types.ts';
 
 export interface CastCheck {
   out: Findings;
+  view: CatalogView;
   vocab: Vocab;
   cast: readonly Cast[];
   /** The declared style of the video (the script's style, the storyboard's meta.style). */
@@ -23,7 +25,7 @@ export interface CastCheck {
 
 export function checkCast(c: CastCheck): void {
   const { out, vocab, cast, style, speakers, path } = c;
-  // ids, names, voices and characters: in a storyboard pass the contracts' validator has already checked all of it
+  // ids, names, voices, characters and variants: in a storyboard pass the contracts' validator has already checked all of it
   if (c.mode === 'script') {
     const seen = new Set<string>();
     cast.forEach((member, i) => {
@@ -35,7 +37,11 @@ export function checkCast(c: CastCheck): void {
       seen.add(member.id);
       if (member.name.trim() === '') out.warn('L5_EMPTY_FIELD', `cast member ${JSON.stringify(member.id)} has no name`, { path: `${at}.name` });
       resolveId(out, vocab, 'voice', member.voice, `${at}.voice`);
-      resolveId(out, vocab, 'character', member.char, `${at}.char`);
+      const char = resolveId(out, vocab, 'character', member.char, `${at}.char`);
+      if (char !== undefined && char !== 'none') {
+        const variants = Object.keys(c.view.character(char).variants).sort();
+        if (!variants.includes(member.variant)) out.error('L2_UNKNOWN_ID', `unknown variant ${JSON.stringify(member.variant)} of ${char}`, { path: `${at}.variant`, allowed: variants });
+      }
     });
   }
 

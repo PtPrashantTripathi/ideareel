@@ -23,5 +23,6 @@ export { lineFramesOf, msToFramesCeil, prepareLine } from './lines.ts';
 export type { PreparedLine, PreparedWord } from './lines.ts';
 export { buildFitReport } from './fit-report.ts';
 export type { FitInput } from './fit-report.ts';
-export { buildVisemeStub } from './visemes.ts';
+export { buildVisemes, unitsOfWord } from './visemes.ts';
+export type { MouthUnit, SpokenLine, SpokenWord, VisemeTracks } from './visemes.ts';
 export { resolveActors, resolveProps } from './actors.ts';

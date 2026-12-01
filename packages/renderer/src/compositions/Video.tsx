@@ -45,7 +45,7 @@ const presentationFor = (id: string): AnyPresentation => {
   }
 };
 
-const ShotView = ({ scene, shot, theme }: { scene: ResolvedScene; shot: ResolvedShot; theme: Theme }) => {
+const ShotView = ({ scene, shot, theme, timeline }: { scene: ResolvedScene; shot: ResolvedShot; theme: Theme; timeline: ResolvedTimeline }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const Template = templateFor(shot.template);
@@ -57,16 +57,16 @@ const ShotView = ({ scene, shot, theme }: { scene: ResolvedScene; shot: Resolved
   return (
     <AbsoluteFill style={{ transform: `translateX(${cam.translateX}px) scale(${cam.scale})`, transformOrigin: '50% 50%' }}>
       <Background id={scene.bg} theme={theme} sceneFrame={sceneFrame} />
-      <Template shot={shot} plan={plan} theme={theme} frame={frame} fps={fps} />
+      <Template shot={shot} plan={plan} theme={theme} frame={frame} fps={fps} cast={timeline.cast} visemes={timeline.visemes} />
     </AbsoluteFill>
   );
 };
 
-const SceneView = ({ scene, theme }: { scene: ResolvedScene; theme: Theme }) => (
+const SceneView = ({ scene, theme, timeline }: { scene: ResolvedScene; theme: Theme; timeline: ResolvedTimeline }) => (
   <AbsoluteFill>
     {scene.shots.map((shot) => (
       <Sequence key={shot.id} from={shot.from - scene.from} durationInFrames={shot.frames} name={shot.id}>
-        <ShotView scene={scene} shot={shot} theme={theme} />
+        <ShotView scene={scene} shot={shot} theme={theme} timeline={timeline} />
       </Sequence>
     ))}
   </AbsoluteFill>
@@ -100,7 +100,7 @@ export const Video = ({ timeline, format, view }: VideoProps) => {
             }
             parts.push(
               <TransitionSeries.Sequence key={scene.id} durationInFrames={scene.frames} name={scene.id}>
-                <SceneView scene={scene} theme={theme} />
+                <SceneView scene={scene} theme={theme} timeline={timeline} />
               </TransitionSeries.Sequence>,
             );
             return parts;

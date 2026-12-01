@@ -1,12 +1,15 @@
-CATALOG DIGEST v1
+CATALOG DIGEST v2
 Use only the ids listed here, spelled exactly (lowercase). Slot notation: key:tN = text of at most N characters; "?" = optional (use "" to leave it empty); key:A-BxL(tN+icon) = A to B items, each text at most N characters, each with an icon.
 
 ## TEMPLATES (id | family | guidance)
 tpl.big_number | explainer | use: a single striking number, percentage, price, date or quantity is the point of the scene; avoid: several numbers have to be compared (use bullets) or there is no figure; not within 2 scenes of itself
 tpl.bullets | explainer | use: listing 2-5 parallel points, features, steps or causes; avoid: a single big idea, a number, or a comparison of two sides; not within 1 scene of itself
 tpl.callout | explainer | use: one key idea, a myth versus fact, a warning, a tip or a takeaway should stand out from the rest of the video; avoid: listing several parallel points (use bullets) or showing a single number (use big_number); not within 2 scenes of itself
+tpl.dialogue_two | character (talking head) | use: two characters talk, argue, joke or teach each other; the cartoon workhorse; avoid: one voice explains alone (use host) or the scene needs data or lists; may repeat | actors left, right (exactly 2)
+tpl.host | character (talking head) | use: a character introduces, explains or comments on one idea; the host speaks to the viewer; avoid: listing several points (use bullets) or showing a figure (use big_number); not within 1 scene of itself | actors host (exactly 1)
 tpl.outro | explainer | use: the last scene of a video; avoid: anywhere except the end; once per video
 tpl.quote | explainer | use: a principle, a famous saying, a rule of thumb or a definition deserves to be read in full; avoid: the sentence is long, technical or needs several parts (use bullets or a callout); not within 3 scenes of itself
+tpl.reaction | character (talking head) | use: a punchline, a surprise or a moment of thinking needs a face; keep it short; avoid: the scene has real content to read; not within 2 scenes of itself | actors center (exactly 1)
 tpl.title | explainer | use: the first scene of a video, or a chapter heading; avoid: the middle of an explanation that needs detail or numbers; once per video
 
 ## BACKGROUNDS
@@ -29,8 +32,9 @@ voice.lively_m | narrator, male, lively, playful
 voice.narrator_f | narrator, female, warm, clear
 voice.narrator_m | narrator, male, steady, calm
 
-## CHARACTERS
-none in this catalog: every cast member uses char "none" (voice only)
+## CHARACTERS (id | description | variants; a cast member picks one variant)
+char.juno | Juno, a friendly bald stick figure with a round head and a warm smile. Curious and calm; a good host, student or narrator. | variants default, shades
+char.kai | Kai, a bald stick figure who wears sunglasses. Confident and a bit cheeky; a good expert, rival or joker. | variants bare, default
 
 ## MUSIC MOODS
 calm, curious, dramatic, playful, upbeat

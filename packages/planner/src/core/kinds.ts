@@ -1,7 +1,7 @@
 // Where the wire objects hold ids, and which closed list each position draws from. One table per wire object drives three things:
 // case-insensitive normalization before zod, the "nearest allowed ids" in findings, and the choice of finding code.
 import { ANCHOR_IDS } from '@ideareel/contracts';
-import { CAST_ROLES, ENERGIES, FACINGS, HOLD_VALUES, PAUSE_VALUES, SCENE_KINDS, STYLE_NAMES, SYNCS } from './constants.ts';
+import { CAST_ROLES, ENERGIES, FACINGS, HOLD_VALUES, LOOK_VALUES, PAUSE_VALUES, SCENE_KINDS, STYLE_NAMES, SYNCS, VALUE_ACTS } from './constants.ts';
 import type { IdKind, IdPath, TemplateSpec, Vocab } from './types.ts';
 import { isRecord, jsonPath, nearestNumber, normalizeId, snapUnique } from './util.ts';
 
@@ -33,6 +33,10 @@ export const KIND_LABEL: Record<IdKind, string> = {
   energy: 'energy',
   role: 'cast role',
   facing: 'facing',
+  pose: 'pose',
+  expr: 'expression',
+  emote: 'emote',
+  look: 'gaze',
 };
 
 /** The closed list for a kind, or null when the list depends on the video (cast ids are whatever the script's cast declares). */
@@ -49,7 +53,12 @@ export function allowedOf(kind: IdKind, vocab: Vocab): readonly string[] | null 
     case 'mood':
     case 'target':
     case 'emphasis':
+    case 'pose':
+    case 'expr':
+    case 'emote':
       return vocab[kind];
+    case 'look':
+      return LOOK_VALUES;
     case 'character':
       return [...vocab.character, 'none'];
     case 'focus':
@@ -110,6 +119,8 @@ export function sceneIdPaths(specs: readonly TemplateSpec[]): IdPath[] {
     { path: ['shots', '*', 'beats', '*', 'move'], kind: 'camera' },
     { path: ['shots', '*', 'beats', '*', 'focus'], kind: 'focus' },
     { path: ['shots', '*', 'beats', '*', 'who'], kind: 'cast' },
+    // a beat's value is a name from a different list for each act
+    ...VALUE_ACTS.map((act): IdPath => ({ path: ['shots', '*', 'beats', '*', 'value'], kind: act, act })),
   ];
   const iconSlots = new Set(specs.flatMap((t) => t.slots.filter((s) => s.kind === 'items' && s.icon).map((s) => s.key)));
   for (const key of [...iconSlots].sort()) paths.push({ path: ['shots', '*', 'layout', 'slots', key, '*', 'icon'], kind: 'icon' });
@@ -117,6 +128,8 @@ export function sceneIdPaths(specs: readonly TemplateSpec[]): IdPath[] {
     paths.push(
       { path: ['shots', '*', 'layout', 'actors', '*', 'who'], kind: 'cast' },
       { path: ['shots', '*', 'layout', 'actors', '*', 'facing'], kind: 'facing' },
+      { path: ['shots', '*', 'layout', 'actors', '*', 'pose'], kind: 'pose' },
+      { path: ['shots', '*', 'layout', 'actors', '*', 'expr'], kind: 'expr' },
       { path: ['shots', '*', 'layout', 'props', '*', 'held_by'], kind: 'cast' },
     );
   }
@@ -138,9 +151,16 @@ export const SCENE_NUMBER_PATHS: NumberPath[] = [
 
 const segmentMatches = (pattern: string, segment: string | number): boolean => (pattern === '*' ? typeof segment === 'number' : pattern === String(segment));
 
-/** The id kind at a concrete path (zod issue paths hold numbers for array indices), or undefined. */
-export function kindAt(table: readonly IdPath[], path: readonly (string | number)[]): IdKind | undefined {
-  return table.find((entry) => entry.path.length === path.length && entry.path.every((seg, i) => segmentMatches(seg, path[i] as string | number)))?.kind;
+/** The `act` of the object that holds the leaf at `path` inside `root` (the sibling that decides which list a beat value draws from). */
+function actAt(root: unknown, path: readonly (string | number)[]): unknown {
+  let node = root;
+  for (const seg of path.slice(0, -1)) node = Array.isArray(node) && typeof seg === 'number' ? node[seg] : isRecord(node) && typeof seg === 'string' ? node[seg] : undefined;
+  return isRecord(node) ? node.act : undefined;
+}
+
+/** The id kind at a concrete path (zod issue paths hold numbers for array indices), or undefined. `root` resolves entries that depend on a sibling `act`. */
+export function kindAt(table: readonly IdPath[], path: readonly (string | number)[], root?: unknown): IdKind | undefined {
+  return table.find((entry) => entry.path.length === path.length && entry.path.every((seg, i) => segmentMatches(seg, path[i] as string | number)) && (entry.act === undefined || actAt(root, path) === entry.act))?.kind;
 }
 
 /** Every leaf a table entry addresses inside `root`: the container, its key and the concrete path. */
@@ -185,6 +205,7 @@ export function normalizeWire(raw: unknown, idPaths: readonly IdPath[], numberPa
   for (const entry of idPaths) {
     const allowed = allowedOf(entry.kind, vocab);
     for (const { parent, key, trail } of leaves(value, entry.path)) {
+      if (entry.act !== undefined && (isRecord(parent) ? parent.act : undefined) !== entry.act) continue;
       const current = (parent as Record<string | number, unknown>)[key];
       if (typeof current !== 'string') continue;
       const tidy = normalizeId(current);

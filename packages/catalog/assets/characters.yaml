@@ -1,0 +1,29 @@
+# Hand-drawn stick-figure characters (pencil and ink, like the owner's reference image, kept out of git in .ideareel/stick-figure/sample.jpg). The renderer draws them in code (packages/renderer/src/rig):
+# round head (bald), oval body, line limbs, a smile, optional sunglasses. Poses, expressions and emotes are the closed vocabularies Claude may use.
+defaults:
+  kind: character
+  schemaVersion: 1
+  version: '1'
+  license: LicenseRef-ideareel-original
+  source: original
+  author: ideareel
+  attribution_required: false
+  redistributable: true
+  files: []
+  rig: stick
+  poses: [pose.idle, pose.talk, pose.wave, pose.arms_up, pose.hips, pose.point, pose.think, pose.shrug]
+  expressions: [expr.neutral, expr.happy, expr.surprised, expr.sad, expr.thinking, expr.angry, expr.smug, expr.confused]
+  emotes: [emote.idea, emote.question, emote.exclaim, emote.sweat]
+manifests:
+  - id: char.juno
+    tags: [stick-figure, friendly, bald, host, narrator, curious]
+    description_for_llm: Juno, a friendly bald stick figure with a round head and a warm smile. Curious and calm; a good host, student or narrator.
+    variants:
+      default: { shades: false }
+      shades: { shades: true }
+  - id: char.kai
+    tags: [stick-figure, cool, bald, sunglasses, expert, joker, confident]
+    description_for_llm: Kai, a bald stick figure who wears sunglasses. Confident and a bit cheeky; a good expert, rival or joker.
+    variants:
+      default: { shades: true }
+      bare: { shades: false }

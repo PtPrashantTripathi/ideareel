@@ -46,7 +46,7 @@ const WRITING = `WRITING RULES
 3. Word budget. The total stays within ${pct(TOTAL_WORDS_TOLERANCE.warn)} of WORD_BUDGET and each scene within ${pct(WORD_TARGET_TOLERANCE)} of its word_target.
 4. Show, don't tell. Numbers, lists, comparisons and processes go on data and list templates; characters carry opinions, jokes and dialogue. Slides carry short phrases, not sentences; put digits on slides. In spoken lines avoid URLs and symbols such as $ % & @ #; write "percent" and spell acronyms that are not words with spaces ("G P U").
 5. Variety. Never the same template twice in a row and respect each template's repeat distance in the CATALOG. Never keep the same background for more than ${BG_RUN_MAX} scenes in a row and, from ${VARIETY_MIN_SCENES} scenes up, use at least ${MIN_DISTINCT_BACKGROUNDS} different backgrounds. Vary the camera moves. Use at most ${MAX_NON_CUT_TRANSITIONS} transition types besides tr.cut, and tr.cut for the first scene. At most ${TALKING_HEAD_RUN.explainer} talking-head shots in a row (${TALKING_HEAD_RUN.cartoon} in cartoons).
-6. Cast. An explainer has exactly one narrator. A cartoon has at least two actors, each with a character and a different voice; the narrator may be voice only (char "none"). Cast ids are lowercase letters, digits and underscores, at most 12 characters, starting with a letter. In dialogue alternate speakers and keep each speaker on the same side within a scene.
+6. Cast. An explainer has exactly one narrator: a voice only (char "none") or a catalog character who hosts. A cartoon or mixed video has two actors, each with a different catalog character, a variant and a different voice, plus a voice-only narrator who speaks the opening and closing lines. Cast ids are lowercase letters, digits and underscores, at most 12 characters, starting with a letter. In dialogue alternate speakers and keep each speaker on the same side within a scene.
 7. Tone and safety. Match the requested tone. Never impersonate a real person. Do not invent statistics: when unsure, use qualitative wording.
 8. pause_after_ms is one of ${PAUSE_VALUES.join(', ')}: 250 between sentences, 500-800 after a thought, 1200 for a dramatic beat.`;
 
@@ -54,6 +54,7 @@ const SCRIPT_RULES = `SCRIPT TASK
 Write the whole video: title, logline, style, music_mood, palette, the cast and one entry per scene.
 - Plan every scene with kind, takeaway, bg, energy, lead_template (the template its first shot should use), transition_in, word_target (follow the per-scene targets you are given), visual_idea (at most ${MAX_VISUAL_IDEA_CHARS} characters: what the viewer sees) and its lines.
 - Use the number of scenes you are told to aim for. Choose lead_template by the template's "use when" in the CATALOG: data and lists on the templates built for them, and the title and closing templates only where their description says.
+- Scenes of kind dialogue lead with the two-actor template; an explainer may use the host template with a narrator character. Dialogue lines are short and alternate between the two actors.
 - The style and tone you are given are fixed unless the task says you may choose. Plain narration only: no {#aN} markers in the script.`;
 
 const STAGE_RULES = `STAGING RULES
@@ -62,7 +63,8 @@ const STAGE_RULES = `STAGING RULES
 - Beats. Every shot with narration has at least one beat tied to a spoken word, about one beat per ${WORDS_PER_BEAT} words, ${BEATS_PER_SHOT.min}-${BEATS_PER_SHOT.max} per shot, so something happens about every 3 seconds. A beat's "at" is a marker id or "start"/"end" (the shot edges, which do not count as spoken-word anchors). sync "lead" has the visual settled when the word starts (reveals), "on" starts it with the word (sound effects, emphasis), "after" starts it when the word ends (reactions). Use only acts the template supports and only targets that exist in that shot's layout (item3 needs three items).
 - Camera. Pick a move from the CATALOG; its focus is a target of the layout, or "full".
 - Silent shots (no lines, for example a reaction) need hold_ms of at least 1000. hold_ms is one of ${HOLD_VALUES.join(', ')}: a minimum shot length, 0 meaning as long as the speech needs.
-- In a dialogue scene include a reaction shot: no lines, an expression beat, hold_ms of 1000 or more. The speaker of a shot is on stage in that shot.`;
+- Characters. A talking-head layout lists its actors, each once: who (a cast id with a character), slot, pose, expr and facing "auto". Use only the actor slots, poses, expressions and emotes in the CATALOG. The speaker of a shot is on stage in that shot, on the same side throughout the scene; the other actor reacts with an expr or pose beat. A look beat is viewer, left, right, up or down; a point beat aims at an actor slot or a slot of the layout.
+- In a dialogue scene include a reaction shot now and then: no lines, an expression beat, hold_ms of 1000 or more.`;
 
 /** System rules of the script call (docs/design/01 section 3). */
 export const SCRIPT_SYSTEM_RULES = [INTRO, TASKS, WRITING, SCRIPT_RULES].join('\n\n');

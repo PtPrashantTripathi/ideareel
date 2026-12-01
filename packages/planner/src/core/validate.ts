@@ -74,7 +74,7 @@ export function validateScript(script: ScriptWire, brief: Brief, view: CatalogVi
     out.error('L2_TOO_MANY_TRANSITIONS', `at most ${MAX_NON_CUT_TRANSITIONS} transition types besides ${CUT}; found ${[...nonCut].join(', ')}`, { path: 'scenes', allowed: [CUT, ...[...nonCut].slice(0, MAX_NON_CUT_TRANSITIONS)] });
   }
 
-  checkCast({ out, vocab, cast: script.cast, style: script.style, speakers, path: 'cast', mode: 'script' });
+  checkCast({ out, view, vocab, cast: script.cast, style: script.style, speakers, path: 'cast', mode: 'script' });
   checkBudget({ out, brief, sceneWords, targets: script.scenes.map((s) => s.word_target), mode: 'script' });
   checkVariety({ out, view, vocab, specs, style: script.style, backgrounds, shots, mode: 'script' });
   return out.diags;
@@ -142,15 +142,17 @@ function checkSceneVariety(env: ShotEnv, body: SceneBodyWire, ctx: SceneContext,
   }
 }
 
-/** Dialogue scenes want a reaction shot; an actor keeps their side of the screen for the whole scene. */
+/** Dialogue scenes want a reaction shot; an actor keeps their side of the screen for the whole two-shot scene. */
 function checkSceneStage(env: ShotEnv, body: SceneBodyWire, ctx: SceneContext, facts: readonly ShotFacts[]): void {
   const { out, specs } = env;
   const talking = facts.some((f) => f.template !== undefined && specs[f.template]?.talkingHead);
   if (ctx.script.kind === 'dialogue' && talking && !body.shots.some((s) => s.lines.length === 0)) {
     out.warn('L7_NO_REACTION_SHOT', 'a dialogue scene needs a reaction shot: no lines, an expression beat and hold_ms of 1000 or more', { path: 'shots' });
   }
+  // only a shot with two actors has sides: a close-up (reaction: center) or a host stands alone, and the rule does not apply to it
   const side = new Map<string, string>();
   body.shots.forEach((shot, i) => {
+    if ((specs[shot.layout.template]?.actors?.max ?? 0) < 2) return;
     (shot.layout.actors ?? []).forEach((actor, k) => {
       const earlier = side.get(actor.who);
       if (earlier !== undefined && earlier !== actor.slot) out.warn('L7_SLOT_SWAP', `${quote(actor.who)} stood on the ${earlier} and now stands on the ${actor.slot}; keep each speaker on one side within a scene`, { path: `shots[${i}].layout.actors[${k}].slot` });
@@ -161,12 +163,12 @@ function checkSceneStage(env: ShotEnv, body: SceneBodyWire, ctx: SceneContext, f
 
 // ---------------------------------------------------------------- the whole video
 
-/** A contracts finding with its ref ("s2.1.beats[0]", "scenes.0.shots.1") turned into a scene and a path relative to that scene. */
+/** A contracts finding with its ref ("s2.1.beats[0]", "s2.1.layout.actors[1]", "scenes.0.shots.1") turned into a scene and a path relative to that scene. */
 function fromContracts(d: Diag, sb: Storyboard): PlannerDiag {
   const diag: PlannerDiag = { ...d };
   const ref = d.ref;
   if (ref === undefined) return diag;
-  const idRef = /^(s\d+)(?:\.(\d+))?(?:\.(\d+)|\.beats\[(\d+)\])?$/.exec(ref);
+  const idRef = /^(s\d+)(?:\.(\d+))?(?:\.(\d+)|\.beats\[(\d+)\]|\.layout\.actors(?:\[(\d+)\])?)?$/.exec(ref);
   if (idRef) {
     const scene = sb.scenes.find((s) => s.id === idRef[1]);
     diag.scene = idRef[1];
@@ -175,7 +177,7 @@ function fromContracts(d: Diag, sb: Storyboard): PlannerDiag {
       if (shotIndex >= 0) {
         const base = `shots[${shotIndex}]`;
         const lineIndex = idRef[3] === undefined ? -1 : (scene.shots[shotIndex]?.lines.findIndex((l) => l.id === `${idRef[1]}.${idRef[2]}.${idRef[3]}`) ?? -1);
-        diag.path = lineIndex >= 0 ? `${base}.lines[${lineIndex}]` : idRef[4] !== undefined ? `${base}.beats[${idRef[4]}]` : base;
+        diag.path = lineIndex >= 0 ? `${base}.lines[${lineIndex}]` : idRef[4] !== undefined ? `${base}.beats[${idRef[4]}]` : ref.includes('.layout.actors') ? `${base}.layout.actors${idRef[5] === undefined ? '' : `[${idRef[5]}]`}` : base;
       }
     }
     return diag;
@@ -228,7 +230,7 @@ export function validatePlan(storyboard: Storyboard, brief: Brief, view: Catalog
   if (last && sb.scenes.length > 1 && last.kind !== 'outro' && last.kind !== 'recap') whole.warn('L5_SCENE_KIND', `the last scene should be an outro or a recap, it is "${last.kind}"`, { scene: last.id, path: 'kind', allowed: ['outro', 'recap'] });
   checkBudget({ out: whole, brief, sceneWords, mode: 'plan' });
   checkVariety({ out: whole, view, vocab, specs, style: sb.meta.style, backgrounds: sb.scenes.map((s) => s.bg), shots, mode: 'plan' });
-  checkCast({ out: whole, vocab, cast: sb.cast, style: sb.meta.style, speakers, path: 'cast', mode: 'plan' });
+  checkCast({ out: whole, view, vocab, cast: sb.cast, style: sb.meta.style, speakers, path: 'cast', mode: 'plan' });
   diags.push(...whole.diags);
   return diags;
 }

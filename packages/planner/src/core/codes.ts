@@ -19,7 +19,7 @@ export const FINDING_CODES = {
   L1_ID_NORMALIZED: 'ids were trimmed, lower-cased or snapped to the unique nearest catalog id before validation (info)',
   L1_VALUE_CLAMPED: 'a pause or hold was moved to the nearest allowed value before validation (info)',
   // L2 catalog ids
-  L2_UNKNOWN_ID: 'an id is not in the catalog (allowed lists the nearest ids)',
+  L2_UNKNOWN_ID: 'an id is not in the catalog, or a pose, expression or variant is not one the character has (allowed lists the nearest ids)',
   L2_ID_CASE: 'an id differs from a catalog id only by case or whitespace',
   L2_FIRST_TRANSITION: 'the first scene has a transition; it has nothing to transition from',
   L2_TOO_MANY_TRANSITIONS: 'more than two transition types besides tr.cut',
@@ -27,6 +27,9 @@ export const FINDING_CODES = {
   L3_LAYOUT: 'the layout does not match the template (missing, unknown or mistyped slot)',
   L3_SLOT_TOO_LONG: 'a slot text is longer than the template allows',
   L3_ITEMS_COUNT: 'an items slot has too few or too many items',
+  L3_ACTOR_SLOT: 'an actor stands on a slot the template does not have, or two actors share one',
+  L3_ACTOR_COUNT: 'a talking-head template has fewer or more actors than it takes',
+  L3_ACTOR_FACING: 'an actor\'s facing is not auto, front, left or right',
   // L4 anchors and beats
   L4_ANCHOR_SYNTAX: 'a {#aN} marker is invalid, duplicated, out of reading order or not directly before a word',
   L4_EMPTY_LINE: 'a line has no words',
@@ -38,7 +41,7 @@ export const FINDING_CODES = {
   L4_BEAT_ANCHOR_MISSING: 'a beat is anchored to a marker the shot does not define',
   L4_BEAT_ACT_UNSUPPORTED: 'the template does not support the beat act',
   L4_BEAT_TARGET_ILLEGAL: 'a beat or camera target does not exist in this shot',
-  L4_BEAT_VALUE: 'a beat value (emphasis style) is not allowed',
+  L4_BEAT_VALUE: 'a beat value (emphasis style, pose, expression, emote or gaze) is not allowed',
   // L5 structure and budgets
   L5_DUP_ID: 'duplicate id',
   L5_ID_FORMAT: 'an id does not have the required shape',
@@ -82,6 +85,8 @@ export const FINDING_CODES = {
   L7_UNKNOWN_ACTOR: 'a layout or beat names someone who is not in the cast',
   L7_SPEAKER_OFF_STAGE: 'a speaker with a body is not on stage in their shot',
   L7_ACTOR_DUP: 'an actor appears twice in one shot',
+  L7_ACTOR_NO_CHARACTER: 'a cast member without a character (char "none") is put on stage',
+  L7_BEAT_OFF_STAGE: 'an actor beat names someone who is not on stage in its shot',
   L7_SLOT_SWAP: 'an actor changes sides within a scene',
   L7_NO_REACTION_SHOT: 'a dialogue scene has no reaction shot',
   // L8 text hygiene

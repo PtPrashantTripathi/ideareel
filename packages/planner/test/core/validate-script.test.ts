@@ -1,7 +1,7 @@
 import { catalogView, type AnyManifest, type CatalogView } from '@ideareel/catalog';
 import { describe, expect, it } from 'vitest';
 import { autofixScript, parseAsk, validateScript, type Brief, type PlannerDiag, type ScriptWire } from '../../src/core/index.ts';
-import { briefFor, catalog, codesOf, errorCodes, errorsOf, gallery, golden, syntheticCatalog, view, wireOf } from './helpers.ts';
+import { briefFor, cartoon, catalog, codesOf, errorCodes, errorsOf, gallery, golden, restrictView, syntheticCatalog, view, wireOf } from './helpers.ts';
 
 // validateScript: stage 1. Ids, cast, lines, the word budget and the planned variety, all rooted at "script".
 
@@ -51,7 +51,7 @@ describe('ids and meta', () => {
   it('an unknown voice, character, palette, mood, template or transition each raise L2_UNKNOWN_ID at their path', () => {
     const s = base();
     s.cast[0]!.voice = 'voice.ghost_zzz';
-    s.cast[0]!.char = 'char.juno';
+    s.cast[0]!.char = 'char.ghost_zzz';
     s.palette = 'pal.neon_zzzzz';
     s.music_mood = 'furious';
     s.scenes[0]!.lead_template = 'tpl.nothing_here';
@@ -289,18 +289,35 @@ describe('cast and voice (L7)', () => {
     expect(find(check(s), 'L7_CAST_UNUSED')).toMatchObject({ level: 'warn', path: 'script.cast[1]' });
   });
 
-  it('a cartoon needs two actors with a character only when the catalog has characters', () => {
-    const juno = { id: 'char.juno', kind: 'character', schemaVersion: 1, version: '1', tags: ['human'], description_for_llm: 'Juno', license: 'LicenseRef-ideareel-original', source: 'original', author: 'ideareel', attribution_required: false, redistributable: true, files: [] } as unknown as AnyManifest;
-    const withChars = catalogView({ ...catalog, manifests: [...catalog.manifests, juno] });
+  it('a cartoon needs two actors with a character, but only when the catalog has characters', () => {
     const cartoon = parseAsk({ idea: 'a skit about planes', ask: '80 seconds' });
+    const noChars = restrictView(view, (_id, kind) => kind !== 'character');
     const s = base();
     s.style = 'cartoon';
-    expect(find(check(s, cartoon), 'L7_CARTOON_CAST')).toBeUndefined(); // the real catalog has no characters: nothing could satisfy it
-    expect(find(check(s, cartoon, withChars), 'L7_CARTOON_CAST')).toMatchObject({ level: 'error', path: 'script.cast', msg: 'a cartoon needs at least two actors with a character, the cast has 0' });
-    s.cast.push(narrator('ben', 'voice.narrator_m', { role: 'actor', char: 'char.juno' }), narrator('zed', 'voice.narrator_f', { role: 'actor', char: 'char.juno' }));
+    expect(find(check(s, cartoon, noChars), 'L7_CARTOON_CAST')).toBeUndefined(); // nothing could satisfy it
+    expect(find(check(s, cartoon), 'L7_CARTOON_CAST')).toMatchObject({ level: 'error', path: 'script.cast', msg: 'a cartoon needs at least two actors with a character, the cast has 0' });
+    s.cast.push(narrator('ben', 'voice.narrator_m', { role: 'actor', char: 'char.juno' }), narrator('zed', 'voice.deep_m', { role: 'actor', char: 'char.kai' }));
     s.scenes[1]!.lines[0]!.speaker = 'ben';
     s.scenes[2]!.lines[0]!.speaker = 'zed';
-    expect(find(check(s, cartoon, withChars), 'L7_CARTOON_CAST')).toBeUndefined();
+    expect(find(check(s, cartoon), 'L7_CARTOON_CAST')).toBeUndefined();
+    s.cast[2]!.char = 'none'; // an actor without a character does not count
+    expect(find(check(s, cartoon), 'L7_CARTOON_CAST')).toMatchObject({ msg: 'a cartoon needs at least two actors with a character, the cast has 1' });
+  });
+
+  it('a variant must exist on the cast member\'s character; a voice-only member has none to check', () => {
+    const s = base();
+    s.cast.push(narrator('ben', 'voice.narrator_m', { role: 'actor', char: 'char.juno', variant: 'shades' }), narrator('zed', 'voice.deep_m', { role: 'actor', char: 'char.kai', variant: 'cape' }));
+    s.scenes[1]!.lines[0]!.speaker = 'ben';
+    s.scenes[2]!.lines[0]!.speaker = 'zed';
+    const hits = check(s).filter((d) => d.path?.endsWith('.variant'));
+    expect(hits).toHaveLength(1);
+    expect(hits[0]).toMatchObject({ level: 'error', code: 'L2_UNKNOWN_ID', path: 'script.cast[2].variant', msg: 'unknown variant "cape" of char.kai', allowed: ['bare', 'default'] });
+  });
+
+  it('the cartoon golden script is clean: two distinct voices, a variant each, a narrator for the title and the outro', () => {
+    const cartoonBrief = briefFor(cartoon);
+    const diags = check(wireOf(cartoon).script, cartoonBrief);
+    expect(diags.map((d) => [d.level, d.code, d.path])).toEqual([]);
   });
 });
 

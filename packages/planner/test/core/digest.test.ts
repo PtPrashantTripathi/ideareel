@@ -55,6 +55,32 @@ describe('the digest of the real catalog', () => {
     }
   });
 
+  it('shows the characters with their variants in both digests, and what they can do in the full one only', () => {
+    for (const id of view.ids('character')) {
+      const variants = Object.keys(view.character(id).variants).sort().join(', ');
+      const line = (text: string): string | undefined => text.split('\n').find((l) => l.startsWith(`${id} |`));
+      expect(line(full), id).toMatch(new RegExp(`variants ${variants}$`));
+      expect(line(light), id).toMatch(new RegExp(`variants ${variants}$`));
+    }
+    for (const name of [...schemas.vocab.pose, ...schemas.vocab.expr, ...schemas.vocab.emote]) {
+      expect(full, name).toContain(name);
+      expect(light, name).not.toContain(name);
+    }
+    expect(full).toContain('gaze (look beats): viewer, left, right, up, down');
+    expect(full).toContain('pose(who, value: a pose)');
+  });
+
+  it('names the actor slots and how many actors each talking-head template takes, and nothing for the others', () => {
+    for (const [id, spec] of Object.entries(schemas.templateSpecs)) {
+      for (const text of [full, light]) {
+        const line = text.split('\n').find((l) => l.startsWith(`${id} |`)) as string;
+        if (spec.actors) expect(line, id).toContain(`actors ${spec.actors.slots.join(', ')} (${spec.actors.min === spec.actors.max ? `exactly ${spec.actors.max}` : `${spec.actors.min}-${spec.actors.max}`})`);
+        else expect(line, id).not.toContain('actors');
+      }
+    }
+    expect(full).toMatch(/^tpl\.dialogue_two \|.*actors left, right \(exactly 2\)/m);
+  });
+
   it('puts the digest hash in step with the digest text', () => {
     const other = buildPlannerSchemas(catalogView(syntheticCatalog(2)));
     expect(other.digest.full).not.toBe(full);

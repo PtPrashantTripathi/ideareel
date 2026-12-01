@@ -273,6 +273,15 @@ describe('wordBudget', () => {
     expect(wordBudget({ targetSeconds: 90, style: 'explainer', tone: 'funny' })).toEqual(wordBudget({ targetSeconds: 90, style: 'explainer' }));
   });
 
+  it('the cartoon brief of the grandfather-paradox idea uses the cartoon profile (fewer words per second of video: four short lines per scene)', () => {
+    const brief = parseAsk({ idea: 'two friends, Juno and Kai, argue whether the grandfather paradox is real', ask: 'about 75 seconds' });
+    expect(brief).toMatchObject({ style: 'cartoon', styleSource: 'parsed', targetSeconds: 75 });
+    expect(brief.budget).toMatchObject({ profile: 'cartoon', wpm: 150, sceneCount: 8, lineCount: 32, words: 135 });
+    const explainer = parseAsk({ idea: 'how the grandfather paradox works', ask: 'about 75 seconds' });
+    expect(explainer.budget).toMatchObject({ profile: 'explainer', wpm: 140, lineCount: 19 });
+    expect(brief.budget.words / brief.budget.wpm).toBeLessThan(explainer.budget.words / explainer.budget.wpm); // more pauses between lines leave less time for words
+  });
+
   it('parseAsk threads the calibration into the brief', () => {
     expect(parseAsk({ idea, ask: '90 seconds' }, { wpsByVoice: { v: 3 } }).budget).toMatchObject({ wpm: 180, words: 229 });
   });

@@ -29,7 +29,7 @@ function tempAssets(mutate: (dir: string) => void): string {
 
 describe('the starter catalog', () => {
   it('loads and contains the M1 starter set', () => {
-    expect(view.ids('template')).toEqual(['tpl.big_number', 'tpl.bullets', 'tpl.callout', 'tpl.outro', 'tpl.quote', 'tpl.title']);
+    expect(view.ids('template')).toEqual(['tpl.big_number', 'tpl.bullets', 'tpl.callout', 'tpl.dialogue_two', 'tpl.host', 'tpl.outro', 'tpl.quote', 'tpl.reaction', 'tpl.title']);
     expect(view.ids('background')).toEqual(['bg.abstract', 'bg.grid', 'bg.paper', 'bg.whiteboard']);
     expect(view.ids('transition')).toEqual(['tr.cut', 'tr.fade']);
     expect(view.ids('camera')).toEqual(['cam.drift', 'cam.hold']);

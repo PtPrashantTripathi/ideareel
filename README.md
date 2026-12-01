@@ -5,9 +5,10 @@ Claude writes the script and storyboard from a catalog of prebuilt things (chara
 props, scene templates, transitions, music and SFX); a deterministic pipeline turns that plus a free
 local voice into video. Narrated explainers and character cartoons share one scene format.
 
-> **Status: M2 (planner + web page, tested offline).** A storyboard, hand-written or planned by Claude from an idea, becomes two finished videos (16:9 and 9:16)
-> with captions, a mastered audio track and QA gates, from the CLI or the local page. The live Claude path has not been run against the real API yet; the real voice is next;
-> see `docs/DECISIONS.md` for the plan and `docs/SPIKES.md` for the measured numbers.
+> **Status: M2-M4 (planner, web page, natural voice, stick-figure characters).** A storyboard, hand-written or planned by Claude from an idea, becomes two finished videos (16:9 and 9:16)
+> with captions, a mastered audio track and QA gates, from the CLI or the local page. The planner has run live against the owner's gateway (about $0.14-0.39 per video). The voice is
+> Kokoro (local, free). Two bald pencil-style stick-figure characters act in `tpl.host`, `tpl.dialogue_two` and `tpl.reaction` scenes (`fixtures/golden/cartoon`).
+> See `docs/DECISIONS.md` for the plan and `docs/SPIKES.md` for the measured numbers.
 
 ```
 idea -> ask parser -> Claude script -> Claude per-scene staging -> validators/repair -> storyboard.json
@@ -26,7 +27,7 @@ pnpm verify                                # catalog build, typecheck, lint, uni
 
 # the golden example: a hand-written storyboard -> two MP4s (16:9 and 9:16) in about a minute
 pnpm ideareel new demo --from fixtures/golden/explainer-90s/storyboard.json
-pnpm ideareel voice  -p demo --engine say  # macOS voice for drafts; the real voice arrives in M3
+pnpm ideareel voice  -p demo --engine say  # macOS voice for drafts (Kokoro is the default engine once `setup voice` has run)
 pnpm ideareel compile -p demo
 pnpm ideareel check  -p demo               # layout check of every shot in both formats (+ contact sheets)
 pnpm ideareel render -p demo --allow-dev-voice
@@ -44,8 +45,11 @@ pnpm ideareel render -p how-a-bill-becomes-law --allow-dev-voice           # the
 pnpm ideareel web                                                          # the same thing as a small local page (prints a private link)
 ```
 
-Requirements: macOS on Apple Silicon, Node >= 24 (see `.nvmrc`), pnpm 12, ffmpeg. Later milestones add
-Python 3.12 (Kokoro voice worker, `ideareel setup voice`) and an `ANTHROPIC_API_KEY` (`cp env.example .env`).
+A character cartoon: `pnpm ideareel new cartoon --from fixtures/golden/cartoon/storyboard.json`, then `voice`, `compile`, `check`, `render` as above.
+Listen to every voice first with `pnpm ideareel voice --samples --engine kokoro`; the pencil character sheet is `node tools/character-sheet.ts` (writes `.ideareel/character-sheet.svg`).
+
+Requirements: macOS on Apple Silicon, Node >= 24 (see `.nvmrc`), pnpm 12, ffmpeg, Python 3.12 for the Kokoro voice (`pnpm ideareel setup voice`, optionally
+`--model-dir <local Kokoro-82M clone>`), and an `ANTHROPIC_API_KEY` (`cp env.example .env`) for `make`.
 
 ## Licenses
 

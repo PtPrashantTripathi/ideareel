@@ -1,7 +1,8 @@
+import type { Cast } from '@ideareel/contracts';
 import type { SceneBodyWire } from '../core/index.ts';
 import { buildSceneTask, type SceneFacts } from './messages.ts';
 
-// Two few-shot scene stagings (docs/design/01 section 6): a hook on a title card and an explainer list scene. They sit in the cached
+// Three few-shot scene stagings (docs/design/01 section 6): a hook on a title card, an explainer list scene and a two-character dialogue. They sit in the cached
 // system prefix after the rules, so they must not depend on the catalog beyond ids that every catalog has had from the start, and the
 // text must stay byte-stable. Each one is rendered with the real scene_task builder, so the model sees the exact message format it will
 // receive. test/stages/prompts.test.ts asserts that both validate against the generated schemas and validators of the real catalog:
@@ -11,8 +12,12 @@ import { buildSceneTask, type SceneFacts } from './messages.ts';
 export interface FewShot {
   title: string;
   facts: SceneFacts;
+  /** The cast the example's speakers come from (the tests validate the example against it; the model sees the speakers in the task lines). */
+  cast: Cast[];
   body: SceneBodyWire;
 }
+
+const NARRATOR: Cast = { id: 'narr', name: 'Narrator', role: 'narrator', char: 'none', variant: 'default', voice: 'voice.narrator_f' };
 
 export const FEW_SHOTS: readonly FewShot[] = [
   {
@@ -37,6 +42,7 @@ export const FEW_SHOTS: readonly FewShot[] = [
       prevLastTemplate: null,
       nextLeadTemplate: 'tpl.bullets',
     },
+    cast: [NARRATOR],
     body: {
       shots: [
         {
@@ -79,6 +85,7 @@ export const FEW_SHOTS: readonly FewShot[] = [
       prevLastTemplate: 'tpl.big_number',
       nextLeadTemplate: 'tpl.quote',
     },
+    cast: [NARRATOR],
     body: {
       shots: [
         {
@@ -105,6 +112,74 @@ export const FEW_SHOTS: readonly FewShot[] = [
             { at: 'a3', sync: 'lead', act: 'reveal', target: 'item3' },
           ],
           hold_ms: 0,
+        },
+      ],
+    },
+  },
+  {
+    title: 'a two-character dialogue: both actors listed with a side, pose and expression, the speaker on stage, the listener reacting through a beat, then a silent reaction shot',
+    facts: {
+      sceneId: 's4',
+      total: 6,
+      scene: {
+        kind: 'dialogue',
+        takeaway: 'Two friends disagree about pineapple on pizza.',
+        bg: 'bg.paper',
+        energy: 'high',
+        lead_template: 'tpl.dialogue_two',
+        transition_in: 'tr.fade',
+        word_target: 20,
+        visual_idea: 'Two friends argue across the screen, then one stares in disbelief.',
+        lines: [
+          { speaker: 'juno', text: 'Pineapple on pizza is a crime, and I will say it twice.', pause_after_ms: 250 },
+          { speaker: 'kai', text: 'A sweet and salty crime that tastes amazing.', pause_after_ms: 800 },
+        ],
+      },
+      prevLastTemplate: 'tpl.big_number',
+      nextLeadTemplate: 'tpl.quote',
+    },
+    cast: [
+      NARRATOR,
+      { id: 'juno', name: 'Juno', role: 'actor', char: 'char.juno', variant: 'default', voice: 'voice.energetic_f' },
+      { id: 'kai', name: 'Kai', role: 'actor', char: 'char.kai', variant: 'default', voice: 'voice.deep_m' },
+    ],
+    body: {
+      shots: [
+        {
+          layout: {
+            template: 'tpl.dialogue_two',
+            slots: { lower_third: 'Pizza court' },
+            actors: [
+              { who: 'juno', slot: 'left', pose: 'pose.talk', expr: 'expr.angry', facing: 'auto' },
+              { who: 'kai', slot: 'right', pose: 'pose.idle', expr: 'expr.smug', facing: 'auto' },
+            ],
+            props: [],
+          },
+          camera: { move: 'cam.hold', focus: 'full' },
+          lines: [
+            { speaker: 'juno', text: 'Pineapple on pizza is a {#a1}crime, and I will say it twice.', pause_after_ms: 250 },
+            { speaker: 'kai', text: 'A {#a2}sweet and salty crime that tastes amazing.', pause_after_ms: 800 },
+          ],
+          beats: [
+            { at: 'a1', sync: 'on', act: 'emote', who: 'juno', value: 'emote.exclaim' },
+            { at: 'a2', sync: 'on', act: 'expr', who: 'kai', value: 'expr.happy' },
+          ],
+          hold_ms: 0,
+        },
+        {
+          layout: {
+            template: 'tpl.reaction',
+            slots: { label: '' },
+            actors: [{ who: 'juno', slot: 'center', pose: 'pose.hips', expr: 'expr.confused', facing: 'auto' }],
+            props: [],
+          },
+          camera: { move: 'cam.drift', focus: 'full' },
+          lines: [],
+          beats: [
+            { at: 'start', sync: 'on', act: 'expr', who: 'juno', value: 'expr.confused' },
+            { at: 'end', sync: 'after', act: 'emote', who: 'juno', value: 'emote.question' },
+          ],
+          hold_ms: 2000,
         },
       ],
     },

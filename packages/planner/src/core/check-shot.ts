@@ -4,9 +4,8 @@
 // on an assembled shot: text hygiene and who is on stage. Everything else about a shot is the contracts' validator's business
 // there, and the staging budgets (beat density, shot words, sentence length) were enforced when the scene was staged.
 import type { CatalogView, TemplateManifest } from '@ideareel/catalog';
-import { flattenLayout, isInlineAnchorId, parseShotAnchors, type Cast, type FlatLayout } from '@ideareel/contracts';
+import { checkStage, flattenLayout, isInlineAnchorId, parseShotAnchors, type Cast, type FlatLayout } from '@ideareel/contracts';
 import {
-  ACTOR_ACTS,
   BEATS_PER_SHOT,
   HOLD_VALUES,
   PAUSE_VALUES,
@@ -182,7 +181,6 @@ export function checkShot(env: ShotEnv, shot: ShotWire, base: string): ShotFacts
   const present = new Set<string>(['start', 'end', ...defined]);
   const used = new Set<string>();
   let wordBeats = 0;
-  const castIds = [...cast.keys()];
   shot.beats.forEach((beat, i) => {
     const b = asObj(beat);
     const path = `${base}.beats[${i}]`;
@@ -211,9 +209,6 @@ export function checkShot(env: ShotEnv, shot: ShotWire, base: string): ShotFacts
       resolveId(out, vocab, 'camera', b.move, `${path}.move`);
       if (manifest && b.focus !== 'full') checkTarget(out, b.focus, `${path}.focus`, legal, ['full'], 'camera focus');
     }
-    if (ACTOR_ACTS.includes(act) && !cast.has(str(b.who) ?? '')) {
-      out.error('L7_UNKNOWN_ACTOR', `${JSON.stringify(str(b.who) ?? '')} is not in the cast`, { path: `${path}.who`, allowed: nearest(str(b.who) ?? '', castIds) });
-    }
   });
 
   // L4/L5: beat counts, markers, words, holds
@@ -237,7 +232,8 @@ export function checkShot(env: ShotEnv, shot: ShotWire, base: string): ShotFacts
     out.error('L5_SILENT_HOLD', `a shot without lines needs hold_ms of at least ${SILENT_SHOT_MIN_HOLD_MS}, got ${shot.hold_ms}`, { path: `${base}.hold_ms` });
   }
 
-  if (spec?.talkingHead) checkStage(env, layout, speakers, base);
+  if (manifest) reportStage(env, layout, shot.beats, manifest, base);
+  if (spec?.talkingHead) checkSpeakersOnStage(env, layout, speakers, base);
   return { template, words, speakers };
 }
 
@@ -260,24 +256,26 @@ export function checkPlanShot(env: ShotEnv, shot: ShotWire, base: string): ShotF
     checkHygiene(out, text, `${base}.lines[${i}].text`, 'narration');
     speakers.push(canonicalSpeaker(cast, line.speaker));
   });
-  if (template !== undefined && env.specs[template]?.talkingHead) checkStage(env, layout, speakers, base);
+  if (template !== undefined && env.specs[template]?.talkingHead) checkSpeakersOnStage(env, layout, speakers, base);
   return { template, words, speakers };
 }
 
-/** Talking-head layouts name their actors; every speaker with a body must be one of them, and nobody appears twice. */
-function checkStage(env: ShotEnv, layout: Obj, speakers: readonly string[], base: string): void {
+/**
+ * The contracts' stage check (slots, counts, characters, poses, expressions, actor beats) with this file's paths. validatePlan gets the same findings from validateStoryboard, so they are not repeated in checkPlanShot.
+ */
+function reportStage(env: ShotEnv, layout: Obj, beats: readonly unknown[], manifest: TemplateManifest, base: string): void {
+  for (const p of checkStage(layout, beats, manifest, env.cast, env.view)) {
+    env.out.error(p.code, p.msg, { path: `${base}.${p.at}`, ...(p.allowed ? { allowed: p.allowed } : {}) });
+  }
+}
+
+/** A talking-head shot's speakers that have a body must stand on its stage (who is on stage and who is unknown is the contracts' check). */
+function checkSpeakersOnStage(env: ShotEnv, layout: Obj, speakers: readonly string[], base: string): void {
   const { out, cast } = env;
-  const actors = (Array.isArray(layout.actors) ? layout.actors : []).map(asObj);
-  const onStage: string[] = [];
-  actors.forEach((actor, i) => {
-    const who = str(actor.who) ?? '';
-    if (!cast.has(who)) out.error('L7_UNKNOWN_ACTOR', `${JSON.stringify(who)} is not in the cast`, { path: `${base}.layout.actors[${i}].who`, allowed: nearest(who, [...cast.keys()]) });
-    if (onStage.includes(who)) out.error('L7_ACTOR_DUP', `${JSON.stringify(who)} appears twice in one shot`, { path: `${base}.layout.actors[${i}].who` });
-    onStage.push(who);
-  });
+  const onStage = new Set((Array.isArray(layout.actors) ? layout.actors : []).map((a) => str(asObj(a).who) ?? ''));
   for (const speaker of new Set(speakers)) {
     const member = cast.get(speaker);
-    if (member && member.char !== 'none' && !onStage.includes(speaker)) {
+    if (member && member.char !== 'none' && !onStage.has(speaker)) {
       out.error('L7_SPEAKER_OFF_STAGE', `${JSON.stringify(speaker)} speaks in this shot but is not on stage; add them to layout.actors`, { path: `${base}.layout.actors` });
     }
   }

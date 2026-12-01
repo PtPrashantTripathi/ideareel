@@ -2,8 +2,11 @@ import type { ComponentType } from 'react';
 import { BigNumberTemplate } from './BigNumber.tsx';
 import { BulletsTemplate } from './Bullets.tsx';
 import { CalloutTemplate } from './Callout.tsx';
+import { DialogueTwoTemplate } from './DialogueTwo.tsx';
+import { HostTemplate } from './Host.tsx';
 import { OutroTemplate } from './Outro.tsx';
 import { QuoteTemplate } from './Quote.tsx';
+import { ReactionTemplate } from './Reaction.tsx';
 import { TitleTemplate } from './Title.tsx';
 import type { TemplateProps } from './common.tsx';
 
@@ -16,6 +19,9 @@ export const TEMPLATE_COMPONENTS: Record<string, ComponentType<TemplateProps>> =
   'tpl.big_number': BigNumberTemplate,
   'tpl.quote': QuoteTemplate,
   'tpl.callout': CalloutTemplate,
+  'tpl.host': HostTemplate,
+  'tpl.dialogue_two': DialogueTwoTemplate,
+  'tpl.reaction': ReactionTemplate,
 };
 
 export function templateFor(id: string): ComponentType<TemplateProps> {

@@ -173,7 +173,7 @@ describe('plan() ordering and concurrency', () => {
 });
 
 describe('plan() with the golden storyboards', () => {
-  it.each(['explainer-90s', 'gallery'] as const)('rebuilds %s from a model that answers with its own script and scenes', async (name) => {
+  it.each(['explainer-90s', 'gallery', 'cartoon'] as const)('rebuilds %s from a model that answers with its own script and scenes', async (name) => {
     const golden = goldenStoryboard(name);
     const wire = wireOf(golden);
     const { result, client } = await run(wire);

@@ -10,7 +10,7 @@ import { buildDuck } from './duck.ts';
 import { buildFitReport } from './fit-report.ts';
 import { sequenceShots, shotBounds, type PlacedLine, type ShotInput } from './layout.ts';
 import { msToFramesCeil, prepareLine, type PreparedLine } from './lines.ts';
-import { buildVisemeStub } from './visemes.ts';
+import { buildVisemes, type SpokenLine } from './visemes.ts';
 
 export interface CompileInput {
   storyboard: Storyboard;
@@ -295,7 +295,12 @@ export function compileTimeline(input: CompileInput): CompileOutput {
   const portrait = segmentCaptions(captionWords, catalog.captionProfile('portrait'), { cfg: cfg.captions, endFrame: totalFrames, format: 'portrait' });
   diags.push(...landscape.diags, ...portrait.diags);
 
-  // ---------------------------------------------------------------- 7. fit report
+  // ---------------------------------------------------------------- 7. visemes: only lines that are actually played move a mouth
+  const spokenLines: SpokenLine[] = allLines
+    .filter((pl) => pl.line.facts !== undefined)
+    .map((pl) => ({ cast: pl.line.cast, from: pl.from, words: pl.line.words.map((w) => ({ text: w.text, from: pl.from + w.from, to: pl.from + w.to })) }));
+
+  // ---------------------------------------------------------------- 8. fit report
   const voices: Record<string, { words: number; seconds: number }> = {};
   const fitScenes: FitReport['scenes'] = scenes.map((scene, k) => {
     let words = 0;
@@ -316,7 +321,7 @@ export function compileTimeline(input: CompileInput): CompileOutput {
   });
   const fit = buildFitReport({ totalFrames, targetS, scenes: fitScenes, voices, cfg: cfg.fit });
 
-  // ---------------------------------------------------------------- 8. key and result
+  // ---------------------------------------------------------------- 9. key and result
   const factKeys: Record<string, string | null> = {};
   for (const ctx of ctxs) for (const line of ctx.lines) factKeys[line.id] = line.facts?.key ?? null;
   const key = hashOf({
@@ -339,7 +344,7 @@ export function compileTimeline(input: CompileInput): CompileOutput {
     meta: { title: storyboard.meta.title, palette: storyboard.meta.palette, musicMood: musicManifest?.mood ?? storyboard.meta.music_mood },
     cast: storyboard.cast.map((c) => ({ id: c.id, name: c.name, char: c.char, variant: c.variant, role: c.role })),
     scenes,
-    visemes: buildVisemeStub(storyboard.cast),
+    visemes: buildVisemes(storyboard.cast, spokenLines, cfg.visemeLeadFrames),
     captions: {
       words: captionWords.map((w) => ({ i: w.i, line: w.line, text: w.text, from: w.from, to: w.to })),
       cues: { landscape: landscape.cues, portrait: portrait.cues },

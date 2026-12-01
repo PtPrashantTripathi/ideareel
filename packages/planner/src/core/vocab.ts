@@ -42,6 +42,7 @@ export function templateSpecOf(m: TemplateManifest): TemplateSpec {
     }),
     beatTargets: [...m.beatTargets],
     acts: [...m.acts],
+    ...(m.actors ? { actors: { slots: [...m.actors.slots], min: m.actors.min, max: m.actors.max } } : {}),
     timing: { ...m.timing },
   };
 }
@@ -64,6 +65,7 @@ export function buildVocab(view: CatalogView, specs: Record<string, TemplateSpec
   const sfx = view.ids('sfx');
   const camera = view.ids('camera');
   const offered = new Set(list.flatMap((t) => t.acts));
+  const characters = view.ids('character').map((id) => view.character(id));
   return {
     template: view.ids('template'),
     background: view.ids('background'),
@@ -78,6 +80,9 @@ export function buildVocab(view: CatalogView, specs: Record<string, TemplateSpec
       .sort()
       .map((key) => `pal.${key}`),
     mood: [...view.moods].sort(),
+    pose: sortedUnique(characters.flatMap((c) => c.poses)),
+    expr: sortedUnique(characters.flatMap((c) => c.expressions)),
+    emote: sortedUnique(characters.flatMap((c) => c.emotes)),
     target: sortedUnique(list.flatMap((t) => t.beatTargets)),
     emphasis: emphasisStyles(view),
     // acts the contracts can express AND some template supports; sfx and camera need something to point at

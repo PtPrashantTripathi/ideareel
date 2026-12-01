@@ -72,6 +72,14 @@ export const TemplateTimingSchema = z.object({
 });
 export type TemplateTiming = z.infer<typeof TemplateTimingSchema>;
 
+/** Where characters may stand in a template that has a stage: named slots (left, right, host ...) and how many actors it takes. */
+export const ActorSlotsSchema = z.object({
+  slots: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).min(1),
+  min: z.number().int().nonnegative(),
+  max: z.number().int().positive(),
+});
+export type ActorSlots = z.infer<typeof ActorSlotsSchema>;
+
 export const TemplateManifestSchema = ManifestBaseSchema.extend({
   kind: z.literal('template'),
   family: z.enum(['explainer', 'character']),
@@ -80,6 +88,8 @@ export const TemplateManifestSchema = ManifestBaseSchema.extend({
   /** Planner variety rule: do not reuse this template within N scenes. */
   avoidRepeatWithin: z.number().int().nonnegative(),
   slots: z.record(z.string(), SlotSpecSchema),
+  /** Present on templates that put characters on stage (talkingHead). */
+  actors: ActorSlotsSchema.optional(),
   /** Legal beat targets (1-based ordinal names like item2). */
   beatTargets: z.array(z.string()),
   /** Beat acts this template supports. */
@@ -165,8 +175,21 @@ export const FontManifestSchema = ManifestBaseSchema.extend({
 });
 export type FontManifest = z.infer<typeof FontManifestSchema>;
 
+/** A hand-drawn stick-figure character. Appearance is data the renderer's rig reads; poses, expressions and emotes are the closed vocabularies the planner may use. */
+export const CharacterManifestSchema = ManifestBaseSchema.extend({
+  kind: z.literal('character'),
+  rig: z.literal('stick'),
+  /** variant id -> look. 'default' must exist. */
+  variants: z.record(z.string(), z.object({ shades: z.boolean() })),
+  poses: z.array(z.string()).min(1),
+  expressions: z.array(z.string()).min(1),
+  emotes: z.array(z.string()),
+});
+export type CharacterManifest = z.infer<typeof CharacterManifestSchema>;
+
 export const AnyManifestSchema = z.discriminatedUnion('kind', [
   TemplateManifestSchema,
+  CharacterManifestSchema,
   TransitionManifestSchema,
   CameraManifestSchema,
   BackgroundManifestSchema,

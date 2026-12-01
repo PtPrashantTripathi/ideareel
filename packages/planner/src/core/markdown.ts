@@ -110,8 +110,8 @@ export function renderStoryboardMarkdown(storyboard: Storyboard, opts: { diags?:
     out.push('');
   }
 
-  out.push('## Cast', '', '| id | name | role | character | voice |', '|---|---|---|---|---|');
-  for (const c of storyboard.cast) out.push(`| ${c.id} | ${cell(c.name)} | ${c.role} | ${c.char} | ${c.voice} |`);
+  out.push('## Cast', '', '| id | name | role | character | variant | voice |', '|---|---|---|---|---|---|');
+  for (const c of storyboard.cast) out.push(`| ${c.id} | ${cell(c.name)} | ${c.role} | ${c.char} | ${c.char === 'none' ? '-' : c.variant} | ${c.voice} |`);
   out.push('');
 
   for (const scene of storyboard.scenes) {

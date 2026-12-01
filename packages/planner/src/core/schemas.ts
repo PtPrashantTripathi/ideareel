@@ -8,7 +8,7 @@ import type { CatalogView } from '@ideareel/catalog';
 import { ANCHOR_IDS } from '@ideareel/contracts';
 import { hashOf } from '@ideareel/contracts/node';
 import { z } from 'zod';
-import { ACT_FIELDS, CAST_ROLES, ENERGIES, ENUM_BUDGET, FACINGS, HOLD_VALUES, PAUSE_VALUES, SCENE_KINDS, STYLE_NAMES, SYNCS, type ActName } from './constants.ts';
+import { ACT_FIELDS, CAST_ROLES, ENERGIES, ENUM_BUDGET, FACINGS, HOLD_VALUES, LOOK_VALUES, PAUSE_VALUES, SCENE_KINDS, STYLE_NAMES, SYNCS, type ActName, type ValueAct } from './constants.ts';
 import { buildDigest } from './digest.ts';
 import { KIND_LABEL, sceneIdPaths, scriptIdPaths } from './kinds.ts';
 import { lintSchema } from './lint.ts';
@@ -167,7 +167,13 @@ function build(specs: Readonly<Record<string, TemplateSpec>>, vocab: Vocab, demo
   const anchor = named(z.enum(ANCHOR_IDS), { id: 'AnchorId' });
   const sync = named(z.enum(SYNCS), { id: 'SyncId' });
 
-  const actor = z.strictObject({ who: z.string(), slot: z.string(), pose: z.string(), expr: z.string(), facing: z.enum(FACINGS) });
+  // what a character can do is a closed list per field, shared by the actors' base pose and expression and by the beats that change them;
+  // a catalog without characters has nothing to list, and then the fields stay free strings
+  const closed = (name: string, values: readonly string[]): z.ZodType => (values.length === 0 ? z.string() : named(z.enum(values as [string, ...string[]]), { id: name }));
+  const poseId = closed('PoseId', vocab.pose);
+  const exprId = closed('ExprId', vocab.expr);
+  const valueOf: Record<ValueAct, z.ZodType> = { pose: poseId, expr: exprId, emote: closed('EmoteId', vocab.emote), look: named(z.enum(LOOK_VALUES), { id: 'LookId' }) };
+  const actor = z.strictObject({ who: z.string(), slot: z.string(), pose: poseId, expr: exprId, facing: z.enum(FACINGS) });
   const prop = z.strictObject({ ref: z.string(), slot: z.string(), held_by: z.string() });
 
   const layoutBranch = (spec: TemplateSpec): z.ZodType => {
@@ -193,7 +199,8 @@ function build(specs: Readonly<Record<string, TemplateSpec>>, vocab: Vocab, demo
       else if (field === 'ref') fields.ref = idEnum('sfx', 'SfxId', vocab.sfx);
       else if (field === 'move') fields.move = cameraId();
       else if (field === 'focus') fields.focus = focus;
-      else fields[field] = z.string(); // who, value: cast ids and pose/expression names have no catalog list yet
+      else if (field === 'value') fields.value = valueOf[act as ValueAct];
+      else fields[field] = z.string(); // who: cast ids are whatever the script's cast declares
     }
     return z.strictObject(fields);
   };

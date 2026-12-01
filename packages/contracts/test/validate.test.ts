@@ -68,10 +68,19 @@ describe('L2 catalog references', () => {
     expect(r.ok).toBe(false);
   });
 
-  it('rejects characters that are not in the catalog yet (M1 ships none)', () => {
+  it('rejects a character that is not in the catalog, accepts the catalog\'s characters and checks the variant against them', () => {
     const sb = fresh();
-    sb.cast[0]!.char = 'char.juno';
+    sb.cast[0]!.char = 'char.ghost';
     expect(errorCodes(sb)).toContain('L2_UNKNOWN_ID');
+    sb.cast[0]!.char = 'char.juno';
+    expect(errorCodes(sb)).toEqual([]);
+    sb.cast[0]!.variant = 'shades';
+    expect(errorCodes(sb)).toEqual([]);
+    sb.cast[0]!.variant = 'cape';
+    const bad = validateStoryboard(sb, view).diags.find((d) => d.code === 'L2_UNKNOWN_ID');
+    expect(bad).toMatchObject({ level: 'error', ref: 'cast.narr', msg: 'unknown variant "cape" of char.juno (known: default, shades)' });
+    sb.cast[0]!.char = 'none'; // a voice-only member has no look to check
+    expect(errorCodes(sb)).toEqual([]);
   });
 
   it('allows at most two non-cut transition types per video', () => {

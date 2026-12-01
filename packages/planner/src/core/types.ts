@@ -181,6 +181,8 @@ export interface TemplateSpec {
   /** Legal beat targets as the manifest lists them. */
   beatTargets: string[];
   acts: string[];
+  /** Where characters stand (talking-head templates only). */
+  actors?: { slots: string[]; min: number; max: number };
   timing: { leadIn: number; min: number; tail: number; beatTail: number };
 }
 
@@ -207,12 +209,18 @@ export type IdKind =
   | 'sceneKind'
   | 'energy'
   | 'role'
-  | 'facing';
+  | 'facing'
+  | 'pose'
+  | 'expr'
+  | 'emote'
+  | 'look';
 
 /** A wire location that holds an id: segments are keys, or '*' for "any array index". */
 export interface IdPath {
   path: readonly string[];
   kind: IdKind;
+  /** Only when the object holding the id has this `act` (a beat's `value` is a pose, an expression, an emote or a gaze depending on its act). */
+  act?: string;
 }
 
 /** Closed lists the schema, the validators and the digest share, all derived from the catalog (sorted, deterministic). */
@@ -230,6 +238,10 @@ export interface Vocab {
   /** pal.* ids. */
   palette: string[];
   mood: string[];
+  /** What the characters can do: the union over every catalog character, sorted. */
+  pose: string[];
+  expr: string[];
+  emote: string[];
   /** Every beat target any template offers. */
   target: string[];
   /** Emphasis styles (the emphasize act's value list). */

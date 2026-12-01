@@ -400,7 +400,7 @@ describe('compileTimeline properties', () => {
     );
   });
 
-  it('emits visemes only for cast members that have a character (none exist in M1)', () => {
+  it('emits visemes only for cast members that have a character (the generated storyboards have none)', () => {
     forAll(({ tl }) => {
       expect(tl.visemes).toEqual({});
     });

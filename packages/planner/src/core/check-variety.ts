@@ -5,7 +5,8 @@
 //     (the once-per-video templates, title and outro, are not substitutes);
 //   - the spacing a template asks for (avoidRepeatWithin) is capped at (reusable templates - 1), the widest spacing a catalog of
 //     that size can honour, and does not apply at all when nothing could replace the template;
-//   - the share cap is 1.5 / reusable templates, never below 30% and never forcing fewer than two uses of one template;
+//   - the share cap is 1.5 / reusable templates, never below 30% and never forcing fewer than two uses of one template; it does not
+//     apply to a template that may repeat freely (avoidRepeatWithin 0);
 //   - "at least 3 distinct backgrounds / camera moves" becomes min(3, how many the catalog has), and the camera-run rule only
 //     applies when the catalog has at least two moving camera moves.
 // Findings about scene-level choices (background, transition) can only be repaired by re-planning the script, so they are errors in
@@ -112,7 +113,8 @@ export function checkVariety(v: VarietyInput): void {
     const maxUses = Math.max(2, Math.ceil(cap * middle.length));
     for (const template of reusable) {
       const mine = middle.filter((p) => p.template === template);
-      if (mine.length > maxUses && substitutes(template, reusable) >= 1) {
+      // a template whose manifest says it may repeat (avoidRepeatWithin 0: the two-character dialogue, the cartoon workhorse) is not capped
+      if (mine.length > maxUses && specs[template]?.avoidRepeatWithin !== 0 && substitutes(template, reusable) >= 1) {
         const last = mine[mine.length - 1] as ShotPos;
         out.warn('L6_TEMPLATE_SHARE', `${template} takes ${mine.length} of ${middle.length} shots (at most ${maxUses}); vary the templates`, { scene: sceneLabel(last.scene), path: templatePath(last), allowed: reusable.filter((r) => r !== template) });
       }

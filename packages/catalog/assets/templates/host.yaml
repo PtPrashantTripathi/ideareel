@@ -1,0 +1,25 @@
+id: tpl.host
+kind: template
+schemaVersion: 1
+version: '1'
+family: character
+tags: [host, narrator, mascot, presenter, headline, character]
+description_for_llm: A character stands beside a big headline and an optional line of text, gesturing as they speak. The explainer with a face.
+use_when: a character introduces, explains or comments on one idea; the host speaks to the viewer
+avoid_when: listing several points (use bullets) or showing a figure (use big_number)
+license: LicenseRef-ideareel-original
+source: original
+author: ideareel
+attribution_required: false
+redistributable: true
+files: []
+talkingHead: true
+usesBackground: true
+avoidRepeatWithin: 1
+slots:
+  headline: { kind: text, role: headline, maxChars: 44, maxLines: 3 }
+  body: { kind: text, role: body, maxChars: 90, maxLines: 3, optional: true }
+actors: { slots: [host], min: 1, max: 1 }
+beatTargets: [headline, body, host]
+acts: [reveal, emphasize, sfx, camera, pose, expr, look, emote, point]
+timing: { leadIn: 12, min: 105, tail: 18, beatTail: 24 }

@@ -76,7 +76,7 @@ export function realCatalog(): { view: CatalogView; schemas: PlannerSchemas } {
 }
 
 /** Fixtures shared by the whole repo: fixtures/golden/<name>/storyboard.json. */
-export function goldenStoryboard(name: 'explainer-90s' | 'gallery'): Storyboard {
+export function goldenStoryboard(name: 'explainer-90s' | 'gallery' | 'cartoon'): Storyboard {
   const file = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'fixtures', 'golden', name, 'storyboard.json');
   return JSON.parse(readFileSync(file, 'utf8')) as Storyboard;
 }

@@ -1,0 +1,782 @@
+{
+  "schema": "ideareel.storyboard/1",
+  "meta": {
+    "title": "The Grandfather Paradox",
+    "logline": "Two friends argue over whether you could really stop your own grandfather.",
+    "style": "cartoon",
+    "music_mood": "playful",
+    "palette": "pal.paper",
+    "idea": "two friends, Juno and Kai, argue whether the grandfather paradox is real",
+    "ask": "about 75 seconds",
+    "target_seconds": 75,
+    "provenance": {
+      "promptVersion": "hand-written",
+      "model": "none",
+      "effort": "none",
+      "catalogHash": "hand-written",
+      "schemaHash": "none",
+      "costUsd": 0,
+      "createdAt": "2026-12-01T00:00:00Z"
+    }
+  },
+  "cast": [
+    {
+      "id": "narr",
+      "name": "Narrator",
+      "role": "narrator",
+      "char": "none",
+      "variant": "default",
+      "voice": "voice.narrator_m"
+    },
+    {
+      "id": "juno",
+      "name": "Juno",
+      "role": "actor",
+      "char": "char.juno",
+      "variant": "default",
+      "voice": "voice.narrator_f"
+    },
+    {
+      "id": "kai",
+      "name": "Kai",
+      "role": "actor",
+      "char": "char.kai",
+      "variant": "default",
+      "voice": "voice.deep_m"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "takeaway": "Going back to stop your own grandfather breaks the universe.",
+      "bg": "bg.abstract",
+      "energy": "high",
+      "transition_in": "tr.cut",
+      "hint": {
+        "words": 21,
+        "seconds": 7
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s1.1",
+          "layout": {
+            "template": "tpl.title",
+            "slots": {
+              "title": "The Grandfather Paradox",
+              "subtitle": "Two friends, one very loud argument"
+            },
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s1.1.1",
+              "speaker": "narr",
+              "text": "Go back in time and {#a1}stop your own grandfather from having kids.",
+              "pause_after_ms": 500
+            },
+            {
+              "id": "s1.1.2",
+              "speaker": "narr",
+              "text": "{#a2}Juno and Kai are about to argue about it.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "emphasize",
+              "target": "title",
+              "style": "pulse"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "subtitle"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "dialogue",
+      "takeaway": "Going back to stop your grandfather erases the traveller.",
+      "bg": "bg.paper",
+      "energy": "mid",
+      "transition_in": "tr.fade",
+      "hint": {
+        "words": 22,
+        "seconds": 7
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s2.1",
+          "layout": {
+            "template": "tpl.dialogue_two",
+            "slots": {
+              "lower_third": "Thought experiment"
+            },
+            "actors": [
+              {
+                "who": "juno",
+                "slot": "left",
+                "pose": "pose.talk",
+                "expr": "expr.happy",
+                "facing": "auto"
+              },
+              {
+                "who": "kai",
+                "slot": "right",
+                "pose": "pose.idle",
+                "expr": "expr.neutral",
+                "facing": "auto"
+              }
+            ],
+            "props": []
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s2.1.1",
+              "speaker": "juno",
+              "text": "Go back and {#a1}stop your grandparents meeting.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s2.1.2",
+              "speaker": "kai",
+              "text": "Then you are {#a2}never born, so you never go back.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s2.1.3",
+              "speaker": "juno",
+              "text": "{#a3}Paradox! Time travel is impossible.",
+              "pause_after_ms": 500
+            }
+          ],
+          "beats": [
+            {
+              "at": "start",
+              "sync": "on",
+              "act": "look",
+              "who": "kai",
+              "value": "left"
+            },
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "expr",
+              "who": "juno",
+              "value": "expr.thinking"
+            },
+            {
+              "at": "a2",
+              "sync": "on",
+              "act": "expr",
+              "who": "kai",
+              "value": "expr.smug"
+            },
+            {
+              "at": "a3",
+              "sync": "on",
+              "act": "emote",
+              "who": "juno",
+              "value": "emote.exclaim"
+            }
+          ],
+          "hold_ms": 0
+        },
+        {
+          "id": "s2.2",
+          "layout": {
+            "template": "tpl.reaction",
+            "slots": {
+              "label": "Not so fast"
+            },
+            "actors": [
+              {
+                "who": "kai",
+                "slot": "center",
+                "pose": "pose.hips",
+                "expr": "expr.smug",
+                "facing": "auto"
+              }
+            ],
+            "props": []
+          },
+          "camera": {
+            "move": "cam.drift",
+            "focus": "full"
+          },
+          "lines": [],
+          "beats": [
+            {
+              "at": "start",
+              "sync": "on",
+              "act": "pose",
+              "who": "kai",
+              "value": "pose.shrug"
+            },
+            {
+              "at": "end",
+              "sync": "after",
+              "act": "emote",
+              "who": "kai",
+              "value": "emote.idea"
+            }
+          ],
+          "hold_ms": 2000
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "explain",
+      "takeaway": "The paradox is a loop that cancels its own cause.",
+      "bg": "bg.grid",
+      "energy": "mid",
+      "transition_in": "tr.cut",
+      "hint": {
+        "words": 21,
+        "seconds": 7
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s3.1",
+          "layout": {
+            "template": "tpl.callout",
+            "slots": {
+              "kicker": "The paradox",
+              "headline": "You erase your own cause",
+              "body": "If you were never born, who made the trip?"
+            },
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.drift",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s3.1.1",
+              "speaker": "narr",
+              "text": "That loop is the {#a1}grandfather paradox, an effect that cancels its own cause.",
+              "pause_after_ms": 500
+            },
+            {
+              "id": "s3.1.2",
+              "speaker": "narr",
+              "text": "{#a2}Physicists have found a few clever ways out.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "emphasize",
+              "target": "headline",
+              "style": "highlight"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "body"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "explain",
+      "takeaway": "Kai says time simply branches into a new timeline.",
+      "bg": "bg.whiteboard",
+      "energy": "mid",
+      "transition_in": "tr.fade",
+      "hint": {
+        "words": 22,
+        "seconds": 7
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s4.1",
+          "layout": {
+            "template": "tpl.dialogue_two",
+            "slots": {
+              "lower_third": "Kai's way out"
+            },
+            "actors": [
+              {
+                "who": "juno",
+                "slot": "left",
+                "pose": "pose.talk",
+                "expr": "expr.confused",
+                "facing": "auto"
+              },
+              {
+                "who": "kai",
+                "slot": "right",
+                "pose": "pose.talk",
+                "expr": "expr.smug",
+                "facing": "auto"
+              }
+            ],
+            "props": []
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s4.1.1",
+              "speaker": "kai",
+              "text": "Easy. You create a {#a1}new timeline, and the old one stays untouched.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s4.1.2",
+              "speaker": "juno",
+              "text": "{#a2}Cheating! {#a3}One history just became two.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s4.1.3",
+              "speaker": "kai",
+              "text": "{#a4}Welcome to the multiverse.",
+              "pause_after_ms": 500
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "pose",
+              "who": "kai",
+              "value": "pose.arms_up"
+            },
+            {
+              "at": "a2",
+              "sync": "on",
+              "act": "expr",
+              "who": "juno",
+              "value": "expr.angry"
+            },
+            {
+              "at": "a3",
+              "sync": "on",
+              "act": "point",
+              "who": "juno",
+              "target": "right"
+            },
+            {
+              "at": "a4",
+              "sync": "on",
+              "act": "emote",
+              "who": "kai",
+              "value": "emote.idea"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "explain",
+      "takeaway": "Scientists have three popular escape routes.",
+      "bg": "bg.grid",
+      "energy": "low",
+      "transition_in": "tr.cut",
+      "hint": {
+        "words": 20,
+        "seconds": 6
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s5.1",
+          "layout": {
+            "template": "tpl.bullets",
+            "slots": {
+              "title": "Three ways out",
+              "items": [
+                {
+                  "text": "The past is fixed",
+                  "icon": "icon.lucide.clock"
+                },
+                {
+                  "text": "Time branches into new worlds",
+                  "icon": "icon.lucide.globe"
+                },
+                {
+                  "text": "You were always part of it",
+                  "icon": "icon.lucide.users"
+                }
+              ]
+            },
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.drift",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s5.1.1",
+              "speaker": "narr",
+              "text": "Scientists offer three escape routes.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s5.1.2",
+              "speaker": "narr",
+              "text": "{#a1}One, the past is fixed.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s5.1.3",
+              "speaker": "narr",
+              "text": "{#a2}Two, time branches.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s5.1.4",
+              "speaker": "narr",
+              "text": "{#a3}Three, you were always part of it.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item1"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item2"
+            },
+            {
+              "at": "a3",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item3"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "explain",
+      "takeaway": "Juno thinks a paradox means the trip cannot happen.",
+      "bg": "bg.paper",
+      "energy": "mid",
+      "transition_in": "tr.fade",
+      "hint": {
+        "words": 22,
+        "seconds": 7
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s6.1",
+          "layout": {
+            "template": "tpl.host",
+            "slots": {
+              "headline": "My verdict",
+              "body": "A paradox means the trip cannot happen"
+            },
+            "actors": [
+              {
+                "who": "juno",
+                "slot": "host",
+                "pose": "pose.talk",
+                "expr": "expr.happy",
+                "facing": "auto"
+              }
+            ],
+            "props": []
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s6.1.1",
+              "speaker": "juno",
+              "text": "Okay, here is my honest take.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s6.1.2",
+              "speaker": "juno",
+              "text": "If a trip creates a {#a1}paradox, the trip simply cannot happen.",
+              "pause_after_ms": 500
+            },
+            {
+              "id": "s6.1.3",
+              "speaker": "juno",
+              "text": "{#a2}No time machine, no problem.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "start",
+              "sync": "on",
+              "act": "look",
+              "who": "juno",
+              "value": "viewer"
+            },
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "emphasize",
+              "target": "headline",
+              "style": "highlight"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "pose",
+              "who": "juno",
+              "value": "pose.shrug"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "dialogue",
+      "takeaway": "Kai offers to ask the grandfather himself.",
+      "bg": "bg.whiteboard",
+      "energy": "high",
+      "transition_in": "tr.cut",
+      "hint": {
+        "words": 22,
+        "seconds": 7
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s7.1",
+          "layout": {
+            "template": "tpl.dialogue_two",
+            "slots": {
+              "lower_third": "Settling it"
+            },
+            "actors": [
+              {
+                "who": "juno",
+                "slot": "left",
+                "pose": "pose.idle",
+                "expr": "expr.neutral",
+                "facing": "auto"
+              },
+              {
+                "who": "kai",
+                "slot": "right",
+                "pose": "pose.talk",
+                "expr": "expr.smug",
+                "facing": "auto"
+              }
+            ],
+            "props": []
+          },
+          "camera": {
+            "move": "cam.drift",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s7.1.1",
+              "speaker": "kai",
+              "text": "Let's settle this. {#a1}I'll go back and ask your grandfather himself.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s7.1.2",
+              "speaker": "juno",
+              "text": "{#a2}Don't you dare! I quite like existing.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s7.1.3",
+              "speaker": "kai",
+              "text": "{#a3}Relax, I'll bring snacks.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "pose",
+              "who": "kai",
+              "value": "pose.hips"
+            },
+            {
+              "at": "a2",
+              "sync": "on",
+              "act": "pose",
+              "who": "juno",
+              "value": "pose.arms_up"
+            },
+            {
+              "at": "a3",
+              "sync": "on",
+              "act": "expr",
+              "who": "kai",
+              "value": "expr.smug"
+            }
+          ],
+          "hold_ms": 0
+        },
+        {
+          "id": "s7.2",
+          "layout": {
+            "template": "tpl.reaction",
+            "slots": {
+              "label": "Please no"
+            },
+            "actors": [
+              {
+                "who": "juno",
+                "slot": "center",
+                "pose": "pose.idle",
+                "expr": "expr.surprised",
+                "facing": "auto"
+              }
+            ],
+            "props": []
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [],
+          "beats": [
+            {
+              "at": "start",
+              "sync": "on",
+              "act": "expr",
+              "who": "juno",
+              "value": "expr.surprised"
+            },
+            {
+              "at": "end",
+              "sync": "after",
+              "act": "emote",
+              "who": "juno",
+              "value": "emote.sweat"
+            }
+          ],
+          "hold_ms": 2000
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "outro",
+      "takeaway": "The argument stays open: pick a side.",
+      "bg": "bg.abstract",
+      "energy": "mid",
+      "transition_in": "tr.fade",
+      "hint": {
+        "words": 21,
+        "seconds": 7
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s8.1",
+          "layout": {
+            "template": "tpl.outro",
+            "slots": {
+              "headline": "Juno or Kai?",
+              "sub": "Paradox or multiverse",
+              "cta": "Pick your side below"
+            },
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s8.1.1",
+              "speaker": "narr",
+              "text": "So who wins, the {#a1}paradox or the multiverse?",
+              "pause_after_ms": 500
+            },
+            {
+              "id": "s8.1.2",
+              "speaker": "narr",
+              "text": "Pick a side, and maybe {#a2}do not visit your grandfather.",
+              "pause_after_ms": 500
+            },
+            {
+              "id": "s8.1.3",
+              "speaker": "narr",
+              "text": "Thanks for watching!",
+              "pause_after_ms": 1200
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "emphasize",
+              "target": "headline",
+              "style": "pulse"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "cta"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    }
+  ]
+}

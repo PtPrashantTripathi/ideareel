@@ -1,13 +1,16 @@
-CATALOG DIGEST v1
+CATALOG DIGEST v2
 Use only the ids listed here, spelled exactly (lowercase). Slot notation: key:tN = text of at most N characters; "?" = optional (use "" to leave it empty); key:A-BxL(tN+icon) = A to B items, each text at most N characters, each with an icon.
 
 ## TEMPLATES (id | family | guidance | slots | beat targets)
-tpl.big_number | explainer | use: a single striking number, percentage, price, date or quantity is the point of the scene; avoid: several numbers have to be compared (use bullets) or there is no figure; not within 2 scenes of itself | slots value:t8 label:t40 context:t70? | beats value, label, context
-tpl.bullets | explainer | use: listing 2-5 parallel points, features, steps or causes; avoid: a single big idea, a number, or a comparison of two sides; not within 1 scene of itself | slots title:t40 items:2-5x(t60+icon) | beats title, item1..item5
-tpl.callout | explainer | use: one key idea, a myth versus fact, a warning, a tip or a takeaway should stand out from the rest of the video; avoid: listing several parallel points (use bullets) or showing a single number (use big_number); not within 2 scenes of itself | slots kicker:t24? headline:t44 body:t130? | beats kicker, headline, body
-tpl.outro | explainer | use: the last scene of a video; avoid: anywhere except the end; once per video | slots headline:t50 sub:t60? cta:t30? | beats headline, sub, cta
-tpl.quote | explainer | use: a principle, a famous saying, a rule of thumb or a definition deserves to be read in full; avoid: the sentence is long, technical or needs several parts (use bullets or a callout); not within 3 scenes of itself | slots quote:t130 attribution:t48? | beats quote, attribution
-tpl.title | explainer | use: the first scene of a video, or a chapter heading; avoid: the middle of an explanation that needs detail or numbers; once per video | slots title:t40 subtitle:t80? | beats title, subtitle
+tpl.big_number | explainer | use: a single striking number, percentage, price, date or quantity is the point of the scene; avoid: several numbers have to be compared (use bullets) or there is no figure; not within 2 scenes of itself | slots value:t8 label:t40 context:t70? | beats value, label, context | acts reveal, emphasize, sfx, camera
+tpl.bullets | explainer | use: listing 2-5 parallel points, features, steps or causes; avoid: a single big idea, a number, or a comparison of two sides; not within 1 scene of itself | slots title:t40 items:2-5x(t60+icon) | beats title, item1..item5 | acts reveal, emphasize, sfx, camera
+tpl.callout | explainer | use: one key idea, a myth versus fact, a warning, a tip or a takeaway should stand out from the rest of the video; avoid: listing several parallel points (use bullets) or showing a single number (use big_number); not within 2 scenes of itself | slots kicker:t24? headline:t44 body:t130? | beats kicker, headline, body | acts reveal, emphasize, sfx, camera
+tpl.dialogue_two | character (talking head) | use: two characters talk, argue, joke or teach each other; the cartoon workhorse; avoid: one voice explains alone (use host) or the scene needs data or lists; may repeat | actors left, right (exactly 2) | slots lower_third:t48? | beats lower_third, left, right
+tpl.host | character (talking head) | use: a character introduces, explains or comments on one idea; the host speaks to the viewer; avoid: listing several points (use bullets) or showing a figure (use big_number); not within 1 scene of itself | actors host (exactly 1) | slots headline:t44 body:t90? | beats headline, body, host
+tpl.outro | explainer | use: the last scene of a video; avoid: anywhere except the end; once per video | slots headline:t50 sub:t60? cta:t30? | beats headline, sub, cta | acts reveal, emphasize, sfx, camera
+tpl.quote | explainer | use: a principle, a famous saying, a rule of thumb or a definition deserves to be read in full; avoid: the sentence is long, technical or needs several parts (use bullets or a callout); not within 3 scenes of itself | slots quote:t130 attribution:t48? | beats quote, attribution | acts reveal, emphasize, sfx, camera
+tpl.reaction | character (talking head) | use: a punchline, a surprise or a moment of thinking needs a face; keep it short; avoid: the scene has real content to read; not within 2 scenes of itself | actors center (exactly 1) | slots label:t30? | beats label, center | acts reveal, emphasize, sfx, camera, pose, expr, look, emote
+tpl.title | explainer | use: the first scene of a video, or a chapter heading; avoid: the middle of an explanation that needs detail or numbers; once per video | slots title:t40 subtitle:t80? | beats title, subtitle | acts reveal, emphasize, sfx, camera
 
 ## BACKGROUNDS
 bg.abstract | Soft overlapping circles in the palette colours drifting slowly. Good for hooks, big ideas and conclusions.
@@ -68,8 +71,9 @@ voice.lively_m | narrator, male, lively, playful
 voice.narrator_f | narrator, female, warm, clear
 voice.narrator_m | narrator, male, steady, calm
 
-## CHARACTERS
-none in this catalog: every cast member uses char "none" (voice only)
+## CHARACTERS (id | description | variants; a cast member picks one variant)
+char.juno | Juno, a friendly bald stick figure with a round head and a warm smile. Curious and calm; a good host, student or narrator. | variants default, shades
+char.kai | Kai, a bald stick figure who wears sunglasses. Confident and a bit cheeky; a good expert, rival or joker. | variants bare, default
 
 ## MUSIC MOODS
 calm, curious, dramatic, playful, upbeat
@@ -84,5 +88,11 @@ pause_after_ms: 0, 250, 500, 800, 1200
 hold_ms: 0, 1000, 2000, 3000
 anchors: a1..a8 are inline markers {#a1} written immediately before the word a visual hits; start and end are the shot edges
 sync: lead, on, after (lead: settled when the word starts; on: begins at the word; after: begins when the word ends)
-beat acts: reveal(target); emphasize(target, style pulse|underline|highlight|shake); sfx(ref); camera(move, focus)
-camera focus: full, or a beat target of the layout
+beat acts: reveal(target); emphasize(target, style pulse|underline|highlight|shake); pose(who, value: a pose); expr(who, value: an expression); look(who, value: a gaze); emote(who, value: an emote); point(who, target); sfx(ref); camera(move, focus)
+camera focus: full, or a beat target of the layout (an actor slot counts when someone stands on it)
+actor entry: who (cast id of a member with a character), slot (one of the template's actor slots), pose, expr, facing; the speaker of a shot stands in it
+poses: pose.arms_up, pose.hips, pose.idle, pose.point, pose.shrug, pose.talk, pose.think, pose.wave
+expressions: expr.angry, expr.confused, expr.happy, expr.neutral, expr.sad, expr.smug, expr.surprised, expr.thinking
+emotes: emote.exclaim, emote.idea, emote.question, emote.sweat
+gaze (look beats): viewer, left, right, up, down
+facing: auto, front, left, right (auto turns toward the middle of the frame)

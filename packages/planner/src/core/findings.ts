@@ -13,14 +13,15 @@ export interface FindingOpts {
   ref?: string;
 }
 
-/** "s3" + "shots[1].lines[2].text" -> "s3.2.3"; "shots[0].beats[4]" -> "s3.1.beats[4]". The same refs the contracts' validators use. */
+/** "s3" + "shots[1].lines[2].text" -> "s3.2.3"; "shots[0].beats[4]" -> "s3.1.beats[4]"; "shots[0].layout.actors[1].pose" -> "s3.1.layout.actors[1]". The same refs the contracts' validators use. */
 export function refOf(scene: string | undefined, path: string | undefined): string | undefined {
   if (scene === undefined) return undefined;
-  const m = path === undefined ? null : /^shots\[(\d+)\](?:\.lines\[(\d+)\]|\.beats\[(\d+)\])?/.exec(path);
+  const m = path === undefined ? null : /^shots\[(\d+)\](?:\.lines\[(\d+)\]|\.beats\[(\d+)\]|\.layout\.actors(\[\d+\])?)?/.exec(path);
   if (!m) return scene;
   const shot = `${scene}.${Number(m[1]) + 1}`;
   if (m[2] !== undefined) return `${shot}.${Number(m[2]) + 1}`;
   if (m[3] !== undefined) return `${shot}.beats[${m[3]}]`;
+  if (m[0].includes('.layout.actors')) return `${shot}.layout.actors${m[4] ?? ''}`;
   return shot;
 }
 
