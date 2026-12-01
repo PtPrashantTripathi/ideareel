@@ -28,7 +28,7 @@ function withFinalCost(storyboard: Storyboard, run: Run): Storyboard {
  */
 function finalDiags(earlier: readonly PlannerDiag[], assessment: Assessment): PlannerDiag[] {
   const notes = earlier.filter((d) => d.level === 'info');
-  return dedupeDiags([...notes, ...settleDiags([...earlier.filter((d) => d.level !== 'info'), ...assessment.diags], ['L5_WORDS_TOTAL'])]);
+  return dedupeDiags([...notes, ...settleDiags([...earlier.filter((d) => d.level !== 'info'), ...assessment.diags], ['L5_WORDS_TOTAL', 'L5_LINES_COUNT'])]);
 }
 
 function conclude(run: Run, state: RepairState, assessment: Assessment, earlier: readonly PlannerDiag[]): PlanResult {
