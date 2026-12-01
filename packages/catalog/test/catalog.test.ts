@@ -29,10 +29,10 @@ function tempAssets(mutate: (dir: string) => void): string {
 
 describe('the starter catalog', () => {
   it('loads and contains the M1 starter set', () => {
-    expect(view.ids('template')).toEqual(['tpl.big_number', 'tpl.bullets', 'tpl.callout', 'tpl.dialogue_two', 'tpl.host', 'tpl.outro', 'tpl.quote', 'tpl.reaction', 'tpl.title']);
+    expect(view.ids('template')).toEqual(['tpl.big_number', 'tpl.bullets', 'tpl.callout', 'tpl.chat', 'tpl.dialogue_two', 'tpl.host', 'tpl.inbox', 'tpl.outro', 'tpl.quote', 'tpl.reaction', 'tpl.roster', 'tpl.title']);
     expect(view.ids('background')).toEqual(['bg.abstract', 'bg.grid', 'bg.paper', 'bg.whiteboard']);
     expect(view.ids('transition')).toEqual(['tr.cut', 'tr.fade']);
-    expect(view.ids('camera')).toEqual(['cam.drift', 'cam.hold']);
+    expect(view.ids('camera')).toEqual(['cam.drift', 'cam.hold', 'cam.pan_left', 'cam.pan_right', 'cam.punch', 'cam.push']);
     expect(view.ids('voice')).toEqual(['voice.british_f', 'voice.british_m', 'voice.calm_f', 'voice.deep_m', 'voice.energetic_f', 'voice.lively_m', 'voice.narrator_f', 'voice.narrator_m']);
     expect(view.ids('music')).toEqual(['music.calm_1']);
     expect(view.ids('sfx')).toEqual(['sfx.ding', 'sfx.pop', 'sfx.whoosh']);

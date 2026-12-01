@@ -1,0 +1,24 @@
+id: tpl.chat
+kind: template
+schemaVersion: 1
+version: '1'
+family: character
+license: LicenseRef-ideareel-original
+source: original
+author: ideareel
+attribution_required: false
+redistributable: true
+files: []
+talkingHead: false
+usesBackground: true
+avoidRepeatWithin: 1
+tags: [phone, chat, messages, group chat, text messages, gag]
+description_for_llm: A phone showing a chat; messages appear one by one as they are spoken. Each message is "Name | text" (a name of "me" puts it on the right).
+use_when: a joke or story beat is told through messages (office chat, group text, a reply that goes wrong)
+avoid_when: a character is speaking on screen or the point is a number or a list
+slots:
+  title: { kind: text, role: title, maxChars: 24, maxLines: 1, optional: true }
+  items: { kind: items, ordinal: item, min: 2, max: 5, itemMaxChars: 70, itemMaxLines: 2, icon: false }
+beatTargets: [title, item1, item2, item3, item4, item5]
+acts: [reveal, emphasize, sfx, camera]
+timing: { leadIn: 9, min: 90, tail: 15, beatTail: 24 }

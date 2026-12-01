@@ -20,3 +20,23 @@ manifests:
     description_for_llm: Barely perceptible slow push-in (about 3% over the shot) so the frame never feels frozen.
     zoom: 0.03
     pan: 0
+  - id: cam.push
+    tags: [push, zoom, emphasis]
+    description_for_llm: A noticeable push-in (about 10% over the shot). Use on a reveal, a reaction or a punchline.
+    zoom: 0.1
+    pan: 0
+  - id: cam.punch
+    tags: [punch, zoom, close-up, comedic]
+    description_for_llm: A fast, big push-in (about 22% over the shot) for a close-up on a face or a joke landing. Short shots only.
+    zoom: 0.22
+    pan: 0
+  - id: cam.pan_left
+    tags: [pan, left]
+    description_for_llm: A slow sideways glide to the left with a slight push-in. Good for following a walk or revealing a place.
+    zoom: 0.06
+    pan: -0.04
+  - id: cam.pan_right
+    tags: [pan, right]
+    description_for_llm: A slow sideways glide to the right with a slight push-in. Good for following a walk or revealing a place.
+    zoom: 0.06
+    pan: 0.04

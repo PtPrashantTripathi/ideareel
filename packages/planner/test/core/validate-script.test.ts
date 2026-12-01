@@ -296,7 +296,7 @@ describe('cast and voice (L7)', () => {
     s.style = 'cartoon';
     expect(find(check(s, cartoon, noChars), 'L7_CARTOON_CAST')).toBeUndefined(); // nothing could satisfy it
     expect(find(check(s, cartoon), 'L7_CARTOON_CAST')).toMatchObject({ level: 'error', path: 'script.cast', msg: 'a cartoon needs at least two actors with a character, the cast has 0' });
-    s.cast.push(narrator('ben', 'voice.narrator_m', { role: 'actor', char: 'char.juno' }), narrator('zed', 'voice.deep_m', { role: 'actor', char: 'char.kai' }));
+    s.cast.push(narrator('ben', 'voice.narrator_m', { role: 'actor', char: 'char.alex' }), narrator('zed', 'voice.deep_m', { role: 'actor', char: 'char.sam' }));
     s.scenes[1]!.lines[0]!.speaker = 'ben';
     s.scenes[2]!.lines[0]!.speaker = 'zed';
     expect(find(check(s, cartoon), 'L7_CARTOON_CAST')).toBeUndefined();
@@ -306,12 +306,12 @@ describe('cast and voice (L7)', () => {
 
   it('a variant must exist on the cast member\'s character; a voice-only member has none to check', () => {
     const s = base();
-    s.cast.push(narrator('ben', 'voice.narrator_m', { role: 'actor', char: 'char.juno', variant: 'shades' }), narrator('zed', 'voice.deep_m', { role: 'actor', char: 'char.kai', variant: 'cape' }));
+    s.cast.push(narrator('ben', 'voice.narrator_m', { role: 'actor', char: 'char.alex', variant: 'shades' }), narrator('zed', 'voice.deep_m', { role: 'actor', char: 'char.sam', variant: 'cape' }));
     s.scenes[1]!.lines[0]!.speaker = 'ben';
     s.scenes[2]!.lines[0]!.speaker = 'zed';
     const hits = check(s).filter((d) => d.path?.endsWith('.variant'));
     expect(hits).toHaveLength(1);
-    expect(hits[0]).toMatchObject({ level: 'error', code: 'L2_UNKNOWN_ID', path: 'script.cast[2].variant', msg: 'unknown variant "cape" of char.kai', allowed: ['bare', 'default'] });
+    expect(hits[0]).toMatchObject({ level: 'error', code: 'L2_UNKNOWN_ID', path: 'script.cast[2].variant', msg: 'unknown variant "cape" of char.sam', allowed: ['bare', 'default'] });
   });
 
   it('the cartoon golden script is clean: two distinct voices, a variant each, a narrator for the title and the outro', () => {

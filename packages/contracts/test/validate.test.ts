@@ -72,13 +72,13 @@ describe('L2 catalog references', () => {
     const sb = fresh();
     sb.cast[0]!.char = 'char.ghost';
     expect(errorCodes(sb)).toContain('L2_UNKNOWN_ID');
-    sb.cast[0]!.char = 'char.juno';
+    sb.cast[0]!.char = 'char.alex';
     expect(errorCodes(sb)).toEqual([]);
     sb.cast[0]!.variant = 'shades';
     expect(errorCodes(sb)).toEqual([]);
     sb.cast[0]!.variant = 'cape';
     const bad = validateStoryboard(sb, view).diags.find((d) => d.code === 'L2_UNKNOWN_ID');
-    expect(bad).toMatchObject({ level: 'error', ref: 'cast.narr', msg: 'unknown variant "cape" of char.juno (known: default, shades)' });
+    expect(bad).toMatchObject({ level: 'error', ref: 'cast.narr', msg: 'unknown variant "cape" of char.alex (known: default, shades)' });
     sb.cast[0]!.char = 'none'; // a voice-only member has no look to check
     expect(errorCodes(sb)).toEqual([]);
   });

@@ -158,7 +158,7 @@ export const ResolvedTimelineSchema = z.object({
   fps: z.literal(30),
   sr: z.literal(48000),
   totalFrames: Frame,
-  meta: z.object({ title: z.string(), palette: z.string(), musicMood: z.string() }),
+  meta: z.object({ title: z.string(), palette: z.string(), musicMood: z.string(), captions: z.enum(['plate', 'pop']).optional() }),
   cast: z.array(z.object({ id: z.string(), name: z.string(), char: z.string(), variant: z.string(), role: z.enum(['narrator', 'actor']) })),
   scenes: z.array(ResolvedSceneSchema).min(1),
   /** Per cast id: [frame, mouth shape] keys; hold until the next key; first key is [0, 'X']. Lead + smoothing already applied. */

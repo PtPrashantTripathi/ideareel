@@ -1,0 +1,725 @@
+{
+  "schema": "ideareel.storyboard/1",
+  "meta": {
+    "title": "Nobody Told Walter",
+    "logline": "A CEO keeps coming to work after the whole company was let go, because nobody told him.",
+    "style": "cartoon",
+    "music_mood": "playful",
+    "captions": "pop",
+    "palette": "pal.pop",
+    "idea": "test copy of a reference short: the man nobody told he was fired",
+    "ask": "about 1 minute",
+    "target_seconds": 60,
+    "provenance": {
+      "promptVersion": "hand-written",
+      "model": "none",
+      "effort": "none",
+      "catalogHash": "hand-written",
+      "schemaHash": "none",
+      "costUsd": 0,
+      "createdAt": "2026-12-01T00:00:00Z"
+    }
+  },
+  "cast": [
+    {
+      "id": "narr",
+      "name": "Narrator",
+      "role": "narrator",
+      "char": "none",
+      "variant": "default",
+      "voice": "voice.narrator_m"
+    },
+    {
+      "id": "walter",
+      "name": "Walter",
+      "role": "actor",
+      "char": "char.alex",
+      "variant": "default",
+      "voice": "voice.deep_m"
+    },
+    {
+      "id": "coworker",
+      "name": "Coworker",
+      "role": "actor",
+      "char": "char.sam",
+      "variant": "default",
+      "voice": "voice.lively_m"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "takeaway": "Meet Walter, ten years at the same company.",
+      "bg": "bg.abstract",
+      "energy": "mid",
+      "transition_in": "tr.cut",
+      "hint": {
+        "words": 20,
+        "seconds": 8
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s1.1",
+          "layout": {
+            "template": "tpl.reaction",
+            "slots": {},
+            "actors": [
+              {
+                "who": "walter",
+                "slot": "center",
+                "pose": "pose.hips",
+                "expr": "expr.happy",
+                "facing": "auto"
+              }
+            ],
+            "props": []
+          },
+          "camera": {
+            "move": "cam.punch",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s1.1.1",
+              "speaker": "narr",
+              "text": "Meet Walter. {#a1}Ten years at the same company.",
+              "pause_after_ms": 250
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "emote",
+              "who": "walter",
+              "value": "emote.idea"
+            }
+          ],
+          "hold_ms": 0
+        },
+        {
+          "id": "s1.2",
+          "layout": {
+            "template": "tpl.dialogue_two",
+            "slots": {},
+            "actors": [
+              {
+                "who": "walter",
+                "slot": "left",
+                "pose": "pose.talk",
+                "expr": "expr.happy",
+                "facing": "auto"
+              },
+              {
+                "who": "coworker",
+                "slot": "right",
+                "pose": "pose.idle",
+                "expr": "expr.smug",
+                "facing": "auto"
+              }
+            ],
+            "props": []
+          },
+          "camera": {
+            "move": "cam.pan_right",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s1.2.1",
+              "speaker": "narr",
+              "text": "Every morning, nine o'clock sharp. Coffee, then {#a1}emails, then more coffee.",
+              "pause_after_ms": 250
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "look",
+              "who": "coworker",
+              "value": "left"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "explain",
+      "takeaway": "One Friday the company let everyone go.",
+      "bg": "bg.grid",
+      "energy": "mid",
+      "transition_in": "tr.fade",
+      "hint": {
+        "words": 20,
+        "seconds": 8
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s2.1",
+          "layout": {
+            "template": "tpl.roster",
+            "slots": {
+              "title": "Staff list",
+              "items": [
+                {
+                  "text": "Dana R. | FIRED"
+                },
+                {
+                  "text": "Marcus T. | FIRED"
+                },
+                {
+                  "text": "Priya S. | FIRED"
+                },
+                {
+                  "text": "Greg H. | FIRED"
+                },
+                {
+                  "text": "Linda M. | FIRED"
+                },
+                {
+                  "text": "Walter | CEO"
+                }
+              ]
+            },
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.push",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s2.1.1",
+              "speaker": "narr",
+              "text": "Then, one Friday, the company let people go.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s2.1.2",
+              "speaker": "narr",
+              "text": "{#a1}Dana. {#a2}Marcus. {#a3}Priya. {#a4}Greg. {#a5}Linda.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s2.1.3",
+              "speaker": "narr",
+              "text": "{#a6}Walter? Somehow, still the CEO.",
+              "pause_after_ms": 500
+            }
+          ],
+          "beats": [
+            {
+              "at": "start",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "title"
+            },
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item1"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item2"
+            },
+            {
+              "at": "a3",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item3"
+            },
+            {
+              "at": "a4",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item4"
+            },
+            {
+              "at": "a5",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item5"
+            },
+            {
+              "at": "a6",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item6"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "dialogue",
+      "takeaway": "The memo went to an address nobody uses.",
+      "bg": "bg.paper",
+      "energy": "mid",
+      "transition_in": "tr.cut",
+      "hint": {
+        "words": 20,
+        "seconds": 8
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s3.1",
+          "layout": {
+            "template": "tpl.dialogue_two",
+            "slots": {},
+            "actors": [
+              {
+                "who": "walter",
+                "slot": "left",
+                "pose": "pose.idle",
+                "expr": "expr.happy",
+                "facing": "auto"
+              },
+              {
+                "who": "coworker",
+                "slot": "right",
+                "pose": "pose.shrug",
+                "expr": "expr.smug",
+                "facing": "auto"
+              }
+            ],
+            "props": []
+          },
+          "camera": {
+            "move": "cam.push",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s3.1.1",
+              "speaker": "narr",
+              "text": "The memo was sent, of course. To an address {#a1}nobody uses.",
+              "pause_after_ms": 500
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "emote",
+              "who": "walter",
+              "value": "emote.question"
+            }
+          ],
+          "hold_ms": 0
+        },
+        {
+          "id": "s3.2",
+          "layout": {
+            "template": "tpl.inbox",
+            "slots": {
+              "title": "Inbox",
+              "counter": "8,650 unread",
+              "items": [
+                {
+                  "text": "Not Spam | Miracle mop, as seen on TV"
+                },
+                {
+                  "text": "Prize Dept. | You've been selected!"
+                },
+                {
+                  "text": "Mr. Lucky | Your package is waiting"
+                },
+                {
+                  "text": "Offers | Hot deals on watches"
+                }
+              ]
+            },
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.push",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s3.2.1",
+              "speaker": "narr",
+              "text": "Meanwhile, his inbox kept filling up.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s3.2.2",
+              "speaker": "narr",
+              "text": "{#a1}Miracle mops. {#a2}Prizes. {#a3}Mystery packages. {#a4}Watches.",
+              "pause_after_ms": 500
+            }
+          ],
+          "beats": [
+            {
+              "at": "start",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "counter"
+            },
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item1"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item2"
+            },
+            {
+              "at": "a3",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item3"
+            },
+            {
+              "at": "a4",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item4"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "dialogue",
+      "takeaway": "Everyone else knew and said nothing.",
+      "bg": "bg.whiteboard",
+      "energy": "mid",
+      "transition_in": "tr.cut",
+      "hint": {
+        "words": 20,
+        "seconds": 8
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s4.1",
+          "layout": {
+            "template": "tpl.chat",
+            "slots": {
+              "title": "Office chat",
+              "items": [
+                {
+                  "text": "Greg | Is Walter still coming in?"
+                },
+                {
+                  "text": "Priya | Nobody told him?"
+                },
+                {
+                  "text": "Greg | Not me."
+                },
+                {
+                  "text": "Priya | Not me either."
+                }
+              ]
+            },
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.push",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s4.1.1",
+              "speaker": "narr",
+              "text": "{#a1}The group chat knew.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s4.1.2",
+              "speaker": "narr",
+              "text": "{#a2}Everyone knew. {#a3}Nobody {#a4}said a word.",
+              "pause_after_ms": 500
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item1"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item2"
+            },
+            {
+              "at": "a3",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item3"
+            },
+            {
+              "at": "a4",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item4"
+            }
+          ],
+          "hold_ms": 0
+        },
+        {
+          "id": "s4.2",
+          "layout": {
+            "template": "tpl.reaction",
+            "slots": {},
+            "actors": [
+              {
+                "who": "walter",
+                "slot": "center",
+                "pose": "pose.wave",
+                "expr": "expr.happy",
+                "facing": "auto"
+              }
+            ],
+            "props": []
+          },
+          "camera": {
+            "move": "cam.punch",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s4.2.1",
+              "speaker": "narr",
+              "text": "Every morning, Walter waved at the empty desks. {#a1}Nobody waved back.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "emote",
+              "who": "walter",
+              "value": "emote.question"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "dialogue",
+      "takeaway": "Walter had the best week of his career.",
+      "bg": "bg.abstract",
+      "energy": "mid",
+      "transition_in": "tr.fade",
+      "hint": {
+        "words": 20,
+        "seconds": 8
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s5.1",
+          "layout": {
+            "template": "tpl.reaction",
+            "slots": {},
+            "actors": [
+              {
+                "who": "walter",
+                "slot": "center",
+                "pose": "pose.arms_up",
+                "expr": "expr.happy",
+                "facing": "auto"
+              }
+            ],
+            "props": []
+          },
+          "camera": {
+            "move": "cam.punch",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s5.1.1",
+              "speaker": "narr",
+              "text": "Walter, meanwhile, was having the {#a1}best week of his career.",
+              "pause_after_ms": 250
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "emote",
+              "who": "walter",
+              "value": "emote.idea"
+            }
+          ],
+          "hold_ms": 0
+        },
+        {
+          "id": "s5.2",
+          "layout": {
+            "template": "tpl.dialogue_two",
+            "slots": {},
+            "actors": [
+              {
+                "who": "walter",
+                "slot": "left",
+                "pose": "pose.talk",
+                "expr": "expr.happy",
+                "facing": "auto"
+              },
+              {
+                "who": "coworker",
+                "slot": "right",
+                "pose": "pose.hips",
+                "expr": "expr.confused",
+                "facing": "auto"
+              }
+            ],
+            "props": []
+          },
+          "camera": {
+            "move": "cam.pan_left",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s5.2.1",
+              "speaker": "narr",
+              "text": "No meetings. No one asking for anything. {#a1}Just peace.",
+              "pause_after_ms": 500
+            },
+            {
+              "id": "s5.2.2",
+              "speaker": "narr",
+              "text": "He even started {#a2}talking to the printer.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "emote",
+              "who": "coworker",
+              "value": "emote.sweat"
+            },
+            {
+              "at": "a2",
+              "sync": "on",
+              "act": "pose",
+              "who": "walter",
+              "value": "pose.point"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "outro",
+      "takeaway": "Read your email, even the spam.",
+      "bg": "bg.paper",
+      "energy": "mid",
+      "transition_in": "tr.fade",
+      "hint": {
+        "words": 20,
+        "seconds": 8
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s6.1",
+          "layout": {
+            "template": "tpl.title",
+            "slots": {
+              "title": "WALTER",
+              "subtitle": "CEO"
+            },
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.push",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s6.1.1",
+              "speaker": "narr",
+              "text": "A year later, Walter was still showing up. Still the boss. Of an {#a1}empty office.",
+              "pause_after_ms": 500
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "subtitle"
+            }
+          ],
+          "hold_ms": 0
+        },
+        {
+          "id": "s6.2",
+          "layout": {
+            "template": "tpl.outro",
+            "slots": {
+              "headline": "Read your email",
+              "sub": "Even the spam",
+              "cta": "Nobody told Walter"
+            },
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s6.2.1",
+              "speaker": "narr",
+              "text": "So the lesson is simple. {#a1}Read your emails. Even the spam.",
+              "pause_after_ms": 1200
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "emphasize",
+              "target": "headline",
+              "style": "pulse"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    }
+  ]
+}

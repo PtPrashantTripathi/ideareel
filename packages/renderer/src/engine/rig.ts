@@ -199,7 +199,7 @@ export function blendPose(a: PoseParams, b: PoseParams, t: number): PoseParams {
 
 const poseOf = (id: string): PoseParams => POSES[id] ?? (POSES[DEFAULT_POSE] as PoseParams);
 
-/** Stable small integer from an id ("juno" -> 4821...): per-actor seeds without any shared state. */
+/** Stable small integer from an id ("alex" -> 4821...): per-actor seeds without any shared state. */
 export function seedOf(id: string): number {
   let h = 7;
   for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 9973;

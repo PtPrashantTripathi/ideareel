@@ -5,11 +5,14 @@ Use only the ids listed here, spelled exactly (lowercase). Slot notation: key:tN
 tpl.big_number | explainer | use: a single striking number, percentage, price, date or quantity is the point of the scene; avoid: several numbers have to be compared (use bullets) or there is no figure; not within 2 scenes of itself | slots value:t8 label:t40 context:t70? | beats value, label, context | acts reveal, emphasize, sfx, camera
 tpl.bullets | explainer | use: listing 2-5 parallel points, features, steps or causes; avoid: a single big idea, a number, or a comparison of two sides; not within 1 scene of itself | slots title:t40 items:2-5x(t60+icon) | beats title, item1..item5 | acts reveal, emphasize, sfx, camera
 tpl.callout | explainer | use: one key idea, a myth versus fact, a warning, a tip or a takeaway should stand out from the rest of the video; avoid: listing several parallel points (use bullets) or showing a single number (use big_number); not within 2 scenes of itself | slots kicker:t24? headline:t44 body:t130? | beats kicker, headline, body | acts reveal, emphasize, sfx, camera
+tpl.chat | character | use: a joke or story beat is told through messages (office chat, group text, a reply that goes wrong); avoid: a character is speaking on screen or the point is a number or a list; not within 1 scene of itself | slots title:t24? items:2-5x(t70) | beats title, item1..item5 | acts reveal, emphasize, sfx, camera
 tpl.dialogue_two | character (talking head) | use: two characters talk, argue, joke or teach each other; the cartoon workhorse; avoid: one voice explains alone (use host) or the scene needs data or lists; may repeat | actors left, right (exactly 2) | slots lower_third:t48? | beats lower_third, left, right
 tpl.host | character (talking head) | use: a character introduces, explains or comments on one idea; the host speaks to the viewer; avoid: listing several points (use bullets) or showing a figure (use big_number); not within 1 scene of itself | actors host (exactly 1) | slots headline:t44 body:t90? | beats headline, body, host
+tpl.inbox | character | use: the joke is a pile of emails, notifications or spam, or something nobody read; avoid: you need a list of benefits, steps or numbers (use bullets or big_number); not within 1 scene of itself | slots title:t24? counter:t20? items:2-6x(t64) | beats title, counter, item1..item6 | acts reveal, emphasize, sfx, camera
 tpl.outro | explainer | use: the last scene of a video; avoid: anywhere except the end; once per video | slots headline:t50 sub:t60? cta:t30? | beats headline, sub, cta | acts reveal, emphasize, sfx, camera
 tpl.quote | explainer | use: a principle, a famous saying, a rule of thumb or a definition deserves to be read in full; avoid: the sentence is long, technical or needs several parts (use bullets or a callout); not within 3 scenes of itself | slots quote:t130 attribution:t48? | beats quote, attribution | acts reveal, emphasize, sfx, camera
 tpl.reaction | character (talking head) | use: a punchline, a surprise or a moment of thinking needs a face; keep it short; avoid: the scene has real content to read; not within 2 scenes of itself | actors center (exactly 1) | slots label:t30? | beats label, center | acts reveal, emphasize, sfx, camera, pose, expr, look, emote
+tpl.roster | character | use: a roll call, staff list, scoreboard or checklist where each entry gets a verdict; avoid: plain bullet points (use bullets); not within 1 scene of itself | slots title:t32 items:2-8x(t40) | beats title, item1..item8 | acts reveal, emphasize, sfx, camera
 tpl.title | explainer | use: the first scene of a video, or a chapter heading; avoid: the middle of an explanation that needs detail or numbers; once per video | slots title:t40 subtitle:t80? | beats title, subtitle | acts reveal, emphasize, sfx, camera
 
 ## BACKGROUNDS
@@ -25,6 +28,10 @@ tr.fade | Soft cross-fade of about a third of a second. Use between related scen
 ## CAMERA MOVES
 cam.drift | Barely perceptible slow push-in (about 3% over the shot) so the frame never feels frozen.
 cam.hold | Locked-off frame, no movement.
+cam.pan_left | A slow sideways glide to the left with a slight push-in. Good for following a walk or revealing a place.
+cam.pan_right | A slow sideways glide to the right with a slight push-in. Good for following a walk or revealing a place.
+cam.punch | A fast, big push-in (about 22% over the shot) for a close-up on a face or a joke landing. Short shots only.
+cam.push | A noticeable push-in (about 10% over the shot). Use on a reveal, a reaction or a punchline.
 
 ## ICONS
 icon.lucide.arrow_right | direction, movement, horizontal
@@ -72,8 +79,8 @@ voice.narrator_f | narrator, female, warm, clear
 voice.narrator_m | narrator, male, steady, calm
 
 ## CHARACTERS (id | description | variants; a cast member picks one variant)
-char.juno | Juno, a friendly bald stick figure with a round head and a warm smile. Curious and calm; a good host, student or narrator. | variants default, shades
-char.kai | Kai, a bald stick figure who wears sunglasses. Confident and a bit cheeky; a good expert, rival or joker. | variants bare, default
+char.alex | Alex, a friendly bald stick figure with a round head and a warm smile. Curious and calm; a good host, student or narrator. | variants default, shades
+char.sam | Sam, a bald stick figure who wears sunglasses. Confident and a bit cheeky; a good expert, rival or joker. | variants bare, default
 
 ## MUSIC MOODS
 calm, curious, dramatic, playful, upbeat

@@ -15,15 +15,15 @@ defaults:
   expressions: [expr.neutral, expr.happy, expr.surprised, expr.sad, expr.thinking, expr.angry, expr.smug, expr.confused]
   emotes: [emote.idea, emote.question, emote.exclaim, emote.sweat]
 manifests:
-  - id: char.juno
+  - id: char.alex
     tags: [stick-figure, friendly, bald, host, narrator, curious]
-    description_for_llm: Juno, a friendly bald stick figure with a round head and a warm smile. Curious and calm; a good host, student or narrator.
+    description_for_llm: Alex, a friendly bald stick figure with a round head and a warm smile. Curious and calm; a good host, student or narrator.
     variants:
       default: { shades: false }
       shades: { shades: true }
-  - id: char.kai
+  - id: char.sam
     tags: [stick-figure, cool, bald, sunglasses, expert, joker, confident]
-    description_for_llm: Kai, a bald stick figure who wears sunglasses. Confident and a bit cheeky; a good expert, rival or joker.
+    description_for_llm: Sam, a bald stick figure who wears sunglasses. Confident and a bit cheeky; a good expert, rival or joker.
     variants:
       default: { shades: true }
       bare: { shades: false }

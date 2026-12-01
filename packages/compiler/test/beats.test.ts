@@ -148,22 +148,22 @@ describe('resolveBeats: missing anchors and ordering', () => {
     const l = [line('s1.1.1', '{#a1}Hello there', 100)];
     const beats: Beat[] = [
       { at: 'a1', sync: 'on', act: 'emphasize', target: 'title', style: 'shake' },
-      { at: 'a1', sync: 'on', act: 'pose', who: 'juno', value: 'wave' },
-      { at: 'a1', sync: 'on', act: 'expr', who: 'juno', value: 'happy' },
-      { at: 'a1', sync: 'on', act: 'look', who: 'juno', value: 'left' },
-      { at: 'a1', sync: 'on', act: 'emote', who: 'juno', value: 'laugh' },
-      { at: 'a1', sync: 'on', act: 'point', who: 'juno', target: 'item2' },
+      { at: 'a1', sync: 'on', act: 'pose', who: 'alex', value: 'wave' },
+      { at: 'a1', sync: 'on', act: 'expr', who: 'alex', value: 'happy' },
+      { at: 'a1', sync: 'on', act: 'look', who: 'alex', value: 'left' },
+      { at: 'a1', sync: 'on', act: 'emote', who: 'alex', value: 'laugh' },
+      { at: 'a1', sync: 'on', act: 'point', who: 'alex', target: 'item2' },
       { at: 'a1', sync: 'on', act: 'sfx', ref: 'sfx.ding' },
       { at: 'a1', sync: 'on', act: 'camera', move: 'cam.drift', focus: 'item1' },
     ];
     const picked = resolve(beats, l).beats.map(({ frame, src, anchor, ...rest }) => ({ ...rest, frame, src, anchor }));
     expect(picked.map((b) => [b.act, b.target, b.who, b.value, b.style, b.ref])).toEqual([
       ['emphasize', 'title', undefined, undefined, 'shake', undefined],
-      ['pose', undefined, 'juno', 'wave', undefined, undefined],
-      ['expr', undefined, 'juno', 'happy', undefined, undefined],
-      ['look', undefined, 'juno', 'left', undefined, undefined],
-      ['emote', undefined, 'juno', 'laugh', undefined, undefined],
-      ['point', 'item2', 'juno', undefined, undefined, undefined],
+      ['pose', undefined, 'alex', 'wave', undefined, undefined],
+      ['expr', undefined, 'alex', 'happy', undefined, undefined],
+      ['look', undefined, 'alex', 'left', undefined, undefined],
+      ['emote', undefined, 'alex', 'laugh', undefined, undefined],
+      ['point', 'item2', 'alex', undefined, undefined, undefined],
       ['sfx', undefined, undefined, undefined, undefined, 'sfx.ding'],
       ['camera', 'item1', undefined, undefined, undefined, 'cam.drift'], // the move id travels in `ref`, the focus in `target`
     ]);

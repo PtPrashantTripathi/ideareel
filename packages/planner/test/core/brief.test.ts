@@ -274,7 +274,7 @@ describe('wordBudget', () => {
   });
 
   it('the cartoon brief of the grandfather-paradox idea uses the cartoon profile (fewer words per second of video: four short lines per scene)', () => {
-    const brief = parseAsk({ idea: 'two friends, Juno and Kai, argue whether the grandfather paradox is real', ask: 'about 75 seconds' });
+    const brief = parseAsk({ idea: 'two friends, Alex and Sam, argue whether the grandfather paradox is real', ask: 'about 75 seconds' });
     expect(brief).toMatchObject({ style: 'cartoon', styleSource: 'parsed', targetSeconds: 75 });
     expect(brief.budget).toMatchObject({ profile: 'cartoon', wpm: 150, sceneCount: 8, lineCount: 32, words: 135 });
     const explainer = parseAsk({ idea: 'how the grandfather paradox works', ask: 'about 75 seconds' });

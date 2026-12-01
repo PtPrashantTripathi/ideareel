@@ -48,7 +48,7 @@ describe('mutation: the actors of a shot', () => {
     ['one actor where two are needed', (b) => actorsOf(b).pop(), 'L3_ACTOR_COUNT', 'shots[0].layout.actors', 'L3_ACTOR_COUNT'],
     ['a narrator without a character on stage', (b) => (actorsOf(b)[0]!.who = 'narr'), 'L7_ACTOR_NO_CHARACTER', 'shots[0].layout.actors[0].who', 'L7_ACTOR_NO_CHARACTER'],
     ['someone who is not in the cast', (b) => (actorsOf(b)[1]!.who = 'zed'), 'L7_UNKNOWN_ACTOR', 'shots[0].layout.actors[1].who', 'L7_UNKNOWN_ACTOR'],
-    ['the same actor twice', (b) => (actorsOf(b)[1]!.who = 'juno'), 'L7_ACTOR_DUP', 'shots[0].layout.actors[1].who', 'L7_ACTOR_DUP'],
+    ['the same actor twice', (b) => (actorsOf(b)[1]!.who = 'alex'), 'L7_ACTOR_DUP', 'shots[0].layout.actors[1].who', 'L7_ACTOR_DUP'],
   ];
 
   it.each(cases)('%s raises %s at its path, the same code the contracts raise after assembly', (_name, mutate, code, path, contractCode) => {
@@ -63,7 +63,7 @@ describe('mutation: the actors of a shot', () => {
   it('lists what would have been right: the character\'s own poses, the template\'s slots', () => {
     const pose = sceneOf(1);
     actorsOf(pose)[0]!.pose = 'pose.moonwalk';
-    expect(find(validateSceneBody(pose, ctxOf(1), view), 'L2_UNKNOWN_ID')?.allowed).toEqual(view.character('char.juno').poses.slice(0, 20));
+    expect(find(validateSceneBody(pose, ctxOf(1), view), 'L2_UNKNOWN_ID')?.allowed).toEqual(view.character('char.alex').poses.slice(0, 20));
     const slot = sceneOf(1);
     actorsOf(slot)[1]!.slot = 'middle';
     expect(find(validateSceneBody(slot, ctxOf(1), view), 'L3_ACTOR_SLOT')?.allowed).toEqual(['left', 'right']);
@@ -72,16 +72,16 @@ describe('mutation: the actors of a shot', () => {
   it('a speaker with a body who is not on stage raises L7_SPEAKER_OFF_STAGE (only the planner checks that)', () => {
     const body = sceneOf(1);
     body.shots[0]!.lines[1]!.speaker = 'narr'; // narr has no body: fine
-    body.shots[0]!.lines[0]!.speaker = 'kai';
-    actorsOf(body).splice(0, 1, { who: 'juno', slot: 'left', pose: 'pose.talk', expr: 'expr.happy', facing: 'auto' });
+    body.shots[0]!.lines[0]!.speaker = 'sam';
+    actorsOf(body).splice(0, 1, { who: 'alex', slot: 'left', pose: 'pose.talk', expr: 'expr.happy', facing: 'auto' });
     expect(codesOf(validateSceneBody(body, ctxOf(1), view))).not.toContain('L7_SPEAKER_OFF_STAGE');
-    body.shots[1]!.lines = [{ speaker: 'juno', text: 'Wait, what?', pause_after_ms: 250 }]; // the reaction shot shows kai only
+    body.shots[1]!.lines = [{ speaker: 'alex', text: 'Wait, what?', pause_after_ms: 250 }]; // the reaction shot shows sam only
     expect(find(validateSceneBody(body, ctxOf(1), view), 'L7_SPEAKER_OFF_STAGE')).toMatchObject({ level: 'error', path: 'shots[1].layout.actors' });
   });
 
   it('a template without a stage takes no actors', () => {
     const body = sceneOf(2); // the callout
-    (body.shots[0]!.layout as { actors?: unknown[] }).actors = [{ who: 'juno', slot: 'left', pose: 'pose.talk', expr: 'expr.happy', facing: 'auto' }];
+    (body.shots[0]!.layout as { actors?: unknown[] }).actors = [{ who: 'alex', slot: 'left', pose: 'pose.talk', expr: 'expr.happy', facing: 'auto' }];
     expect(find(validateSceneBody(body, ctxOf(2), view), 'L3_LAYOUT')).toMatchObject({ level: 'error', path: 'shots[0].layout.actors' });
   });
 });
@@ -95,7 +95,7 @@ describe('mutation: the beats of an actor', () => {
     ['an emote that is not an emote of the character', (b) => (beatOf(b, 0, 3).value = 'emote.party'), 'L4_BEAT_VALUE', 'shots[0].beats[3].value'],
     ['a gaze that is not one', (b) => (beatOf(b, 0, 0).value = 'backwards'), 'L4_BEAT_VALUE', 'shots[0].beats[0].value'],
     ['someone who is not in the cast', (b) => (beatOf(b, 0, 2).who = 'zed'), 'L7_UNKNOWN_ACTOR', 'shots[0].beats[2].who'],
-    ['someone who is in the cast but not on stage in this shot', (b) => (beatOf(b, 1, 0).who = 'juno'), 'L7_BEAT_OFF_STAGE', 'shots[1].beats[0].who'],
+    ['someone who is in the cast but not on stage in this shot', (b) => (beatOf(b, 1, 0).who = 'alex'), 'L7_BEAT_OFF_STAGE', 'shots[1].beats[0].who'],
   ];
 
   it.each(cases)('%s raises %s at its path, the same code the contracts raise after assembly', (_name, mutate, code, path) => {
@@ -113,7 +113,7 @@ describe('mutation: the beats of an actor', () => {
   });
 
   it('a point beat may aim at an actor slot that is occupied, and at nothing else that is not in the layout', () => {
-    const body = sceneOf(3); // juno points at "right" (kai)
+    const body = sceneOf(3); // alex points at "right" (sam)
     expect(errorCodes(validateSceneBody(body, ctxOf(3), view))).toEqual([]);
     const point = body.shots[0]!.beats.find((b) => b.act === 'point') as unknown as { target: string };
     point.target = 'center';
@@ -141,7 +141,7 @@ describe('a dialogue scene (L7)', () => {
 
   it('keeps each actor on one side of a two-shot, but a close-up on the center is not a side', () => {
     const body = sceneOf(1);
-    expect(codesOf(validateSceneBody(body, ctxOf(1), view))).not.toContain('L7_SLOT_SWAP'); // kai: right, then center in the reaction
+    expect(codesOf(validateSceneBody(body, ctxOf(1), view))).not.toContain('L7_SLOT_SWAP'); // sam: right, then center in the reaction
     const second = structuredClone(body.shots[0]!);
     const actors = second.layout.actors!;
     [actors[0]!.slot, actors[1]!.slot] = ['right', 'left'];

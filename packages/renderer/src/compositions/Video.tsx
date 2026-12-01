@@ -82,7 +82,7 @@ const ClosingFade = ({ total, color }: { total: number; color: string }) => {
 
 export const Video = ({ timeline, format, view }: VideoProps) => {
   assertSceneArithmetic(timeline);
-  const theme = makeTheme(format, timeline.meta.palette);
+  const theme = makeTheme(format, timeline.meta.palette, timeline.meta.captions ?? 'plate');
   return (
     <FontGate>
       <AbsoluteFill style={{ background: theme.palette.bg }}>

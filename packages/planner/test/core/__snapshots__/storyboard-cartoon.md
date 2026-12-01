@@ -2,7 +2,7 @@
 
 > Two friends argue over whether you could really stop your own grandfather.
 
-Idea: two friends, Juno and Kai, argue whether the grandfather paradox is real | Ask: about 75 seconds
+Idea: two friends, Alex and Sam, argue whether the grandfather paradox is real | Ask: about 75 seconds
 
 Style cartoon, mood playful, palette pal.paper. Target 75 s. 8 scenes, 171 spoken words, about 55 s of speech.
 
@@ -11,8 +11,8 @@ Style cartoon, mood playful, palette pal.paper. Target 75 s. 8 scenes, 171 spoke
 | id | name | role | character | variant | voice |
 |---|---|---|---|---|---|
 | narr | Narrator | narrator | none | - | voice.narrator_m |
-| juno | Juno | actor | char.juno | default | voice.narrator_f |
-| kai | Kai | actor | char.kai | default | voice.deep_m |
+| alex | Alex | actor | char.alex | default | voice.narrator_f |
+| sam | Sam | actor | char.sam | default | voice.deep_m |
 
 ## s1: hook (bg.abstract, tr.cut, energy high, about 7 s, 21 words)
 
@@ -26,7 +26,7 @@ Takeaway: Going back to stop your own grandfather breaks the universe.
 | subtitle | Two friends, one very loud argument |
 
 1. **narr**: Go back in time and **[a1 stop]** your own grandfather from having kids. *(pause 500 ms)*
-2. **narr**: **[a2 Juno]** and Kai are about to argue about it. *(pause 800 ms)*
+2. **narr**: **[a2 Alex]** and Sam are about to argue about it. *(pause 800 ms)*
 
 Beats:
 - a1 -> emphasize title pulse (on)
@@ -42,17 +42,17 @@ Takeaway: Going back to stop your grandfather erases the traveller.
 |---|---|
 | lower_third | Thought experiment |
 
-Actors: juno (left, pose.talk, expr.happy), kai (right, pose.idle, expr.neutral)
+Actors: alex (left, pose.talk, expr.happy), sam (right, pose.idle, expr.neutral)
 
-1. **juno**: Go back and **[a1 stop]** your grandparents meeting. *(pause 250 ms)*
-2. **kai**: Then you are **[a2 never]** born, so you never go back. *(pause 250 ms)*
-3. **juno**: **[a3 Paradox!]** Time travel is impossible. *(pause 500 ms)*
+1. **alex**: Go back and **[a1 stop]** your grandparents meeting. *(pause 250 ms)*
+2. **sam**: Then you are **[a2 never]** born, so you never go back. *(pause 250 ms)*
+3. **alex**: **[a3 Paradox!]** Time travel is impossible. *(pause 500 ms)*
 
 Beats:
-- start -> look kai left (on)
-- a1 -> expr juno expr.thinking (lead)
-- a2 -> expr kai expr.smug (on)
-- a3 -> emote juno emote.exclaim (on)
+- start -> look sam left (on)
+- a1 -> expr alex expr.thinking (lead)
+- a2 -> expr sam expr.smug (on)
+- a3 -> emote alex emote.exclaim (on)
 
 ### s2.2: tpl.reaction, camera cam.drift on full, hold 2000 ms
 
@@ -60,13 +60,13 @@ Beats:
 |---|---|
 | label | Not so fast |
 
-Actors: kai (center, pose.hips, expr.smug)
+Actors: sam (center, pose.hips, expr.smug)
 
 *(silent shot)*
 
 Beats:
-- start -> pose kai pose.shrug (on)
-- end -> emote kai emote.idea (after)
+- start -> pose sam pose.shrug (on)
+- end -> emote sam emote.idea (after)
 
 ## s3: explain (bg.grid, tr.cut, energy mid, about 7 s, 21 words)
 
@@ -89,25 +89,25 @@ Beats:
 
 ## s4: explain (bg.whiteboard, tr.fade, energy mid, about 7 s, 22 words)
 
-Takeaway: Kai says time simply branches into a new timeline.
+Takeaway: Sam says time simply branches into a new timeline.
 
 ### s4.1: tpl.dialogue_two, camera cam.hold on full, hold 0 ms
 
 | slot | text |
 |---|---|
-| lower_third | Kai's way out |
+| lower_third | Sam's way out |
 
-Actors: juno (left, pose.talk, expr.confused), kai (right, pose.talk, expr.smug)
+Actors: alex (left, pose.talk, expr.confused), sam (right, pose.talk, expr.smug)
 
-1. **kai**: Easy. You create a **[a1 new]** timeline, and the old one stays untouched. *(pause 250 ms)*
-2. **juno**: **[a2 Cheating!]** **[a3 One]** history just became two. *(pause 250 ms)*
-3. **kai**: **[a4 Welcome]** to the multiverse. *(pause 500 ms)*
+1. **sam**: Easy. You create a **[a1 new]** timeline, and the old one stays untouched. *(pause 250 ms)*
+2. **alex**: **[a2 Cheating!]** **[a3 One]** history just became two. *(pause 250 ms)*
+3. **sam**: **[a4 Welcome]** to the multiverse. *(pause 500 ms)*
 
 Beats:
-- a1 -> pose kai pose.arms_up (lead)
-- a2 -> expr juno expr.angry (on)
-- a3 -> point juno at right (on)
-- a4 -> emote kai emote.idea (on)
+- a1 -> pose sam pose.arms_up (lead)
+- a2 -> expr alex expr.angry (on)
+- a3 -> point alex at right (on)
+- a4 -> emote sam emote.idea (on)
 
 ## s5: explain (bg.grid, tr.cut, energy low, about 6 s, 20 words)
 
@@ -134,7 +134,7 @@ Beats:
 
 ## s6: explain (bg.paper, tr.fade, energy mid, about 7 s, 22 words)
 
-Takeaway: Juno thinks a paradox means the trip cannot happen.
+Takeaway: Alex thinks a paradox means the trip cannot happen.
 
 ### s6.1: tpl.host, camera cam.hold on full, hold 0 ms
 
@@ -143,20 +143,20 @@ Takeaway: Juno thinks a paradox means the trip cannot happen.
 | headline | My verdict |
 | body | A paradox means the trip cannot happen |
 
-Actors: juno (host, pose.talk, expr.happy)
+Actors: alex (host, pose.talk, expr.happy)
 
-1. **juno**: Okay, here is my honest take. *(pause 250 ms)*
-2. **juno**: If a trip creates a **[a1 paradox,]** the trip simply cannot happen. *(pause 500 ms)*
-3. **juno**: **[a2 No]** time machine, no problem. *(pause 800 ms)*
+1. **alex**: Okay, here is my honest take. *(pause 250 ms)*
+2. **alex**: If a trip creates a **[a1 paradox,]** the trip simply cannot happen. *(pause 500 ms)*
+3. **alex**: **[a2 No]** time machine, no problem. *(pause 800 ms)*
 
 Beats:
-- start -> look juno viewer (on)
+- start -> look alex viewer (on)
 - a1 -> emphasize headline highlight (on)
-- a2 -> pose juno pose.shrug (lead)
+- a2 -> pose alex pose.shrug (lead)
 
 ## s7: dialogue (bg.whiteboard, tr.cut, energy high, about 7 s, 22 words)
 
-Takeaway: Kai offers to ask the grandfather himself.
+Takeaway: Sam offers to ask the grandfather himself.
 
 ### s7.1: tpl.dialogue_two, camera cam.drift on full, hold 0 ms
 
@@ -164,16 +164,16 @@ Takeaway: Kai offers to ask the grandfather himself.
 |---|---|
 | lower_third | Settling it |
 
-Actors: juno (left, pose.idle, expr.neutral), kai (right, pose.talk, expr.smug)
+Actors: alex (left, pose.idle, expr.neutral), sam (right, pose.talk, expr.smug)
 
-1. **kai**: Let's settle this. **[a1 I'll]** go back and ask your grandfather himself. *(pause 250 ms)*
-2. **juno**: **[a2 Don't]** you dare! I quite like existing. *(pause 250 ms)*
-3. **kai**: **[a3 Relax,]** I'll bring snacks. *(pause 800 ms)*
+1. **sam**: Let's settle this. **[a1 I'll]** go back and ask your grandfather himself. *(pause 250 ms)*
+2. **alex**: **[a2 Don't]** you dare! I quite like existing. *(pause 250 ms)*
+3. **sam**: **[a3 Relax,]** I'll bring snacks. *(pause 800 ms)*
 
 Beats:
-- a1 -> pose kai pose.hips (lead)
-- a2 -> pose juno pose.arms_up (on)
-- a3 -> expr kai expr.smug (on)
+- a1 -> pose sam pose.hips (lead)
+- a2 -> pose alex pose.arms_up (on)
+- a3 -> expr sam expr.smug (on)
 
 ### s7.2: tpl.reaction, camera cam.hold on full, hold 2000 ms
 
@@ -181,13 +181,13 @@ Beats:
 |---|---|
 | label | Please no |
 
-Actors: juno (center, pose.idle, expr.surprised)
+Actors: alex (center, pose.idle, expr.surprised)
 
 *(silent shot)*
 
 Beats:
-- start -> expr juno expr.surprised (on)
-- end -> emote juno emote.sweat (after)
+- start -> expr alex expr.surprised (on)
+- end -> emote alex emote.sweat (after)
 
 ## s8: outro (bg.abstract, tr.fade, energy mid, about 7 s, 21 words)
 
@@ -197,7 +197,7 @@ Takeaway: The argument stays open: pick a side.
 
 | slot | text |
 |---|---|
-| headline | Juno or Kai? |
+| headline | Alex or Sam? |
 | sub | Paradox or multiverse |
 | cta | Pick your side below |
 

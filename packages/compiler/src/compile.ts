@@ -341,7 +341,7 @@ export function compileTimeline(input: CompileInput): CompileOutput {
     fps: FPS,
     sr: SR,
     totalFrames,
-    meta: { title: storyboard.meta.title, palette: storyboard.meta.palette, musicMood: musicManifest?.mood ?? storyboard.meta.music_mood },
+    meta: { title: storyboard.meta.title, palette: storyboard.meta.palette, musicMood: musicManifest?.mood ?? storyboard.meta.music_mood, ...(storyboard.meta.captions === 'pop' ? { captions: 'pop' as const } : {}) },
     cast: storyboard.cast.map((c) => ({ id: c.id, name: c.name, char: c.char, variant: c.variant, role: c.role })),
     scenes,
     visemes: buildVisemes(storyboard.cast, spokenLines, cfg.visemeLeadFrames),

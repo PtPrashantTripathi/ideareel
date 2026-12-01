@@ -22,7 +22,7 @@ code is written. Full specs live in `docs/design/` (exported from the research a
 | LLM | `@anthropic-ai/sdk`, `bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator`, effort `high`, adaptive thinking (always on), streaming, structured outputs, prompt caching, `stop_reason` handling first. `claude-sonnet-5-5` is a config switch. Server-side fallbacks stay `off` until SP4 proves they work with structured outputs + streaming. |
 | Voice | Kokoro-82M (Apache-2.0) in a Python 3.12 venv worker (`~/.ideareel/venv`, JSON lines over stdio) for native word/phoneme times; macOS `say` for dev/tests only (final renders refuse it). Config default is `say` until M3. |
 | Audio | 48 kHz; music ducked by an envelope computed in Node; `amix normalize=0`; two-pass loudnorm to -14 LUFS, true peak <= -1.5; AAC 192k. This machine's ffmpeg has NO libass/freetype/drawtext -> Remotion draws captions; SRT/VTT + mov_text soft subs are also written. |
-| Characters | Code-authored pencil-style stick figures drawn as SVG paths (React): joint-angle poses, 9 mouth shapes (A-H + X), seeded pencil wobble. Two bald characters (placeholder names Juno and Kai; the owner is choosing final names). Front view only in v1. |
+| Characters | Code-authored pencil-style stick figures drawn as SVG paths (React): joint-angle poses, 9 mouth shapes (A-H + X), seeded pencil wobble. Two bald characters, Alex and Sam (names chosen by the owner; they were Juno and Kai during development). Front view only in v1. |
 | Catalog | YAML manifests with SPDX licenses + allow-list; Lucide icons; fontsource OFL fonts; procedural backgrounds/props/audio; `credits.txt` per video. |
 | Responsive | Storyboard names slots; each template resolves per format; safe area 5% (+12% bottom in 9:16); text sized by `fitText`; every shot checked in both formats. |
 
@@ -138,9 +138,16 @@ What the two build agents changed relative to `docs/design/` (all accepted):
   Hugging Face downloads failed (403). MPS device, real-time factor about 0.036. Native token timestamps are mapped to the display words. Eight voices in `voices.yaml`; the owner chose `voice.narrator_f` (af_heart) as narrator.
   Chatterbox (MIT) was suggested as a possible second engine; deferred until the owner has heard Kokoro for a while.
 - **Characters.** Stick figures drawn in code in the pencil-and-ink style of the owner's reference (`.ideareel/stick-figure/sample.jpg`, kept out of git). Decisions after owner review: legs about as long as the body; **no hair** (a swoosh of hair was drawn and
-  rejected; both characters are bald), so the only variant axis is sunglasses; Kai wears sunglasses by default. The character names are placeholders until the owner picks final ones.
+  rejected; both characters are bald), so the only variant axis is sunglasses; Sam wears sunglasses by default. The owner chose the names Alex (no sunglasses) and Sam (sunglasses).
 - **Contracts/compiler.** Actor slots (`left`, `right`, `host`, `center`) are legal beat targets and camera focus; `checkStage` validates actors, cast variants and actor beats; `buildVisemes` replaces the viseme stub; `COMPILER_VERSION` is `compiler/2`; `visemeLeadFrames` defaults to 1.
 - **Planner.** `PROMPT_VERSION` `ideareel-planner/3`; closed vocabularies for pose, expression, emote and look; a third few-shot (dialogue + reaction). Known gaps: `L5_NO_NARRATOR` still needs a narrator-role cast member; no validator makes `mixed` style require two characters.
+
+## Short-video look (2026-12-01)
+
+Prompted by the owner's reference short (a narrated 9:16 story with a visual gag every few seconds). Added: storyboard `meta.captions: "pop"` (big outlined words, three at a time, a spoken word tinted with the accent colour,
+centred under the picture; portrait content grows downwards); camera moves `cam.push`, `cam.punch`, `cam.pan_left`, `cam.pan_right`; screen templates `tpl.chat`, `tpl.inbox`, `tpl.roster` (rows are the items
+of the shot, written "Left | Right"). `fixtures/golden/short` is a test storyboard on the same premise as the reference, in our own words, for checking the pipeline only (not for publishing).
+The planner's variety rules now see six camera moves, so the older goldens are validated against a two-camera view in tests; the digest token budget is 10000. Not done: office backgrounds, more characters (hair, clothes), more sound effects.
 
 ## Verification debt (claims the integrator flagged; each is owned by a spike)
 

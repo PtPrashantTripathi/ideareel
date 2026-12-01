@@ -350,13 +350,13 @@ describe('visemes, actors and props', () => {
   it('emits no visemes unless a cast member has a character; a character who never speaks keeps a closed mouth', () => {
     expect(run(fresh()).timeline.visemes).toEqual({});
     const sb = fresh();
-    sb.cast.push({ id: 'juno', name: 'Juno', role: 'actor', char: 'char.juno', variant: 'default', voice: 'voice.narrator_f' });
-    expect(run(sb).timeline.visemes).toEqual({ juno: [[0, 'X']] });
+    sb.cast.push({ id: 'alex', name: 'Alex', role: 'actor', char: 'char.alex', variant: 'default', voice: 'voice.narrator_f' });
+    expect(run(sb).timeline.visemes).toEqual({ alex: [[0, 'X']] });
   });
 
   it('moves the mouth of a character who speaks, only while a line of theirs is played', () => {
     const sb = fresh();
-    sb.cast[0]!.char = 'char.juno'; // the narrator becomes a mascot
+    sb.cast[0]!.char = 'char.alex'; // the narrator becomes a mascot
     const { timeline } = run(sb);
     const track = timeline.visemes.narr!;
     expect(track[0]).toEqual([0, 'X']);
@@ -389,10 +389,10 @@ describe('visemes, actors and props', () => {
   });
 
   it('gives an actor without a pose or expression the character\'s rest: pose.idle, expr.neutral, and a gaze at the viewer', () => {
-    const actors = resolveActors({ actors: [{ who: 'juno', slot: 'left', pose: '', expr: '' }, { who: 'kai', slot: 'right' }, { who: 'host', slot: 'host', pose: 'pose.talk', expr: 'expr.happy', facing: 'auto' }] });
+    const actors = resolveActors({ actors: [{ who: 'alex', slot: 'left', pose: '', expr: '' }, { who: 'sam', slot: 'right' }, { who: 'host', slot: 'host', pose: 'pose.talk', expr: 'expr.happy', facing: 'auto' }] });
     expect(actors).toEqual([
-      { ref: 'juno', slot: 'left', view: 'front', facing: 'right', pose: 'pose.idle', expr: 'expr.neutral', look: 'viewer' },
-      { ref: 'kai', slot: 'right', view: 'front', facing: 'left', pose: 'pose.idle', expr: 'expr.neutral', look: 'viewer' },
+      { ref: 'alex', slot: 'left', view: 'front', facing: 'right', pose: 'pose.idle', expr: 'expr.neutral', look: 'viewer' },
+      { ref: 'sam', slot: 'right', view: 'front', facing: 'left', pose: 'pose.idle', expr: 'expr.neutral', look: 'viewer' },
       { ref: 'host', slot: 'host', view: 'front', facing: 'right', pose: 'pose.talk', expr: 'expr.happy', look: 'viewer' },
     ]);
   });

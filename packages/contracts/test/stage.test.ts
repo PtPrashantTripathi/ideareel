@@ -31,7 +31,7 @@ describe('the cartoon golden', () => {
   it('uses every talking-head template of the catalog, a narrator without a body, and two different characters', () => {
     const templates = new Set(cartoon.scenes.flatMap((s) => s.shots.map((sh) => String(sh.layout.template))));
     for (const id of view.ids('template').filter((t) => view.template(t).talkingHead)) expect(templates.has(id), id).toBe(true);
-    expect(cartoon.cast.map((c) => [c.id, c.role, c.char])).toEqual([['narr', 'narrator', 'none'], ['juno', 'actor', 'char.juno'], ['kai', 'actor', 'char.kai']]);
+    expect(cartoon.cast.map((c) => [c.id, c.role, c.char])).toEqual([['narr', 'narrator', 'none'], ['alex', 'actor', 'char.alex'], ['sam', 'actor', 'char.sam']]);
     expect(new Set(cartoon.cast.map((c) => c.voice)).size).toBe(3);
   });
 });
@@ -47,11 +47,11 @@ describe('actors: mutations', () => {
     ['no actor at all', (sb) => (shotOf(sb, 's2.2').layout.actors = []), 'L3_ACTOR_COUNT', 's2.2.layout.actors'],
     ['an actor without a character', (sb) => (actorsOf(shotOf(sb, 's2.1'))[0]!.who = 'narr'), 'L7_ACTOR_NO_CHARACTER', 's2.1.layout.actors[0]'],
     ['someone who is not in the cast', (sb) => (actorsOf(shotOf(sb, 's2.1'))[1]!.who = 'zed'), 'L7_UNKNOWN_ACTOR', 's2.1.layout.actors[1]'],
-    ['the same cast member twice', (sb) => (actorsOf(shotOf(sb, 's2.1'))[1]!.who = 'juno'), 'L7_ACTOR_DUP', 's2.1.layout.actors[1]'],
+    ['the same cast member twice', (sb) => (actorsOf(shotOf(sb, 's2.1'))[1]!.who = 'alex'), 'L7_ACTOR_DUP', 's2.1.layout.actors[1]'],
     ['a facing that does not exist', (sb) => (actorsOf(shotOf(sb, 's2.1'))[0]!.facing = 'up'), 'L3_ACTOR_FACING', 's2.1.layout.actors[0]'],
     ['an actor entry without a slot', (sb) => delete (actorsOf(shotOf(sb, 's2.1'))[0] as Partial<Actor>).slot, 'L3_LAYOUT', 's2.1.layout.actors[0]'],
-    ['actors that are not a list', (sb) => (shotOf(sb, 's2.1').layout.actors = 'juno and kai'), 'L3_LAYOUT', 's2.1.layout.actors'],
-    ['an actor on a template without a stage', (sb) => (shotOf(sb, 's1.1').layout.actors = [{ who: 'juno', slot: 'left', pose: 'pose.idle', expr: 'expr.neutral', facing: 'auto' }]), 'L3_LAYOUT', 's1.1.layout.actors'],
+    ['actors that are not a list', (sb) => (shotOf(sb, 's2.1').layout.actors = 'alex and sam'), 'L3_LAYOUT', 's2.1.layout.actors'],
+    ['an actor on a template without a stage', (sb) => (shotOf(sb, 's1.1').layout.actors = [{ who: 'alex', slot: 'left', pose: 'pose.idle', expr: 'expr.neutral', facing: 'auto' }]), 'L3_LAYOUT', 's1.1.layout.actors'],
   ];
 
   it.each(cases)('%s raises %s, ref %s', (_name, mutate, code, ref) => {
@@ -68,7 +68,7 @@ describe('actors: mutations', () => {
     actors[1]!.slot = 'middle';
     actors[0]!.facing = 'up';
     const problems = checkStage(shotOf(sb, 's2.1').layout, shotOf(sb, 's2.1').beats, view.template('tpl.dialogue_two'), new Map(sb.cast.map((c): [string, Cast] => [c.id, c])), view);
-    expect(problems.find((p) => p.code === 'L2_UNKNOWN_ID')?.allowed).toEqual(view.character('char.juno').poses);
+    expect(problems.find((p) => p.code === 'L2_UNKNOWN_ID')?.allowed).toEqual(view.character('char.alex').poses);
     expect(problems.find((p) => p.code === 'L3_ACTOR_SLOT')?.allowed).toEqual(['left', 'right']);
     expect(problems.find((p) => p.code === 'L3_ACTOR_FACING')?.allowed).toEqual([...FACING_VALUES]);
     expect(problems.map((p) => p.at)).toContain('layout.actors[0].pose');
@@ -82,14 +82,14 @@ describe('actors: mutations', () => {
     delete (actors[1] as Partial<Actor>).facing;
     expect(findings(sb)).toEqual([]);
     expect([DEFAULT_POSE, DEFAULT_EXPR]).toEqual(['pose.idle', 'expr.neutral']);
-    expect(view.character('char.juno').poses).toContain(DEFAULT_POSE);
-    expect(view.character('char.juno').expressions).toContain(DEFAULT_EXPR);
+    expect(view.character('char.alex').poses).toContain(DEFAULT_POSE);
+    expect(view.character('char.alex').expressions).toContain(DEFAULT_EXPR);
   });
 
   it('reports a variant its character does not have once, as a cast finding, not at every shot the actor stands in', () => {
     const sb = fresh();
     sb.cast[2]!.variant = 'cape';
-    expect(findings(sb)).toEqual([['L2_UNKNOWN_ID', 'cast.kai']]);
+    expect(findings(sb)).toEqual([['L2_UNKNOWN_ID', 'cast.sam']]);
   });
 });
 
@@ -101,7 +101,7 @@ describe('actor beats: mutations', () => {
     ['a gaze that is not one', (sb) => (beatsOf(shotOf(sb, 's2.1'))[0]!.value = 'backwards'), 'L4_BEAT_VALUE', 's2.1.beats[0]'],
     ['an empty value', (sb) => (beatsOf(shotOf(sb, 's2.1'))[1]!.value = ''), 'L4_BEAT_VALUE', 's2.1.beats[1]'],
     ['someone who is not in the cast', (sb) => (beatsOf(shotOf(sb, 's2.1'))[2]!.who = 'zed'), 'L7_UNKNOWN_ACTOR', 's2.1.beats[2]'],
-    ['someone in the cast who is not on stage in the shot', (sb) => (beatsOf(shotOf(sb, 's2.2'))[0]!.who = 'juno'), 'L7_BEAT_OFF_STAGE', 's2.2.beats[0]'],
+    ['someone in the cast who is not on stage in the shot', (sb) => (beatsOf(shotOf(sb, 's2.2'))[0]!.who = 'alex'), 'L7_BEAT_OFF_STAGE', 's2.2.beats[0]'],
     ['the narrator, who has no body', (sb) => (beatsOf(shotOf(sb, 's2.1'))[2]!.who = 'narr'), 'L7_BEAT_OFF_STAGE', 's2.1.beats[2]'],
     ['a point at a slot nobody stands on', (sb) => (shotOf(sb, 's4.1').beats.find((b) => b.act === 'point') as { target: string }).target = 'center', 'L4_BEAT_TARGET_ILLEGAL', 's4.1.beats[2]'],
   ];
@@ -121,13 +121,13 @@ describe('actor beats: mutations', () => {
     const problems = checkStage(shot.layout, shot.beats, view.template('tpl.dialogue_two'), new Map(sb.cast.map((c): [string, Cast] => [c.id, c])), view);
     expect(problems.map((p) => [p.at, p.allowed])).toEqual([
       ['beats[0].value', [...LOOK_VALUES]],
-      ['beats[3].value', view.character('char.juno').emotes],
+      ['beats[3].value', view.character('char.alex').emotes],
     ]);
   });
 
   it('does not repeat itself: an act the template does not support is one finding, not also an off-stage one', () => {
     const sb = fresh();
-    shotOf(sb, 's1.1').beats.push({ at: 'a1', sync: 'on', act: 'pose', who: 'juno', value: 'pose.talk' }); // tpl.title has no stage
+    shotOf(sb, 's1.1').beats.push({ at: 'a1', sync: 'on', act: 'pose', who: 'alex', value: 'pose.talk' }); // tpl.title has no stage
     expect(findings(sb)).toEqual([['L4_BEAT_ACT_UNSUPPORTED', 's1.1.beats[2]']]);
   });
 
@@ -163,9 +163,9 @@ describe('flattenLayout and the stage', () => {
 
   it('exposes only slots the template has, once, and none for a template without a stage', () => {
     const shot = shotOf(fresh(), 's2.1');
-    const twice = [...(shot.layout.actors as unknown[]), { who: 'juno', slot: 'left', pose: '', expr: '' }, { who: 'kai', slot: 'nowhere', pose: '', expr: '' }, 'junk'];
+    const twice = [...(shot.layout.actors as unknown[]), { who: 'alex', slot: 'left', pose: '', expr: '' }, { who: 'sam', slot: 'nowhere', pose: '', expr: '' }, 'junk'];
     expect(flattenLayout({ ...shot.layout, actors: twice }, dialogue).flat.targets).toEqual(['lower_third', 'left', 'right']);
-    expect(flattenLayout({ template: 'tpl.title', slots: { title: 'T' }, actors: [{ who: 'juno', slot: 'left' }] }, view.template('tpl.title')).flat.targets).toEqual(['title']);
+    expect(flattenLayout({ template: 'tpl.title', slots: { title: 'T' }, actors: [{ who: 'alex', slot: 'left' }] }, view.template('tpl.title')).flat.targets).toEqual(['title']);
   });
 
   it('is unchanged for layouts without actors', () => {

@@ -1,5 +1,5 @@
 import type { CatalogView } from '@ideareel/catalog';
-import type { ResolvedTimeline } from '@ideareel/contracts';
+import type { ResolvedTimeline, Storyboard } from '@ideareel/contracts';
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
@@ -31,4 +31,11 @@ export function usedAssetIds(timeline: ResolvedTimeline, voiceIds: readonly stri
   add(timeline.meta.palette);
   for (const font of view.ids('font')) add(font);
   return [...ids].sort();
+}
+
+/** The "Sources" block of credits.txt: the original reporting a video is based on, one line each. Empty when there are none. */
+export function sourcesText(sources: Storyboard['meta']['sources']): string {
+  if (!sources || sources.length === 0) return '';
+  const lines = sources.map((s) => `- "${s.title}"${s.author ? ` by ${s.author}` : ''}, ${s.publisher}${s.date ? ` (${s.date})` : ''}: ${s.url}`);
+  return `Sources (this video is based on this reporting):\n${lines.join('\n')}\n\n`;
 }

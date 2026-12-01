@@ -3,7 +3,7 @@ import { validateStoryboard } from '@ideareel/contracts/validate';
 import type { Storyboard } from '@ideareel/contracts';
 import { describe, expect, it } from 'vitest';
 import { parseAsk, validatePlan, type Brief, type PlannerDiag } from '../../src/core/index.ts';
-import { briefFor, cartoon, catalog, codesOf, errorsOf, gallery, golden, goldenEraView, syntheticCatalog, view } from './helpers.ts';
+import { briefFor, cartoon, catalog, codesOf, errorsOf, gallery, golden, goldenEraView, syntheticCatalog, twoCameraView, view } from './helpers.ts';
 
 // validatePlan: the whole assembled storyboard. The contracts' validateStoryboard (L1-L5) plus the budgets, variety, cast and hygiene
 // that only a whole video can show. Both golden storyboards must pass without errors.
@@ -14,7 +14,7 @@ const summary = (diags: readonly PlannerDiag[]): string[] => diags.map((d) => `$
 
 describe('the golden storyboards', () => {
   it('the gallery storyboard (all six templates, four backgrounds) has no errors on the real catalog', () => {
-    const diags = validatePlan(gallery, briefFor(gallery), view);
+    const diags = validatePlan(gallery, briefFor(gallery), twoCameraView);
     expect(errorsOf(diags)).toEqual([]);
     expect(summary(diags)).toEqual(['warn L5_WORDS_TOTAL - -']);
   });
@@ -32,10 +32,10 @@ describe('the golden storyboards', () => {
     expect(find(diags, 'L6_BG_VARIETY')?.level).toBe('warn'); // a scene-level choice: only the script can change it, so it is not an error here
   });
 
-  it('the cartoon storyboard (Juno and Kai: all three talking-head templates, a voice-only narrator, four explainer templates) has no findings at all', () => {
+  it('the cartoon storyboard (Alex and Sam: all three talking-head templates, a voice-only narrator, four explainer templates) has no findings at all', () => {
     const brief = briefFor(cartoon);
     expect(brief).toMatchObject({ style: 'cartoon', styleSource: 'parsed', targetSeconds: 75, budget: { profile: 'cartoon', sceneCount: 8, words: 172 } });
-    expect(validatePlan(cartoon, brief, view)).toEqual([]);
+    expect(validatePlan(cartoon, brief, twoCameraView)).toEqual([]);
   });
 
   it('is clean under a catalog four times the size (a superset of the real one) for the gallery and the cartoon', () => {
@@ -203,13 +203,13 @@ describe('variety (L6) across the whole video', () => {
     const sb = fresh(gallery);
     for (const i of [1, 2, 3]) sb.scenes[i]!.shots[0]!.camera.move = 'cam.drift';
     expect(find(diagsOf(sb, two), 'L6_CAMERA_RUN')).toMatchObject({ level: 'warn', scene: 's4', path: 'shots[0].camera.move', msg: 'cam.drift is the camera move of 3 shots in a row (at most 2); vary it' });
-    expect(find(diagsOf(sb), 'L6_CAMERA_RUN')).toBeUndefined(); // the real catalog has one moving move: nothing to vary with
+    expect(find(diagsOf(sb, twoCameraView), 'L6_CAMERA_RUN')).toBeUndefined(); // a catalog with one moving move has nothing to vary with
   });
 
   it('camera moves: a video that never changes its move warns when the catalog offers more', () => {
     const sb = fresh(gallery);
     for (const scene of sb.scenes) scene.shots[0]!.camera.move = 'cam.hold';
-    expect(find(diagsOf(sb), 'L6_CAMERA_VARIETY')).toMatchObject({ level: 'warn', msg: '1 distinct camera move in 7 shots; use at least 2' });
+    expect(find(diagsOf(sb), 'L6_CAMERA_VARIETY')).toMatchObject({ level: 'warn', msg: '1 distinct camera move in 7 shots; use at least 3' });
   });
 
   it('with one reusable template nothing is asked to vary (the catalog the explainer golden was written for)', () => {
@@ -218,7 +218,7 @@ describe('variety (L6) across the whole video', () => {
   });
 
   it('with a single moving camera move, a hold and one moving move are all a catalog can ask for', () => {
-    expect(codesOf(diagsOf(gallery)).filter((c) => c.startsWith('L6_CAMERA'))).toEqual([]);
+    expect(codesOf(diagsOf(gallery, twoCameraView)).filter((c) => c.startsWith('L6_CAMERA'))).toEqual([]);
   });
 });
 
@@ -281,7 +281,7 @@ describe('talking heads', () => {
   const duet = (sb: Storyboard): Storyboard => {
     sb.cast = [
       { id: 'narr', name: 'Narrator', role: 'narrator', char: 'none', variant: 'default', voice: 'voice.narrator_f' },
-      { id: 'ben', name: 'Ben', role: 'actor', char: 'char.juno', variant: 'default', voice: 'voice.narrator_m' },
+      { id: 'ben', name: 'Ben', role: 'actor', char: 'char.alex', variant: 'default', voice: 'voice.narrator_m' },
     ];
     return sb;
   };

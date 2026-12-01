@@ -30,9 +30,14 @@ storyboard still has errors (it is written anyway: edit it, then run `voice`, `c
 
 Kokoro is the default voice engine (`ideareel.config.json` `voice.engine`); the narrator is `voice.narrator_f` (af_heart). Mastering starts at a true-peak ceiling of -0.8 dB and retries at -1.8.
 
+## Short-video look
+
+Set `"captions": "pop"` in the storyboard `meta` for big centred words instead of the bottom plate (9:16 shorts). New templates: `tpl.chat`, `tpl.inbox`, `tpl.roster` (rows written `"Name | text"` in the `items` slot). New camera moves: `cam.push`, `cam.punch`, `cam.pan_left`, `cam.pan_right`.
+Try it: `pnpm ideareel new walter --from fixtures/golden/short/storyboard.json`, then `voice`, `compile`, `check`, `render`.
+
 ## Characters (M4)
 
-Two original, bald, pencil-style stick figures (`char.juno`, `char.kai`) are drawn in code by `packages/renderer/src/engine/rig.ts` (joint-angle poses, 8 expressions, mouth shapes A-H/X driven
+Two original, bald, pencil-style stick figures (`char.alex`, `char.sam`) are drawn in code by `packages/renderer/src/engine/rig.ts` (joint-angle poses, 8 expressions, mouth shapes A-H/X driven
 by the compiler's viseme tracks, a wobble that is a pure function of (actor, frame)). There are no files to download. A storyboard cast member names a `char` and a `variant`; a shot's
 `layout.actors` puts them in slots and beats (`pose`, `expr`, `look`, `emote`) direct them. Templates: `tpl.host` (one character beside text), `tpl.dialogue_two` (two face each other, the speaker talks),
 `tpl.reaction` (one large close-up). The planner may only pick poses, expressions and emotes from the catalog lists.

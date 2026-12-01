@@ -6,7 +6,7 @@
     "style": "cartoon",
     "music_mood": "playful",
     "palette": "pal.paper",
-    "idea": "two friends, Juno and Kai, argue whether the grandfather paradox is real",
+    "idea": "two friends, Alex and Sam, argue whether the grandfather paradox is real",
     "ask": "about 75 seconds",
     "target_seconds": 75,
     "provenance": {
@@ -29,18 +29,18 @@
       "voice": "voice.narrator_m"
     },
     {
-      "id": "juno",
-      "name": "Juno",
+      "id": "alex",
+      "name": "Alex",
       "role": "actor",
-      "char": "char.juno",
+      "char": "char.alex",
       "variant": "default",
       "voice": "voice.narrator_f"
     },
     {
-      "id": "kai",
-      "name": "Kai",
+      "id": "sam",
+      "name": "Sam",
       "role": "actor",
-      "char": "char.kai",
+      "char": "char.sam",
       "variant": "default",
       "voice": "voice.deep_m"
     }
@@ -84,7 +84,7 @@
             {
               "id": "s1.1.2",
               "speaker": "narr",
-              "text": "{#a2}Juno and Kai are about to argue about it.",
+              "text": "{#a2}Alex and Sam are about to argue about it.",
               "pause_after_ms": 800
             }
           ],
@@ -130,14 +130,14 @@
             },
             "actors": [
               {
-                "who": "juno",
+                "who": "alex",
                 "slot": "left",
                 "pose": "pose.talk",
                 "expr": "expr.happy",
                 "facing": "auto"
               },
               {
-                "who": "kai",
+                "who": "sam",
                 "slot": "right",
                 "pose": "pose.idle",
                 "expr": "expr.neutral",
@@ -153,19 +153,19 @@
           "lines": [
             {
               "id": "s2.1.1",
-              "speaker": "juno",
+              "speaker": "alex",
               "text": "Go back and {#a1}stop your grandparents meeting.",
               "pause_after_ms": 250
             },
             {
               "id": "s2.1.2",
-              "speaker": "kai",
+              "speaker": "sam",
               "text": "Then you are {#a2}never born, so you never go back.",
               "pause_after_ms": 250
             },
             {
               "id": "s2.1.3",
-              "speaker": "juno",
+              "speaker": "alex",
               "text": "{#a3}Paradox! Time travel is impossible.",
               "pause_after_ms": 500
             }
@@ -175,28 +175,28 @@
               "at": "start",
               "sync": "on",
               "act": "look",
-              "who": "kai",
+              "who": "sam",
               "value": "left"
             },
             {
               "at": "a1",
               "sync": "lead",
               "act": "expr",
-              "who": "juno",
+              "who": "alex",
               "value": "expr.thinking"
             },
             {
               "at": "a2",
               "sync": "on",
               "act": "expr",
-              "who": "kai",
+              "who": "sam",
               "value": "expr.smug"
             },
             {
               "at": "a3",
               "sync": "on",
               "act": "emote",
-              "who": "juno",
+              "who": "alex",
               "value": "emote.exclaim"
             }
           ],
@@ -211,7 +211,7 @@
             },
             "actors": [
               {
-                "who": "kai",
+                "who": "sam",
                 "slot": "center",
                 "pose": "pose.hips",
                 "expr": "expr.smug",
@@ -230,14 +230,14 @@
               "at": "start",
               "sync": "on",
               "act": "pose",
-              "who": "kai",
+              "who": "sam",
               "value": "pose.shrug"
             },
             {
               "at": "end",
               "sync": "after",
               "act": "emote",
-              "who": "kai",
+              "who": "sam",
               "value": "emote.idea"
             }
           ],
@@ -310,7 +310,7 @@
     {
       "id": "s4",
       "kind": "explain",
-      "takeaway": "Kai says time simply branches into a new timeline.",
+      "takeaway": "Sam says time simply branches into a new timeline.",
       "bg": "bg.whiteboard",
       "energy": "mid",
       "transition_in": "tr.fade",
@@ -326,18 +326,18 @@
           "layout": {
             "template": "tpl.dialogue_two",
             "slots": {
-              "lower_third": "Kai's way out"
+              "lower_third": "Sam's way out"
             },
             "actors": [
               {
-                "who": "juno",
+                "who": "alex",
                 "slot": "left",
                 "pose": "pose.talk",
                 "expr": "expr.confused",
                 "facing": "auto"
               },
               {
-                "who": "kai",
+                "who": "sam",
                 "slot": "right",
                 "pose": "pose.talk",
                 "expr": "expr.smug",
@@ -353,19 +353,19 @@
           "lines": [
             {
               "id": "s4.1.1",
-              "speaker": "kai",
+              "speaker": "sam",
               "text": "Easy. You create a {#a1}new timeline, and the old one stays untouched.",
               "pause_after_ms": 250
             },
             {
               "id": "s4.1.2",
-              "speaker": "juno",
+              "speaker": "alex",
               "text": "{#a2}Cheating! {#a3}One history just became two.",
               "pause_after_ms": 250
             },
             {
               "id": "s4.1.3",
-              "speaker": "kai",
+              "speaker": "sam",
               "text": "{#a4}Welcome to the multiverse.",
               "pause_after_ms": 500
             }
@@ -375,28 +375,28 @@
               "at": "a1",
               "sync": "lead",
               "act": "pose",
-              "who": "kai",
+              "who": "sam",
               "value": "pose.arms_up"
             },
             {
               "at": "a2",
               "sync": "on",
               "act": "expr",
-              "who": "juno",
+              "who": "alex",
               "value": "expr.angry"
             },
             {
               "at": "a3",
               "sync": "on",
               "act": "point",
-              "who": "juno",
+              "who": "alex",
               "target": "right"
             },
             {
               "at": "a4",
               "sync": "on",
               "act": "emote",
-              "who": "kai",
+              "who": "sam",
               "value": "emote.idea"
             }
           ],
@@ -498,7 +498,7 @@
     {
       "id": "s6",
       "kind": "explain",
-      "takeaway": "Juno thinks a paradox means the trip cannot happen.",
+      "takeaway": "Alex thinks a paradox means the trip cannot happen.",
       "bg": "bg.paper",
       "energy": "mid",
       "transition_in": "tr.fade",
@@ -519,7 +519,7 @@
             },
             "actors": [
               {
-                "who": "juno",
+                "who": "alex",
                 "slot": "host",
                 "pose": "pose.talk",
                 "expr": "expr.happy",
@@ -535,19 +535,19 @@
           "lines": [
             {
               "id": "s6.1.1",
-              "speaker": "juno",
+              "speaker": "alex",
               "text": "Okay, here is my honest take.",
               "pause_after_ms": 250
             },
             {
               "id": "s6.1.2",
-              "speaker": "juno",
+              "speaker": "alex",
               "text": "If a trip creates a {#a1}paradox, the trip simply cannot happen.",
               "pause_after_ms": 500
             },
             {
               "id": "s6.1.3",
-              "speaker": "juno",
+              "speaker": "alex",
               "text": "{#a2}No time machine, no problem.",
               "pause_after_ms": 800
             }
@@ -557,7 +557,7 @@
               "at": "start",
               "sync": "on",
               "act": "look",
-              "who": "juno",
+              "who": "alex",
               "value": "viewer"
             },
             {
@@ -571,7 +571,7 @@
               "at": "a2",
               "sync": "lead",
               "act": "pose",
-              "who": "juno",
+              "who": "alex",
               "value": "pose.shrug"
             }
           ],
@@ -582,7 +582,7 @@
     {
       "id": "s7",
       "kind": "dialogue",
-      "takeaway": "Kai offers to ask the grandfather himself.",
+      "takeaway": "Sam offers to ask the grandfather himself.",
       "bg": "bg.whiteboard",
       "energy": "high",
       "transition_in": "tr.cut",
@@ -602,14 +602,14 @@
             },
             "actors": [
               {
-                "who": "juno",
+                "who": "alex",
                 "slot": "left",
                 "pose": "pose.idle",
                 "expr": "expr.neutral",
                 "facing": "auto"
               },
               {
-                "who": "kai",
+                "who": "sam",
                 "slot": "right",
                 "pose": "pose.talk",
                 "expr": "expr.smug",
@@ -625,19 +625,19 @@
           "lines": [
             {
               "id": "s7.1.1",
-              "speaker": "kai",
+              "speaker": "sam",
               "text": "Let's settle this. {#a1}I'll go back and ask your grandfather himself.",
               "pause_after_ms": 250
             },
             {
               "id": "s7.1.2",
-              "speaker": "juno",
+              "speaker": "alex",
               "text": "{#a2}Don't you dare! I quite like existing.",
               "pause_after_ms": 250
             },
             {
               "id": "s7.1.3",
-              "speaker": "kai",
+              "speaker": "sam",
               "text": "{#a3}Relax, I'll bring snacks.",
               "pause_after_ms": 800
             }
@@ -647,21 +647,21 @@
               "at": "a1",
               "sync": "lead",
               "act": "pose",
-              "who": "kai",
+              "who": "sam",
               "value": "pose.hips"
             },
             {
               "at": "a2",
               "sync": "on",
               "act": "pose",
-              "who": "juno",
+              "who": "alex",
               "value": "pose.arms_up"
             },
             {
               "at": "a3",
               "sync": "on",
               "act": "expr",
-              "who": "kai",
+              "who": "sam",
               "value": "expr.smug"
             }
           ],
@@ -676,7 +676,7 @@
             },
             "actors": [
               {
-                "who": "juno",
+                "who": "alex",
                 "slot": "center",
                 "pose": "pose.idle",
                 "expr": "expr.surprised",
@@ -695,14 +695,14 @@
               "at": "start",
               "sync": "on",
               "act": "expr",
-              "who": "juno",
+              "who": "alex",
               "value": "expr.surprised"
             },
             {
               "at": "end",
               "sync": "after",
               "act": "emote",
-              "who": "juno",
+              "who": "alex",
               "value": "emote.sweat"
             }
           ],
@@ -729,7 +729,7 @@
           "layout": {
             "template": "tpl.outro",
             "slots": {
-              "headline": "Juno or Kai?",
+              "headline": "Alex or Sam?",
               "sub": "Paradox or multiverse",
               "cta": "Pick your side below"
             },

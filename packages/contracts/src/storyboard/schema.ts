@@ -10,7 +10,7 @@ import { ANCHOR_IDS } from '../common.ts';
 // every field required (sentinels '' | [] | 0 | 'none' instead of optional/null), unions only at
 // Layout and Beat, no recursion, additionalProperties:false, Node assigns scene/shot/line ids.
 
-/** Asset ids are dotted lowercase [a-z0-9._], max 48 chars: char.juno, prop.laptop, icon.lucide.rocket, tpl.bullets ... */
+/** Asset ids are dotted lowercase [a-z0-9._], max 48 chars: char.alex, prop.laptop, icon.lucide.rocket, tpl.bullets ... */
 export const AssetIdSchema = z
   .string()
   .regex(/^[a-z][a-z0-9._]*$/, 'asset ids are dotted lowercase [a-z0-9._]')
@@ -97,7 +97,11 @@ export const StoryboardMetaSchema = z.object({
   logline: z.string(),
   style: z.enum(['explainer', 'cartoon', 'mixed']),
   music_mood: z.string(),
+  /** Caption look: 'plate' (default, a dark plate at the bottom) or 'pop' (big outlined words in the middle, a few at a time). */
+  captions: z.enum(['plate', 'pop']).optional(),
   palette: AssetIdSchema,
+  /** Original reporting or material the video is based on; credited in credits.txt (and should be linked in the video description). */
+  sources: z.array(z.object({ title: z.string(), publisher: z.string(), author: z.string().optional(), date: z.string().optional(), url: z.string().url() })).optional(),
   idea: z.string(),
   ask: z.string(),
   target_seconds: z.number().positive(),

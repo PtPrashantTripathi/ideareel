@@ -18,6 +18,8 @@ export interface Theme {
   captionZone: { x: number; y: number; w: number; h: number };
   captionFontPx: number;
   groundY: number;
+  /** vertical centre of the pop captions (they sit below the ground line) */
+  popCenterY: number;
 }
 
 const SIZE: Record<FormatId, { width: number; height: number }> = {
@@ -25,13 +27,22 @@ const SIZE: Record<FormatId, { width: number; height: number }> = {
   portrait: { width: 1080, height: 1920 },
 };
 
-export function makeTheme(format: FormatId, paletteId: string): Theme {
+export function makeTheme(format: FormatId, paletteId: string, captions: 'plate' | 'pop' = 'plate'): Theme {
   const key = paletteId.replace(/^pal\./, '');
   const palette = TOKENS.palettes[key];
   if (!palette) throw new Error(`unknown palette "${paletteId}" (known: ${Object.keys(TOKENS.palettes).join(', ')})`);
   const zones = TOKENS.zones[format];
-  const [cx, cy, cw, ch] = zones.content;
+  const [cx, zcy, cw, zch] = zones.content;
+  let cy = zcy;
+  let ch = zch;
   const [zx, zy, zw, zh] = zones.captions;
+  let groundY = zones.groundY;
+  // pop captions need no plate floor, so a portrait picture grows downwards and the words sit under the ground line
+  if (captions === 'pop' && format === 'portrait') {
+    cy = 150;
+    ch = 1300;
+    groundY = 1440;
+  }
   return {
     format,
     ...SIZE[format],
@@ -40,7 +51,8 @@ export function makeTheme(format: FormatId, paletteId: string): Theme {
     content: { x: cx, y: cy, w: cw, h: ch },
     captionZone: { x: zx, y: zy, w: zw, h: zh },
     captionFontPx: TOKENS.captions[format].fontPx,
-    groundY: zones.groundY,
+    groundY,
+    popCenterY: SIZE[format].height * (format === 'portrait' ? 0.82 : 0.88),
   };
 }
 

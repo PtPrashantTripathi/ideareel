@@ -7,7 +7,7 @@ import { buildVisemes, unitsOfWord, type SpokenLine } from '../src/index.ts';
 // track must keep whatever the speech: first key [0, 'X'], strictly increasing frames, no repeated neighbours, a mouth that moves only
 // while its own character speaks, the same answer every time.
 
-const cast = (...ids: string[]): Cast[] => ids.map((id) => ({ id, name: id, role: 'actor', char: id === 'narr' ? 'none' : 'char.juno', variant: 'default', voice: 'voice.narrator_f' }));
+const cast = (...ids: string[]): Cast[] => ids.map((id) => ({ id, name: id, role: 'actor', char: id === 'narr' ? 'none' : 'char.alex', variant: 'default', voice: 'voice.narrator_f' }));
 const shapesOf = (text: string): Shape[] => unitsOfWord(text).map((u) => u.shape);
 /** One line whose words sit one after the other, `gap` frames apart. */
 const line = (speaker: string, from: number, words: [string, number][], gap = 1): SpokenLine => {
@@ -22,7 +22,7 @@ const line = (speaker: string, from: number, words: [string, number][], gap = 1)
     }),
   };
 };
-const track = (lines: SpokenLine[], id = 'juno', lead = 1) => buildVisemes(cast(id), lines, lead)[id] as [Frame, Shape][];
+const track = (lines: SpokenLine[], id = 'alex', lead = 1) => buildVisemes(cast(id), lines, lead)[id] as [Frame, Shape][];
 
 describe('the mouth units of a word (letters as a cheap phoneme heuristic)', () => {
   it('opens wide for a, rounds for o and u, narrows for e and i', () => {
@@ -72,13 +72,13 @@ describe('the mouth units of a word (letters as a cheap phoneme heuristic)', () 
 
 describe('buildVisemes: examples', () => {
   it('gives a track only to cast members with a character, starting closed', () => {
-    const tracks = buildVisemes(cast('narr', 'juno'), []);
-    expect(tracks).toEqual({ juno: [[0, 'X']] });
+    const tracks = buildVisemes(cast('narr', 'alex'), []);
+    expect(tracks).toEqual({ alex: [[0, 'X']] });
   });
 
   it('opens one frame before the word, rhythmically inside it, and closes when it ends', () => {
     // "map" sounds during frames 30-35: lips press (A), open wide (D), press again (A), then the mouth closes
-    const keys = track([line('juno', 30, [['map', 6]], 0)]);
+    const keys = track([line('alex', 30, [['map', 6]], 0)]);
     expect(keys).toEqual([
       [0, 'X'],
       [29, 'A'], // the lead: the word starts at 30, the lips press at 29
@@ -89,7 +89,7 @@ describe('buildVisemes: examples', () => {
   });
 
   it('dips the mouth between the syllables of a longer word', () => {
-    expect(track([line('juno', 30, [['paradox', 12]], 0)])).toEqual([
+    expect(track([line('alex', 30, [['paradox', 12]], 0)])).toEqual([
       [0, 'X'],
       [29, 'A'],
       [30, 'D'],
@@ -102,38 +102,38 @@ describe('buildVisemes: examples', () => {
 
   it('closes between words that have a gap and stays open across words that touch', () => {
     const word = (text: string, from: number, to: number) => ({ text, from, to });
-    const touching = track([{ cast: 'juno', from: 10, words: [word('big', 10, 14), word('dog', 14, 18)] }]);
+    const touching = track([{ cast: 'alex', from: 10, words: [word('big', 10, 14), word('dog', 14, 18)] }]);
     expect(touching).toEqual([[0, 'X'], [9, 'A'], [10, 'B'], [13, 'E'], [17, 'X']]);
-    const apart = track([{ cast: 'juno', from: 10, words: [word('big', 10, 14), word('dog', 15, 19)] }]);
+    const apart = track([{ cast: 'alex', from: 10, words: [word('big', 10, 14), word('dog', 15, 19)] }]);
     expect(apart).toEqual([[0, 'X'], [9, 'A'], [10, 'B'], [13, 'X'], [14, 'E'], [18, 'X']]);
   });
 
   it('only reads the lines of its own speaker', () => {
-    const tracks = buildVisemes(cast('juno', 'kai'), [line('juno', 20, [['hello', 8]]), line('kai', 60, [['world', 8]])]);
-    const lastJuno = tracks.juno?.at(-1) as [Frame, Shape];
-    expect(tracks.juno?.every(([f]) => f < 40)).toBe(true);
-    expect(tracks.kai?.slice(1).every(([f]) => f >= 59)).toBe(true);
+    const tracks = buildVisemes(cast('alex', 'sam'), [line('alex', 20, [['hello', 8]]), line('sam', 60, [['world', 8]])]);
+    const lastJuno = tracks.alex?.at(-1) as [Frame, Shape];
+    expect(tracks.alex?.every(([f]) => f < 40)).toBe(true);
+    expect(tracks.sam?.slice(1).every(([f]) => f >= 59)).toBe(true);
     expect(lastJuno[1]).toBe('X');
   });
 
   it('shifts every key by the lead, and a lead longer than the speech has been going leaves the mouth shut', () => {
-    const lines = [line('juno', 2, [['hat', 4]], 0)];
-    expect(track(lines, 'juno', 0)).toEqual([[0, 'X'], [2, 'D'], [6, 'X']]);
-    expect(track(lines, 'juno', 1)).toEqual([[0, 'X'], [1, 'D'], [5, 'X']]);
-    expect(track(lines, 'juno', 5)).toEqual([[0, 'X']]);
+    const lines = [line('alex', 2, [['hat', 4]], 0)];
+    expect(track(lines, 'alex', 0)).toEqual([[0, 'X'], [2, 'D'], [6, 'X']]);
+    expect(track(lines, 'alex', 1)).toEqual([[0, 'X'], [1, 'D'], [5, 'X']]);
+    expect(track(lines, 'alex', 5)).toEqual([[0, 'X']]);
   });
 
   it('keeps one unit for a one-frame word and none for a word that the next one pushes out', () => {
-    const one = track([line('juno', 20, [['a', 1]], 0)]);
+    const one = track([line('alex', 20, [['a', 1]], 0)]);
     expect(one).toEqual([[0, 'X'], [19, 'D'], [20, 'X']]);
-    const squeezed = track([{ cast: 'juno', from: 20, words: [{ text: 'big', from: 20, to: 21 }, { text: 'dog', from: 20, to: 24 }] }]);
+    const squeezed = track([{ cast: 'alex', from: 20, words: [{ text: 'big', from: 20, to: 21 }, { text: 'dog', from: 20, to: 24 }] }]);
     expect(squeezed).toEqual([[0, 'X'], [19, 'E'], [23, 'X']]);
   });
 
   it('is unchanged by the order of the cast or of the lines', () => {
-    const lines = [line('kai', 90, [['bye', 6]]), line('juno', 20, [['hello', 8]]), line('kai', 50, [['yes', 5]])];
-    const a = buildVisemes(cast('juno', 'kai'), lines);
-    const b = buildVisemes(cast('kai', 'juno'), [...lines].reverse());
+    const lines = [line('sam', 90, [['bye', 6]]), line('alex', 20, [['hello', 8]]), line('sam', 50, [['yes', 5]])];
+    const a = buildVisemes(cast('alex', 'sam'), lines);
+    const b = buildVisemes(cast('sam', 'alex'), [...lines].reverse());
     expect(JSON.stringify(Object.entries(a).sort())).toBe(JSON.stringify(Object.entries(b).sort()));
   });
 });
@@ -146,7 +146,7 @@ const wordArb = fc
 
 /** Lines in time order for two speakers: words of 2-14 frames, gaps of 0-6 frames inside a line, pauses of 1-40 frames between lines. */
 const linesArb: fc.Arbitrary<SpokenLine[]> = fc
-  .array(fc.record({ speaker: fc.constantFrom('juno', 'kai', 'narr'), words: fc.array(fc.tuple(wordArb, fc.integer({ min: 2, max: 14 }), fc.integer({ min: 0, max: 6 })), { minLength: 1, maxLength: 10 }), pause: fc.integer({ min: 1, max: 40 }) }), { maxLength: 12 })
+  .array(fc.record({ speaker: fc.constantFrom('alex', 'sam', 'narr'), words: fc.array(fc.tuple(wordArb, fc.integer({ min: 2, max: 14 }), fc.integer({ min: 0, max: 6 })), { minLength: 1, maxLength: 10 }), pause: fc.integer({ min: 1, max: 40 }) }), { maxLength: 12 })
   .map((specs) => {
     let at = 6;
     return specs.map((spec): SpokenLine => {
@@ -161,7 +161,7 @@ const linesArb: fc.Arbitrary<SpokenLine[]> = fc
     });
   });
 
-const members = cast('narr', 'juno', 'kai');
+const members = cast('narr', 'alex', 'sam');
 const RUNS = { numRuns: 300 };
 
 describe('buildVisemes: properties', () => {
@@ -187,7 +187,7 @@ describe('buildVisemes: properties', () => {
   it('gives tracks to the members with a character, and to nobody else', () => {
     fc.assert(
       fc.property(linesArb, (lines) => {
-        expect(Object.keys(buildVisemes(members, lines)).sort()).toEqual(['juno', 'kai']);
+        expect(Object.keys(buildVisemes(members, lines)).sort()).toEqual(['alex', 'sam']);
       }),
       RUNS,
     );
@@ -197,7 +197,7 @@ describe('buildVisemes: properties', () => {
     fc.assert(
       fc.property(linesArb, fc.integer({ min: 0, max: 3 }), (lines, lead) => {
         const tracks = buildVisemes(members, lines, lead);
-        for (const id of ['juno', 'kai']) {
+        for (const id of ['alex', 'sam']) {
           const words = lines.filter((l) => l.cast === id).flatMap((l) => l.words);
           for (const [frame, shape] of tracks[id] as [Frame, Shape][]) {
             if (shape === 'X') continue;
@@ -213,7 +213,7 @@ describe('buildVisemes: properties', () => {
     fc.assert(
       fc.property(linesArb, (lines) => {
         const tracks = buildVisemes(members, lines, 1);
-        for (const id of ['juno', 'kai']) {
+        for (const id of ['alex', 'sam']) {
           const mine = lines.filter((l) => l.cast === id).flatMap((l) => l.words);
           const keys = tracks[id] as [Frame, Shape][];
           const shapeAt = (frame: Frame): Shape => (keys.filter(([f]) => f <= frame).at(-1) as [Frame, Shape])[1];
@@ -232,7 +232,7 @@ describe('buildVisemes: properties', () => {
     fc.assert(
       fc.property(linesArb, (lines) => {
         const tracks = buildVisemes(members, lines, 1);
-        for (const id of ['juno', 'kai']) {
+        for (const id of ['alex', 'sam']) {
           const keys = tracks[id] as [Frame, Shape][];
           const shapeAt = (frame: Frame): Shape => (keys.filter(([f]) => f <= frame).at(-1) as [Frame, Shape])[1];
           for (const w of lines.filter((l) => l.cast === id).flatMap((l) => l.words)) {

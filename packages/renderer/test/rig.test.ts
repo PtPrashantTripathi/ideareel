@@ -2,7 +2,7 @@ import type { ResolvedBeat, Shape } from '@ideareel/contracts';
 import { describe, expect, it } from 'vitest';
 import { BOIL_FRAMES, EXPRESSIONS, POSES, POSE_BLEND_FRAMES, RIG_H, RIG_W, blendPose, boilBucket, emotePrimitives, figureAt, figurePrimitives, jointsOf, mouthAt, noise, pencilEllipse, pencilPath, seedOf } from '../src/engine/rig.ts';
 
-const actor = { ref: 'juno', pose: 'pose.idle', expr: 'expr.neutral', look: 'viewer', shades: false };
+const actor = { ref: 'alex', pose: 'pose.idle', expr: 'expr.neutral', look: 'viewer', shades: false };
 const beat = (b: Partial<ResolvedBeat> & Pick<ResolvedBeat, 'frame' | 'act'>): ResolvedBeat => ({ src: 'word', ...b });
 const shot = (beats: ResolvedBeat[] = [], lines: { cast: string; from: number; to: number }[] = []) => ({ from: 100, beats, lines: lines.map((l, i) => ({ id: `l${i}`, text: '', words: [], ...l })) });
 
@@ -48,7 +48,7 @@ describe('poses', () => {
   });
 
   it('a pose beat changes the pose after a short blend, and the earlier pose is the one before it', () => {
-    const s = shot([beat({ frame: 130, act: 'pose', who: 'juno', value: 'pose.arms_up' })]);
+    const s = shot([beat({ frame: 130, act: 'pose', who: 'alex', value: 'pose.arms_up' })]);
     const before = figureAt(actor, s, {}, 20); // abs 120: before the beat
     const mid = figureAt(actor, s, {}, 30 + 4); // 4 frames into the blend
     const after = figureAt(actor, s, {}, 30 + POSE_BLEND_FRAMES + 5);
@@ -59,7 +59,7 @@ describe('poses', () => {
   });
 
   it('ignores beats about other actors', () => {
-    const s = shot([beat({ frame: 110, act: 'pose', who: 'kai', value: 'pose.arms_up' })]);
+    const s = shot([beat({ frame: 110, act: 'pose', who: 'sam', value: 'pose.arms_up' })]);
     expect(figureAt(actor, s, {}, 50).pose.left.upper).toBeCloseTo(POSES['pose.idle']!.left.upper);
   });
 });
@@ -78,23 +78,23 @@ describe('faces and mouths', () => {
   });
 
   it('only the speaker moves their mouth, and only while their line plays', () => {
-    const s = shot([], [{ cast: 'juno', from: 110, to: 140 }]);
-    const tracks = { juno: keys, kai: keys };
+    const s = shot([], [{ cast: 'alex', from: 110, to: 140 }]);
+    const tracks = { alex: keys, sam: keys };
     expect(figureAt(actor, s, tracks, 21).mouth).toBe('C'); // abs 121
     expect(figureAt(actor, s, tracks, 25).mouth).toBe('A'); // abs 125
-    expect(figureAt({ ...actor, ref: 'kai' }, s, tracks, 21).mouth).toBe('X'); // kai is not speaking
+    expect(figureAt({ ...actor, ref: 'sam' }, s, tracks, 21).mouth).toBe('X'); // sam is not speaking
     expect(figureAt(actor, s, tracks, 45).mouth).toBe('X'); // the line is over
   });
 
   it('expression and look beats apply from their frame on', () => {
-    const s = shot([beat({ frame: 120, act: 'expr', who: 'juno', value: 'expr.surprised' }), beat({ frame: 120, act: 'look', who: 'juno', value: 'left' })]);
+    const s = shot([beat({ frame: 120, act: 'expr', who: 'alex', value: 'expr.surprised' }), beat({ frame: 120, act: 'look', who: 'alex', value: 'left' })]);
     expect(figureAt(actor, s, {}, 10).expr).toBe(EXPRESSIONS['expr.neutral']);
     expect(figureAt(actor, s, {}, 25).expr).toBe(EXPRESSIONS['expr.surprised']);
     expect(figureAt(actor, s, {}, 25).look.x).toBeLessThan(0);
   });
 
   it('an emote shows for about two seconds then goes away', () => {
-    const s = shot([beat({ frame: 120, act: 'emote', who: 'juno', value: 'emote.idea' })]);
+    const s = shot([beat({ frame: 120, act: 'emote', who: 'alex', value: 'emote.idea' })]);
     expect(figureAt(actor, s, {}, 19).emote).toBeNull();
     expect(figureAt(actor, s, {}, 30).emote).toBe('emote.idea');
     expect(figureAt(actor, s, {}, 90).emote).toBeNull();
@@ -121,14 +121,14 @@ describe('geometry', () => {
   });
 
   it('two actors never share a wobble', () => {
-    expect(seedOf('juno')).not.toBe(seedOf('kai'));
+    expect(seedOf('alex')).not.toBe(seedOf('sam'));
   });
 
   it('shades add drawings; emotes draw only when active', () => {
     const plain = figurePrimitives(figureAt(actor, shot(), {}, 5)).length;
     expect(figurePrimitives(figureAt({ ...actor, shades: true }, shot(), {}, 5)).length).toBeGreaterThan(plain);
     expect(emotePrimitives(figureAt(actor, shot(), {}, 5))).toEqual([]);
-    const s = shot([beat({ frame: 100, act: 'emote', who: 'juno', value: 'emote.question' })]);
+    const s = shot([beat({ frame: 100, act: 'emote', who: 'alex', value: 'emote.question' })]);
     expect(emotePrimitives(figureAt(actor, s, {}, 12)).length).toBeGreaterThan(0);
   });
 });

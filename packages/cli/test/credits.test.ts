@@ -40,3 +40,18 @@ describe('credits.txt', () => {
     expect(text).not.toMatch(/Kokoro/); // the voice manifest is only credited when the voice is actually a third-party model
   });
 });
+
+describe('sourcesText', () => {
+  it('credits the original reporting with author, publisher, date and link', async () => {
+    const { sourcesText } = await import('../src/credits.ts');
+    const text = sourcesText([{ title: 'A headline', publisher: 'VICE', author: 'Ashley Fike', date: 'May 28, 2026', url: 'https://example.com/a' }]);
+    expect(text).toContain('"A headline" by Ashley Fike, VICE (May 28, 2026): https://example.com/a');
+    expect(text.endsWith('\n\n')).toBe(true);
+  });
+
+  it('is empty when a video has no sources', async () => {
+    const { sourcesText } = await import('../src/credits.ts');
+    expect(sourcesText(undefined)).toBe('');
+    expect(sourcesText([])).toBe('');
+  });
+});

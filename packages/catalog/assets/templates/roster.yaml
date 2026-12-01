@@ -1,0 +1,24 @@
+id: tpl.roster
+kind: template
+schemaVersion: 1
+version: '1'
+family: character
+license: LicenseRef-ideareel-original
+source: original
+author: ideareel
+attribution_required: false
+redistributable: true
+files: []
+talkingHead: false
+usesBackground: true
+avoidRepeatWithin: 1
+tags: [list, staff, names, status, fired, stamp, gag]
+description_for_llm: A name board where every row is "Name | STATUS" (a status such as FIRED is stamped in red and the name is struck out; CEO is highlighted). Rows appear one by one.
+use_when: a roll call, staff list, scoreboard or checklist where each entry gets a verdict
+avoid_when: plain bullet points (use bullets)
+slots:
+  title: { kind: text, role: title, maxChars: 32, maxLines: 2 }
+  items: { kind: items, ordinal: item, min: 2, max: 8, itemMaxChars: 40, itemMaxLines: 1, icon: false }
+beatTargets: [title, item1, item2, item3, item4, item5, item6, item7, item8]
+acts: [reveal, emphasize, sfx, camera]
+timing: { leadIn: 9, min: 90, tail: 15, beatTail: 24 }

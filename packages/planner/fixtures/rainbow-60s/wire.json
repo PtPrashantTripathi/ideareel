@@ -373,7 +373,7 @@
             }
           },
           "camera": {
-            "move": "cam.hold",
+            "move": "cam.push",
             "focus": "full"
           },
           "lines": [

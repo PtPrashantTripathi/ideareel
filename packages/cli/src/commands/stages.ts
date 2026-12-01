@@ -22,7 +22,7 @@ import { ResolvedTimelineSchema, UtteranceFactsSchema, formatLabel, type FormatI
 import { hasErrors, validateStoryboard } from '@ideareel/contracts/validate';
 import { assertBrowserAvailable, browserChoice, spawnWorker, type CheckResult, type WorkerEvent } from '@ideareel/renderer/node';
 import { formatDiags, type Context } from '../context.ts';
-import { usedAssetIds } from '../credits.ts';
+import { sourcesText, usedAssetIds } from '../credits.ts';
 import { CliError, EXIT } from '../errors.ts';
 import { readJson, writeJsonAtomic, type ProjectPaths } from '../project.ts';
 import { runQa } from '../qa/run.ts';
@@ -326,7 +326,7 @@ export async function runRender(ctx: Context, project: ProjectPaths, opts: Rende
     writeFileSync(outFile(project, format, 'vtt'), toVtt(cues));
   }
   const voiceIds = [...new Set(storyboard.cast.map((c) => c.voice))];
-  writeFileSync(path.join(project.out, 'credits.txt'), creditsText(view, usedAssetIds(timeline, voiceIds, view)));
+  writeFileSync(path.join(project.out, 'credits.txt'), sourcesText(storyboard.meta.sources) + creditsText(view, usedAssetIds(timeline, voiceIds, view)));
 
   // 3. stems -> master -> mux -> QA. If the true peak of the AAC file lands too high, re-master once with a lower limiter ceiling.
   ctx.say('audio: stems, master (-14 LUFS), mux');

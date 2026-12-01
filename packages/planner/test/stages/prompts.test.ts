@@ -111,8 +111,8 @@ describe('system rules', () => {
   it('are pinned: a change must come with a PROMPT_VERSION bump and a new pin here', () => {
     // When this fails you changed the frozen prompt text (or the few-shots, or a validator constant the rules print).
     // 1. bump PROMPT_VERSION in src/prompts/version.ts (every replay-cache key changes with it); 2. paste the new hash below.
-    expect(PROMPT_VERSION).toBe('ideareel-planner/3');
-    expect(hashOf({ script: SCRIPT_SYSTEM_RULES, stage: STAGE_SYSTEM_RULES, fewShots: renderFewShots() })).toBe('82cea5728b87471b1426e81f9c08aa540a2ddd93254018a295c46e1db8943d76');
+    expect(PROMPT_VERSION).toBe('ideareel-planner/4');
+    expect(hashOf({ script: SCRIPT_SYSTEM_RULES, stage: STAGE_SYSTEM_RULES, fewShots: renderFewShots() })).toBe('a969ad941d35ece99c87f7321f2502e5b041f73eefd9484135192164e7b0173a');
   });
 
   it('are short enough to be a cheap cached prefix (about 1.5K tokens of rules, 3K with the examples)', () => {

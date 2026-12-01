@@ -1,0 +1,25 @@
+id: tpl.inbox
+kind: template
+schemaVersion: 1
+version: '1'
+family: character
+license: LicenseRef-ideareel-original
+source: original
+author: ideareel
+attribution_required: false
+redistributable: true
+files: []
+talkingHead: false
+usesBackground: true
+avoidRepeatWithin: 1
+tags: [email, inbox, spam, notifications, unread, gag]
+description_for_llm: An email inbox; rows appear one by one as they are spoken. Each row is "Sender | Subject". An optional counter such as "8,650 unread" sits at the top.
+use_when: the joke is a pile of emails, notifications or spam, or something nobody read
+avoid_when: you need a list of benefits, steps or numbers (use bullets or big_number)
+slots:
+  title: { kind: text, role: title, maxChars: 24, maxLines: 1, optional: true }
+  counter: { kind: text, role: label, maxChars: 20, maxLines: 1, optional: true }
+  items: { kind: items, ordinal: item, min: 2, max: 6, itemMaxChars: 64, itemMaxLines: 2, icon: false }
+beatTargets: [title, counter, item1, item2, item3, item4, item5, item6]
+acts: [reveal, emphasize, sfx, camera]
+timing: { leadIn: 9, min: 90, tail: 15, beatTail: 24 }

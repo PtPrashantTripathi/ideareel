@@ -118,7 +118,7 @@
             "actors": []
           },
           "camera": {
-            "move": "cam.hold",
+            "move": "cam.push",
             "focus": "full"
           },
           "lines": [
@@ -355,7 +355,7 @@
             "actors": []
           },
           "camera": {
-            "move": "cam.hold",
+            "move": "cam.push",
             "focus": "full"
           },
           "lines": [

@@ -131,8 +131,8 @@ export const FEW_SHOTS: readonly FewShot[] = [
         word_target: 20,
         visual_idea: 'Two friends argue across the screen, then one stares in disbelief.',
         lines: [
-          { speaker: 'juno', text: 'Pineapple on pizza is a crime, and I will say it twice.', pause_after_ms: 250 },
-          { speaker: 'kai', text: 'A sweet and salty crime that tastes amazing.', pause_after_ms: 800 },
+          { speaker: 'alex', text: 'Pineapple on pizza is a crime, and I will say it twice.', pause_after_ms: 250 },
+          { speaker: 'sam', text: 'A sweet and salty crime that tastes amazing.', pause_after_ms: 800 },
         ],
       },
       prevLastTemplate: 'tpl.big_number',
@@ -140,8 +140,8 @@ export const FEW_SHOTS: readonly FewShot[] = [
     },
     cast: [
       NARRATOR,
-      { id: 'juno', name: 'Juno', role: 'actor', char: 'char.juno', variant: 'default', voice: 'voice.energetic_f' },
-      { id: 'kai', name: 'Kai', role: 'actor', char: 'char.kai', variant: 'default', voice: 'voice.deep_m' },
+      { id: 'alex', name: 'Alex', role: 'actor', char: 'char.alex', variant: 'default', voice: 'voice.energetic_f' },
+      { id: 'sam', name: 'Sam', role: 'actor', char: 'char.sam', variant: 'default', voice: 'voice.deep_m' },
     ],
     body: {
       shots: [
@@ -150,19 +150,19 @@ export const FEW_SHOTS: readonly FewShot[] = [
             template: 'tpl.dialogue_two',
             slots: { lower_third: 'Pizza court' },
             actors: [
-              { who: 'juno', slot: 'left', pose: 'pose.talk', expr: 'expr.angry', facing: 'auto' },
-              { who: 'kai', slot: 'right', pose: 'pose.idle', expr: 'expr.smug', facing: 'auto' },
+              { who: 'alex', slot: 'left', pose: 'pose.talk', expr: 'expr.angry', facing: 'auto' },
+              { who: 'sam', slot: 'right', pose: 'pose.idle', expr: 'expr.smug', facing: 'auto' },
             ],
             props: [],
           },
           camera: { move: 'cam.hold', focus: 'full' },
           lines: [
-            { speaker: 'juno', text: 'Pineapple on pizza is a {#a1}crime, and I will say it twice.', pause_after_ms: 250 },
-            { speaker: 'kai', text: 'A {#a2}sweet and salty crime that tastes amazing.', pause_after_ms: 800 },
+            { speaker: 'alex', text: 'Pineapple on pizza is a {#a1}crime, and I will say it twice.', pause_after_ms: 250 },
+            { speaker: 'sam', text: 'A {#a2}sweet and salty crime that tastes amazing.', pause_after_ms: 800 },
           ],
           beats: [
-            { at: 'a1', sync: 'on', act: 'emote', who: 'juno', value: 'emote.exclaim' },
-            { at: 'a2', sync: 'on', act: 'expr', who: 'kai', value: 'expr.happy' },
+            { at: 'a1', sync: 'on', act: 'emote', who: 'alex', value: 'emote.exclaim' },
+            { at: 'a2', sync: 'on', act: 'expr', who: 'sam', value: 'expr.happy' },
           ],
           hold_ms: 0,
         },
@@ -170,14 +170,14 @@ export const FEW_SHOTS: readonly FewShot[] = [
           layout: {
             template: 'tpl.reaction',
             slots: { label: '' },
-            actors: [{ who: 'juno', slot: 'center', pose: 'pose.hips', expr: 'expr.confused', facing: 'auto' }],
+            actors: [{ who: 'alex', slot: 'center', pose: 'pose.hips', expr: 'expr.confused', facing: 'auto' }],
             props: [],
           },
           camera: { move: 'cam.drift', focus: 'full' },
           lines: [],
           beats: [
-            { at: 'start', sync: 'on', act: 'expr', who: 'juno', value: 'expr.confused' },
-            { at: 'end', sync: 'after', act: 'emote', who: 'juno', value: 'emote.question' },
+            { at: 'start', sync: 'on', act: 'expr', who: 'alex', value: 'expr.confused' },
+            { at: 'end', sync: 'after', act: 'emote', who: 'alex', value: 'emote.question' },
           ],
           hold_ms: 2000,
         },

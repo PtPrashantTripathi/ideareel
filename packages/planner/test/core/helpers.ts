@@ -16,7 +16,7 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 export const loadFixture = (name: string): Storyboard => JSON.parse(readFileSync(path.join(repoRoot, 'fixtures', 'golden', name, 'storyboard.json'), 'utf8')) as Storyboard;
 export const golden: Storyboard = loadFixture('explainer-90s');
 export const gallery: Storyboard = loadFixture('gallery');
-/** The two-character cartoon: Juno and Kai argue about the grandfather paradox (all three talking-head templates, a narrator, four explainer templates). */
+/** The two-character cartoon: Alex and Sam argue about the grandfather paradox (all three talking-head templates, a narrator, four explainer templates). */
 export const cartoon: Storyboard = loadFixture('cartoon');
 
 /** The explainer fixtures were written at three words per second (their hint.seconds are words / 3): the pace the Brief is calibrated to. */
@@ -45,7 +45,10 @@ export function restrictView(base: CatalogView, keep: (id: string, kind: Kind) =
 
 /** The catalog the explainer golden was written against: three templates and two backgrounds. */
 const GOLDEN_ERA = new Set(['tpl.title', 'tpl.bullets', 'tpl.outro', 'bg.paper', 'bg.grid']);
-export const goldenEraView: CatalogView = restrictView(view, (id, kind) => (kind === 'template' || kind === 'background' ? GOLDEN_ERA.has(id) : true));
+const ERA_CAMERAS = new Set(['cam.hold', 'cam.drift']);
+export const goldenEraView: CatalogView = restrictView(view, (id, kind) => (kind === 'template' || kind === 'background' ? GOLDEN_ERA.has(id) : kind === 'camera' ? ERA_CAMERAS.has(id) : true));
+/** The real catalog before the push/punch/pan camera moves: a hold and one slow drift. The gallery and cartoon goldens were written for it. */
+export const twoCameraView: CatalogView = restrictView(view, (id, kind) => (kind === 'camera' ? ERA_CAMERAS.has(id) : true));
 
 /** The real catalog plus (factor - 1) renamed clones of its templates, backgrounds, icons, sfx, cameras and voices, and one talking-head template (tpl.duet: a title card with two actor slots, any number of actors). */
 export function syntheticCatalog(factor: number): Catalog {

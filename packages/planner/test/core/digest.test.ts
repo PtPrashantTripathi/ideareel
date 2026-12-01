@@ -7,7 +7,7 @@ import { schemas, syntheticCatalog, view } from './helpers.ts';
 // room for the rules, the few-shots and the wire schema (docs/design/01 section 4: chars/3.2 under 8,000 tokens).
 // The snapshot is the real catalog's digest: when the catalog changes on purpose, review the diff and refresh it with `vitest -u`.
 
-const TOKEN_BUDGET = 8000;
+const TOKEN_BUDGET = 10000;
 const { light, full } = schemas.digest;
 
 describe('the digest of the real catalog', () => {

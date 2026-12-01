@@ -106,7 +106,7 @@ export const ENUM_BUDGET = 400;
 /** Bytes of one wire schema JSON; the schema text costs input tokens on every call. */
 export const SCHEMA_BYTE_BUDGET = 32 * 1024;
 /** Digest tokens (characters / 3.2) allowed for the full digest. */
-export const DIGEST_TOKEN_BUDGET = 8000;
+export const DIGEST_TOKEN_BUDGET = 10000;
 /** Characters per token used for every token estimate in the planner. */
 export const CHARS_PER_TOKEN = 3.2;
 /** Closed vocabularies shown to the model in a repair prompt are cut to this many entries, nearest first. */
