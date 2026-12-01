@@ -1,5 +1,5 @@
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { isHeadlessShellInstalled } from '@ideareel/renderer/node';
 import { requestApproval, type ApprovalRequest } from '../approval.ts';
@@ -106,7 +106,22 @@ export async function runSetupVoice(ctx: Context, opts: { yes: boolean; modelDir
     await run(ctx, venvPython, ['-m', 'spacy', 'download', 'en_core_web_sm']);
     await run(ctx, venvPython, [path.join(worker, 'prefetch.py'), '--home', ctx.home, ...(modelDir ? ['--model-dir', modelDir] : [])]);
   } else {
-    ctx.say('The Kokoro voice is already installed; running its self-test.');
+    // the venv is there: only the model folder may have moved or been deleted, so re-point the lock at the one found now
+    const lockedDir = ((): string | null => {
+      try {
+        return (JSON.parse(readFileSync(path.join(ctx.home, 'voice.lock.json'), 'utf8')) as { modelDir?: string }).modelDir ?? null;
+      } catch {
+        return null;
+      }
+    })();
+    if (modelDir && lockedDir !== modelDir) {
+      ctx.say(`Using the Kokoro model in ${modelDir}.`);
+      await run(ctx, venvPython, [path.join(worker, 'prefetch.py'), '--home', ctx.home, '--model-dir', modelDir]);
+    } else if (lockedDir && !existsSync(path.join(lockedDir, 'kokoro-v1_0.pth'))) {
+      throw new CliError(`The Kokoro model folder ${lockedDir} is gone. Clone it again (git lfs is installed), for example:\n  git clone --depth 1 https://huggingface.co/hexgrad/Kokoro-82M ${path.join(ctx.home, 'models', 'Kokoro-82M')}\nthen run this command again.`, EXIT.environment);
+    } else {
+      ctx.say('The Kokoro voice is already installed; running its self-test.');
+    }
   }
   await run(ctx, venvPython, [path.join(worker, 'tts_worker.py'), '--selftest', '--home', ctx.home, '--device', ctx.config.voice.device]);
   ctx.say('Kokoro is ready. Try `ideareel voice --samples` to hear the voices, then use `--engine kokoro`.');
