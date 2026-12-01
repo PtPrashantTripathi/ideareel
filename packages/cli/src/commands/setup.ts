@@ -1,5 +1,5 @@
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { isHeadlessShellInstalled } from '@ideareel/renderer/node';
 import { requestApproval, type ApprovalRequest } from '../approval.ts';
@@ -37,28 +37,45 @@ export async function runSetupBrowser(ctx: Context, opts: { yes: boolean }): Pro
 
 // ---------------------------------------------------------------- setup voice
 
-/** The python 3.12 the venv is built from (Kokoro supports 3.10-3.12; the system python is 3.9). */
-function findPython312(): string | null {
-  for (const candidate of ['/opt/homebrew/bin/python3.12', '/usr/local/bin/python3.12', 'python3.12']) {
+/** The python the venv is built from: plain `python` when it is 3.10-3.12 (Kokoro's supported range), else a python3.12. */
+export function findPython(): string | null {
+  for (const candidate of ['python', '/opt/homebrew/bin/python3.12', '/usr/local/bin/python3.12', 'python3.12']) {
     const r = spawnSync(candidate, ['--version'], { encoding: 'utf8' });
-    if (r.status === 0) return candidate;
+    const minor = r.status === 0 ? /Python 3\.(\d+)\./.exec(`${r.stdout}${r.stderr}`)?.[1] : undefined;
+    if (minor !== undefined && Number(minor) >= 10 && Number(minor) <= 12) return candidate;
   }
   return null;
 }
 
-export function voiceApproval(ctx: Context): ApprovalRequest {
+/** A usable local clone of hexgrad/Kokoro-82M (with `git lfs pull` done: the weights file is real, not a pointer). */
+function isModelDir(dir: string): boolean {
+  const weights = path.join(dir, 'kokoro-v1_0.pth');
+  return existsSync(path.join(dir, 'config.json')) && existsSync(weights) && statSync(weights).size > 1_000_000;
+}
+
+/** --model-dir, else a clone the owner left in the repository folder or in ~/.ideareel. */
+export function findModelDir(ctx: Context, explicit?: string): string | null {
+  const candidates = [explicit, path.join(ctx.repoRoot, 'Kokoro-82M'), path.join(ctx.home, 'Kokoro-82M'), path.join(ctx.home, 'models', 'Kokoro-82M')];
+  for (const c of candidates) if (c && isModelDir(path.resolve(c))) return path.resolve(c);
+  if (explicit) throw new CliError(`${explicit} is not a complete Kokoro-82M clone (it needs config.json and the real kokoro-v1_0.pth: run \`git lfs pull\` inside it)`, EXIT.environment);
+  return null;
+}
+
+export function voiceApproval(ctx: Context, modelDir: string | null): ApprovalRequest {
   const venv = path.join(ctx.home, 'venv');
   return {
-    what: 'install the local Kokoro voice: a Python 3.12 virtual environment (PyTorch and Kokoro) and the Kokoro-82M model with eight voices',
+    what: modelDir
+      ? `install the local Kokoro voice: a Python 3.12 virtual environment (PyTorch and Kokoro); the model is taken from your local clone ${modelDir}`
+      : 'install the local Kokoro voice: a Python 3.12 virtual environment (PyTorch and Kokoro) and the Kokoro-82M model with eight voices',
     why: 'it gives natural-sounding narration for free and on this machine, with exact word timings (macOS "say" is only a draft voice)',
-    size: 'about 1.5 to 2.5 GB in total (PyTorch and libraries, plus about 330 MB of model weights and voices); not measured yet',
+    size: modelDir ? 'about 1.2 GB for the Python environment (PyTorch and libraries); the model is not downloaded again' : 'about 1.5 to 2.5 GB in total (PyTorch and libraries, plus about 330 MB of model weights and voices)',
     destination: `${ctx.home} (venv, model cache, logs); nothing is installed system-wide`,
     commands: [
-      `python3.12 -m venv ${venv}`,
+      `python -m venv ${venv}   (a Python 3.10-3.12)`,
       `${venv}/bin/python -m pip install -U pip`,
       `${venv}/bin/python -m pip install -r python/voice-worker/requirements.txt`,
       `${venv}/bin/python -m spacy download en_core_web_sm`,
-      `${venv}/bin/python python/voice-worker/prefetch.py --home ${ctx.home}`,
+      `${venv}/bin/python python/voice-worker/prefetch.py --home ${ctx.home}${modelDir ? ` --model-dir ${modelDir}` : ''}`,
       `${venv}/bin/python python/voice-worker/tts_worker.py --selftest`,
     ],
   };
@@ -73,20 +90,21 @@ function run(ctx: Context, command: string, args: string[], env: NodeJS.ProcessE
   });
 }
 
-export async function runSetupVoice(ctx: Context, opts: { yes: boolean }): Promise<void> {
+export async function runSetupVoice(ctx: Context, opts: { yes: boolean; modelDir?: string | undefined }): Promise<void> {
+  const modelDir = findModelDir(ctx, opts.modelDir);
   const venvPython = path.join(ctx.home, 'venv', 'bin', 'python');
   const worker = path.join(ctx.repoRoot, 'python', 'voice-worker');
   const installed = existsSync(venvPython) && existsSync(path.join(ctx.home, 'voice.lock.json'));
   if (!installed) {
-    const python = findPython312();
-    if (python === null) throw new CliError('Python 3.12 was not found. Install it with `brew install python@3.12`, then run this again.', EXIT.environment);
-    await requestApproval(voiceApproval(ctx), { yes: opts.yes, print: (l) => ctx.say(l) });
+    const python = findPython();
+    if (python === null) throw new CliError('No Python 3.10-3.12 was found (`python --version`). Install one with `brew install python@3.12`, then run this again.', EXIT.environment);
+    await requestApproval(voiceApproval(ctx, modelDir), { yes: opts.yes, print: (l) => ctx.say(l) });
     mkdirSync(ctx.home, { recursive: true });
     if (!existsSync(venvPython)) await run(ctx, python, ['-m', 'venv', path.join(ctx.home, 'venv')]);
     await run(ctx, venvPython, ['-m', 'pip', 'install', '-U', 'pip']);
     await run(ctx, venvPython, ['-m', 'pip', 'install', '-r', path.join(worker, 'requirements.txt')]);
     await run(ctx, venvPython, ['-m', 'spacy', 'download', 'en_core_web_sm']);
-    await run(ctx, venvPython, [path.join(worker, 'prefetch.py'), '--home', ctx.home]);
+    await run(ctx, venvPython, [path.join(worker, 'prefetch.py'), '--home', ctx.home, ...(modelDir ? ['--model-dir', modelDir] : [])]);
   } else {
     ctx.say('The Kokoro voice is already installed; running its self-test.');
   }

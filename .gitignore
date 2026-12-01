@@ -26,3 +26,6 @@ user-assets/
 # os / editor noise
 .DS_Store
 *.log
+
+# a local clone of the Kokoro model (hundreds of MB): never commit
+Kokoro-82M/

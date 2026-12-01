@@ -30,12 +30,56 @@ def installed_version(distribution):
         return "unknown"
 
 
+def write_lock(home, lock):
+    os.makedirs(home, exist_ok=True)
+    target = os.path.join(home, "voice.lock.json")
+    with open(target + ".part", "w", encoding="utf-8") as handle:
+        json.dump(lock, handle, indent=2, sort_keys=True)
+        handle.write("\n")
+    os.replace(target + ".part", target)
+    return target
+
+
+def use_local(home, model_dir, voices):
+    """Check a local clone has everything and record it in the lock; nothing is downloaded or copied."""
+    import subprocess
+
+    wanted = ["config.json", WEIGHTS] + ["voices/%s.pt" % v for v in voices]
+    missing = [name for name in wanted if not os.path.isfile(os.path.join(model_dir, name))]
+    if missing:
+        print("prefetch: %s lacks %s (a git clone needs `git lfs pull` to fetch the large files)" % (model_dir, ", ".join(missing)), file=sys.stderr)
+        return 1
+    if os.path.getsize(os.path.join(model_dir, WEIGHTS)) < 1_000_000:
+        print("prefetch: %s is only a Git LFS pointer, not the weights: run `git lfs pull` inside the clone" % os.path.join(model_dir, WEIGHTS), file=sys.stderr)
+        return 1
+    revision = "local"
+    try:
+        revision = subprocess.run(["git", "-C", model_dir, "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip() or "local"
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    lock = {
+        "schema": LOCK_SCHEMA,
+        "repo": REPO_ID,
+        "revision": revision,
+        "modelDir": model_dir,
+        "voices": voices,
+        "versions": {name: installed_version(name) for name in ("kokoro", "misaki", "torch")},
+    }
+    target = write_lock(home, lock)
+    print(json.dumps({"ok": True, "lock": target, "revision": revision, "voices": voices, "modelDir": model_dir}))
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--home", default=os.environ.get("IDEAREEL_HOME") or os.path.join(os.path.expanduser("~"), ".ideareel"))
+    parser.add_argument("--model-dir", default=None, help="use this local clone of hexgrad/Kokoro-82M instead of downloading (no network needed)")
     parser.add_argument("--voices", default=",".join(VOICES), help="comma-separated voice ids (default: the VOICES constant)")
     args = parser.parse_args(argv)
     voices = [v.strip() for v in args.voices.split(",") if v.strip()]
+
+    if args.model_dir:
+        return use_local(args.home, os.path.abspath(os.path.expanduser(args.model_dir)), voices)
 
     # Same cache the worker reads (it uses setdefault too, so an explicit HF_HOME wins in both). Must be set before huggingface_hub
     # is imported: it reads the environment once at import time.

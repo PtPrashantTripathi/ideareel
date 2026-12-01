@@ -62,6 +62,15 @@ def configure_environment(home):
     os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 
+def locked_model_dir(home):
+    """The local model folder that `ideareel setup voice --model-dir` recorded, if any."""
+    try:
+        with open(os.path.join(home, "voice.lock.json"), encoding="utf-8") as handle:
+            return json.load(handle).get("modelDir") or None
+    except (OSError, ValueError):
+        return None
+
+
 def describe(exc):
     message = "%s: %s" % (type(exc).__name__, exc)
     lowered = message.lower()
@@ -90,7 +99,7 @@ def package_version(distribution, module):
 class Engine:
     """One KModel shared by an American and a British KPipeline."""
 
-    def __init__(self, device_request):
+    def __init__(self, device_request, model_dir=None):
         import kokoro
         import misaki
         import soundfile
@@ -100,7 +109,13 @@ class Engine:
         self.torch = torch
         self.soundfile = soundfile
         self.device = self.resolve_device(device_request)
-        model = KModel(repo_id=REPO_ID).to(self.device).eval()
+        self.model_dir = model_dir
+        if model_dir:
+            # a local clone of hexgrad/Kokoro-82M (config.json, kokoro-v1_0.pth, voices/<id>.pt): no Hugging Face access at all
+            model = KModel(repo_id=REPO_ID, config=os.path.join(model_dir, "config.json"), model=os.path.join(model_dir, "kokoro-v1_0.pth"))
+            model = model.to(self.device).eval()
+        else:
+            model = KModel(repo_id=REPO_ID).to(self.device).eval()
         self.pipelines = {lang: KPipeline(lang_code=lang, repo_id=REPO_ID, model=model) for lang in LANGS}
         self.versions = {
             "python": platform.python_version(),
@@ -110,6 +125,12 @@ class Engine:
             "soundfile": package_version("soundfile", soundfile),
         }
         self.generate("Hello.", WARMUP_VOICE, 1.0, "a", 0)  # first call pays one-off setup costs (voice load, graph build)
+
+    def voice_ref(self, voice):
+        """A voice id for KPipeline: with a local model folder every single voice is its .pt file (Kokoro accepts a path ending in .pt)."""
+        if not self.model_dir:
+            return voice
+        return ",".join(os.path.join(self.model_dir, "voices", part.strip() + ".pt") for part in voice.split(","))
 
     def resolve_device(self, requested):
         mps = bool(getattr(self.torch.backends, "mps", None)) and self.torch.backends.mps.is_available()
@@ -130,7 +151,7 @@ class Engine:
         parts, chunks, tokens, durations, phonemes, graphemes = [], [], [], [], [], []
         offset = 0  # samples at 24 kHz: chunk starts are exact audio lengths, never sums of pred_dur
         # split_pattern=None: one pass over the whole line; Kokoro itself cuts at 510 phoneme characters
-        for result in pipeline(text, voice=voice, speed=speed, split_pattern=None):
+        for result in pipeline(text, voice=self.voice_ref(voice), speed=speed, split_pattern=None):
             output = result.output
             if output is None or output.audio is None:
                 continue
@@ -250,13 +271,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--home", default=os.environ.get("IDEAREEL_HOME") or os.path.join(os.path.expanduser("~"), ".ideareel"))
     parser.add_argument("--device", default=os.environ.get("IDEAREEL_DEVICE") or "cpu", choices=("cpu", "mps", "auto"))
+    parser.add_argument("--model-dir", default=os.environ.get("IDEAREEL_KOKORO_DIR") or None, help="a local clone of hexgrad/Kokoro-82M (default: the modelDir recorded in voice.lock.json, else the Hugging Face cache)")
     parser.add_argument("--selftest", action="store_true", help="synthesize one sentence, print one JSON line with the real-time factor, exit")
     args = parser.parse_args(argv)
 
     protocol = claim_protocol_stream()
     configure_environment(args.home)
     try:
-        engine = Engine(args.device)
+        engine = Engine(args.device, args.model_dir or locked_model_dir(args.home))
         return selftest(engine, protocol) if args.selftest else loop(engine, protocol)
     except Exception as exc:  # loading the model, or the self-test itself, failed; per-request errors never get here
         traceback.print_exc()

@@ -168,9 +168,10 @@ export function registerCommands(program: Command): void {
   setup
     .command('voice')
     .description('Install the natural local voice (Kokoro): Python venv + model, about 2 GB. Asks first')
+    .option('--model-dir <path>', 'use this local clone of hexgrad/Kokoro-82M instead of downloading the model (a Kokoro-82M folder in the repo or in ~/.ideareel is found automatically)')
     .option('--yes', 'approve the download without asking (required when there is no terminal)')
     .option('--json', 'machine-readable JSON-lines output')
-    .action(async (opts: { yes?: boolean; json?: boolean }) => {
-      await runSetupVoice(makeContext(opts), { yes: opts.yes === true });
+    .action(async (opts: { yes?: boolean; json?: boolean; modelDir?: string }) => {
+      await runSetupVoice(makeContext(opts), { yes: opts.yes === true, modelDir: opts.modelDir });
     });
 }
