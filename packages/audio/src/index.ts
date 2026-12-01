@@ -1,7 +1,7 @@
-// @ideareel/audio - everything audio that does not need Kokoro: text preparation, TTS engines (fake, macOS say, a Kokoro stub),
+// @ideareel/audio - everything audio: text preparation, TTS engines (fake, macOS say, Kokoro through a Python worker),
 // content-addressed per-line synthesis, PCM utilities, stems with the duck envelope, mastering (adaptive pre-limiter + two-pass
 // linear loudnorm), preview mix, muxing, loudness/sync QA, and SRT/VTT.
-// Talks to ffmpeg, ffprobe and `say` through node:child_process only (no wrapper libraries); never reads environment variables.
+// Talks to ffmpeg, ffprobe, `say` and the Kokoro worker through node:child_process only (no wrapper libraries); never reads environment variables.
 export const PACKAGE_NAME = '@ideareel/audio' as const;
 
 // text
@@ -16,6 +16,13 @@ export type { FakeTtsOptions } from './tts/fake.ts';
 export { SayTts } from './tts/say.ts';
 export type { SayTtsOptions } from './tts/say.ts';
 export { KOKORO_UNAVAILABLE_MESSAGE, KokoroTts, KokoroUnavailableError } from './tts/kokoro.ts';
+export type { KokoroTtsOptions } from './tts/kokoro.ts';
+export { KokoroWorkerError } from './tts/kokoro-worker.ts';
+export type { SpawnFn } from './tts/kokoro-worker.ts';
+export { NATIVE_SHARE_MIN, alignSpokenToDisplay, locateTokens, mapKokoroWords } from './align/kokoro-words.ts';
+export type { KokoroWords, KokoroWordsInput } from './align/kokoro-words.ts';
+export { KOKORO_PROTOCOL } from './tts/kokoro-protocol.ts';
+export type { WorkerChunk, WorkerRequest, WorkerSuccess, WorkerToken } from './tts/kokoro-protocol.ts';
 export { pauseWeight, proportionalWordTimes, totalWeight, wordWeight } from './align/proportional.ts';
 
 // per-line facts (content-addressed cache)

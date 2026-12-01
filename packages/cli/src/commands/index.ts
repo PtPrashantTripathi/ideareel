@@ -9,8 +9,8 @@ import { runMake, runPlan } from './plan.ts';
 import { runNew, runStatus, runValidate } from './project-commands.ts';
 import { runModels } from './models.ts';
 import { runWeb } from './web.ts';
-import { runSetupBrowser } from './setup.ts';
-import { ENGINE_IDS, runCheck, runCompile, runQaCommand, runRender, runVoice } from './stages.ts';
+import { runSetupBrowser, runSetupVoice } from './setup.ts';
+import { ENGINE_IDS, runCheck, runCompile, runQaCommand, runRender, runVoice, runVoiceSamples } from './stages.ts';
 
 interface Common {
   project?: string;
@@ -83,8 +83,13 @@ export function registerCommands(program: Command): void {
 
   withProject(program.command('voice').description('Synthesize every line (cached per line) and write facts.json'))
     .option('--engine <id>', `voice engine: ${ENGINE_IDS.join(' | ')} (default: from ideareel.config.json)`)
-    .action(async (opts: Common & { engine?: string }) => {
+    .option('--samples', 'write one sample WAV per catalog voice to listen to (no project needed)')
+    .action(async (opts: Common & { engine?: string; samples?: boolean }) => {
       const ctx = makeContext(opts);
+      if (opts.samples) {
+        await runVoiceSamples(ctx, opts.engine ?? ctx.config.voice.engine);
+        return;
+      }
       await runVoice(ctx, resolveProject(ctx.repoRoot, opts.project), { engine: opts.engine });
     });
 
@@ -125,11 +130,12 @@ export function registerCommands(program: Command): void {
   withIdea(program.command('make <idea>').description('Idea to reviewed video: plan, voice, timeline, length fit; stops at the review gate unless --render'))
     .option('--formats <list>', 'both | 16:9 | 9:16 | a comma list', 'both')
     .option('--engine <id>', 'voice engine: say | kokoro')
+    .option('--voice <id>', 'narrator voice from the catalog (see `voice --samples`), e.g. voice.deep_m')
     .option('--render', 'continue through render after the review gate')
     .option('--allow-dev-voice', 'let a development voice pass the dev-voice gate when rendering')
-    .action(async (idea: string, opts: PlanOpts & { formats: string; engine?: string; render?: boolean; allowDevVoice?: boolean }) => {
+    .action(async (idea: string, opts: PlanOpts & { formats: string; engine?: string; voice?: string; render?: boolean; allowDevVoice?: boolean }) => {
       const ctx = makeContext(opts);
-      await runMake(ctx, { idea, seconds: seconds(opts.seconds), style: style(opts.style), slug: opts.slug, llm: llmMode(opts.llm), model: opts.model, maxCost: opts.maxCost === undefined ? undefined : Number(opts.maxCost), yes: opts.yes === true, formats: opts.formats, engine: opts.engine, render: opts.render === true, allowDevVoice: opts.allowDevVoice === true });
+      await runMake(ctx, { idea, seconds: seconds(opts.seconds), style: style(opts.style), slug: opts.slug, llm: llmMode(opts.llm), model: opts.model, maxCost: opts.maxCost === undefined ? undefined : Number(opts.maxCost), yes: opts.yes === true, formats: opts.formats, engine: opts.engine, voice: opts.voice, render: opts.render === true, allowDevVoice: opts.allowDevVoice === true });
     });
 
   program
@@ -158,5 +164,13 @@ export function registerCommands(program: Command): void {
     .option('--json', 'machine-readable JSON-lines output')
     .action(async (opts: { yes?: boolean; json?: boolean }) => {
       await runSetupBrowser(makeContext(opts), { yes: opts.yes === true });
+    });
+  setup
+    .command('voice')
+    .description('Install the natural local voice (Kokoro): Python venv + model, about 2 GB. Asks first')
+    .option('--yes', 'approve the download without asking (required when there is no terminal)')
+    .option('--json', 'machine-readable JSON-lines output')
+    .action(async (opts: { yes?: boolean; json?: boolean }) => {
+      await runSetupVoice(makeContext(opts), { yes: opts.yes === true });
     });
 }

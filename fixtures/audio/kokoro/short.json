@@ -1,0 +1,76 @@
+{
+ "description": "A two-word line (Kokoro is weakest under three words, but the timing facts are normal).",
+ "text": "Hello there.",
+ "spoken": "Hello there.",
+ "response": {
+  "id": "r1",
+  "ok": true,
+  "sr": 24000,
+  "samples": 36000,
+  "phonemes": "həlˈO ðˈɛɹ.",
+  "pred_dur": [
+   5,
+   6,
+   3,
+   5,
+   4,
+   6,
+   4,
+   2,
+   4,
+   5,
+   5,
+   8,
+   3
+  ],
+  "tokens": [
+   {
+    "text": "Hello",
+    "ws": " ",
+    "start_ts": 0.05,
+    "end_ts": 0.7,
+    "phonemes": "həlˈO"
+   },
+   {
+    "text": "there",
+    "ws": "",
+    "start_ts": 0.7,
+    "end_ts": 1.15,
+    "phonemes": "ðˈɛɹ"
+   },
+   {
+    "text": ".",
+    "ws": "",
+    "start_ts": 1.15,
+    "end_ts": 1.35,
+    "phonemes": "."
+   }
+  ],
+  "graphemes": "Hello there.",
+  "chunks": [
+   {
+    "start": 0,
+    "samples": 36000,
+    "n_ps": 11,
+    "n_dur": 13
+   }
+  ],
+  "rtf": 0.21
+ },
+ "expected": {
+  "timing": "native",
+  "words": [
+   {
+    "i": 0,
+    "t0": 2400,
+    "t1": 33600
+   },
+   {
+    "i": 1,
+    "t0": 33600,
+    "t1": 55200
+   }
+  ],
+  "notes": []
+ }
+}

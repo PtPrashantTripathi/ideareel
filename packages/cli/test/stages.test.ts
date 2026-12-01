@@ -22,6 +22,7 @@ function testContext(repoRoot: string): Context & { lines: string[] } {
   const lines: string[] = [];
   return {
     repoRoot,
+    home: path.join(repoRoot, 'home'),
     config: loadConfig({ root: REPO, home: repoRoot, env: {} }).config,
     json: false,
     catalog: () => catalog,

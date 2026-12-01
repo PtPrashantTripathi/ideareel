@@ -276,10 +276,10 @@ describe('cast and voice (L7)', () => {
   it('never asks for more distinct voices than the catalog has', () => {
     const s = base();
     s.style = 'mixed';
-    s.cast.push(narrator('b', 'voice.narrator_f', { role: 'actor' }), narrator('c', 'voice.narrator_m', { role: 'actor' }));
-    s.scenes[1]!.lines[0]!.speaker = 'b';
-    s.scenes[2]!.lines[0]!.speaker = 'c';
-    // three speakers, two voices: both voices are in use, nothing better is possible
+    // one more speaker than the catalog has voices: every voice is in use, nothing better is possible
+    const voices = view.ids('voice');
+    const speakers = [...voices, voices[0] as string].map((voice, i) => narrator(`x${i}`, voice, { role: 'actor' }));
+    s.cast = [s.cast[0]!, ...speakers];
     expect(find(check(s, parseAsk({ idea: 'planes', style: 'mixed' })), 'L7_VOICE_SHARED')).toBeUndefined();
   });
 

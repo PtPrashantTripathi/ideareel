@@ -1,0 +1,144 @@
+{
+ "description": "pred_dur has one entry too few for the phoneme string (a phoneme character was silently filtered): proportional fallback.",
+ "text": "The bill goes to the House.",
+ "spoken": "The bill goes to the House.",
+ "response": {
+  "id": "r1",
+  "ok": true,
+  "sr": 24000,
+  "samples": 64200,
+  "phonemes": "ðə bˈɪl ɡˈOz tə ðə hˈWs.",
+  "pred_dur": [
+   5,
+   2,
+   3,
+   4,
+   5,
+   4,
+   5,
+   5,
+   4,
+   6,
+   4,
+   6,
+   4,
+   4,
+   3,
+   3,
+   4,
+   2,
+   3,
+   4,
+   6,
+   4,
+   4,
+   2,
+   8
+  ],
+  "tokens": [
+   {
+    "text": "The",
+    "ws": " ",
+    "start_ts": 0.05,
+    "end_ts": 0.225,
+    "phonemes": "ðə"
+   },
+   {
+    "text": "bill",
+    "ws": " ",
+    "start_ts": 0.225,
+    "end_ts": 0.8,
+    "phonemes": "bˈɪl"
+   },
+   {
+    "text": "goes",
+    "ws": " ",
+    "start_ts": 0.8,
+    "end_ts": 1.4,
+    "phonemes": "ɡˈOz"
+   },
+   {
+    "text": "to",
+    "ws": " ",
+    "start_ts": 1.4,
+    "end_ts": 1.65,
+    "phonemes": "tə"
+   },
+   {
+    "text": "the",
+    "ws": " ",
+    "start_ts": 1.65,
+    "end_ts": 1.875,
+    "phonemes": "ðə"
+   },
+   {
+    "text": "House",
+    "ws": "",
+    "start_ts": 1.875,
+    "end_ts": 2.325,
+    "phonemes": "hˈWs"
+   },
+   {
+    "text": ".",
+    "ws": "",
+    "start_ts": 2.325,
+    "end_ts": 2.525,
+    "phonemes": "."
+   }
+  ],
+  "graphemes": "The bill goes to the House.",
+  "chunks": [
+   {
+    "start": 0,
+    "samples": 64200,
+    "n_ps": 24,
+    "n_dur": 25
+   }
+  ],
+  "rtf": 0.21
+ },
+ "expected": {
+  "timing": "proportional",
+  "words": [
+   {
+    "i": 0,
+    "t0": 0,
+    "t1": 18343,
+    "est": true
+   },
+   {
+    "i": 1,
+    "t0": 18343,
+    "t1": 42800,
+    "est": true
+   },
+   {
+    "i": 2,
+    "t0": 42800,
+    "t1": 67257,
+    "est": true
+   },
+   {
+    "i": 3,
+    "t0": 67257,
+    "t1": 79486,
+    "est": true
+   },
+   {
+    "i": 4,
+    "t0": 79486,
+    "t1": 97829,
+    "est": true
+   },
+   {
+    "i": 5,
+    "t0": 97829,
+    "t1": 128400,
+    "est": true
+   }
+  ],
+  "notes": [
+   "Kokoro word times unusable (pred_dur has 25 entries for 24 phonemes, expected 26: Kokoro dropped phoneme characters); using proportional times for \"The bill goes to the House.\""
+  ]
+ }
+}

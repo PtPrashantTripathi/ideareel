@@ -33,7 +33,7 @@ describe('the starter catalog', () => {
     expect(view.ids('background')).toEqual(['bg.abstract', 'bg.grid', 'bg.paper', 'bg.whiteboard']);
     expect(view.ids('transition')).toEqual(['tr.cut', 'tr.fade']);
     expect(view.ids('camera')).toEqual(['cam.drift', 'cam.hold']);
-    expect(view.ids('voice')).toEqual(['voice.narrator_f', 'voice.narrator_m']);
+    expect(view.ids('voice')).toEqual(['voice.british_f', 'voice.british_m', 'voice.calm_f', 'voice.deep_m', 'voice.energetic_f', 'voice.lively_m', 'voice.narrator_f', 'voice.narrator_m']);
     expect(view.ids('music')).toEqual(['music.calm_1']);
     expect(view.ids('sfx')).toEqual(['sfx.ding', 'sfx.pop', 'sfx.whoosh']);
     expect(view.ids('icon').length).toBeGreaterThanOrEqual(20);

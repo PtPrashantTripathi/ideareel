@@ -59,6 +59,12 @@ sfx.pop | Short soft pop. Default for an item appearing.
 sfx.whoosh | Quick airy whoosh. Use for movement and scene changes.
 
 ## VOICES
+voice.british_f | narrator, female, british, clear
+voice.british_m | narrator, male, british, authoritative
+voice.calm_f | narrator, female, calm, soft
+voice.deep_m | narrator, male, deep, serious
+voice.energetic_f | narrator, female, energetic, friendly
+voice.lively_m | narrator, male, lively, playful
 voice.narrator_f | narrator, female, warm, clear
 voice.narrator_m | narrator, male, steady, calm
 

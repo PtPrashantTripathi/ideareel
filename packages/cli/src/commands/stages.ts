@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
@@ -90,12 +91,12 @@ function checkBrowser(ctx: Context): void {
 
 // ---------------------------------------------------------------- voice
 
-export function makeEngine(id: string): TtsEngine {
+export function makeEngine(id: string, ctx: Context): TtsEngine {
   switch (id) {
     case 'say':
       return new SayTts();
     case 'kokoro':
-      return new KokoroTts();
+      return new KokoroTts({ home: ctx.home, device: ctx.config.voice.device, onNote: (note) => ctx.say(`  voice note: ${note}`) });
     case 'fake':
       return new FakeTts();
     default:
@@ -125,31 +126,35 @@ export interface VoiceOutcome {
 export async function runVoice(ctx: Context, project: ProjectPaths, opts: { engine?: string | undefined }): Promise<VoiceOutcome> {
   const storyboard = loadStoryboard(ctx, project);
   const view = ctx.view();
-  const engine = makeEngine(opts.engine ?? ctx.config.voice.engine);
+  const engine = makeEngine(opts.engine ?? ctx.config.voice.engine, ctx);
   const voiceOf = new Map(storyboard.cast.map((c) => [c.id, c.voice]));
 
   const facts: Record<string, UtteranceFacts> = {};
   const lines: VoiceRecord['lines'] = {};
   let synthesized = 0;
   let cached = 0;
-  for (const scene of storyboard.scenes) {
-    for (const shot of scene.shots) {
-      for (const line of shot.lines) {
-        const voiceId = voiceOf.get(line.speaker);
-        if (!voiceId) throw new CliError(`line ${line.id}: speaker "${line.speaker}" is not in the cast`, EXIT.storyboard);
-        try {
-          const result = await synthesizeLineDetailed({ engine, text: line.text, voice: view.voice(voiceId), seed: VOICE_SEED, cacheDir: cacheDir(ctx) });
-          facts[line.id] = result.facts;
-          lines[line.id] = { key: result.facts.key, voice: voiceId, cached: result.cacheHit };
-          if (result.cacheHit) cached++;
-          else synthesized++;
-          ctx.event({ event: 'line', id: line.id, cached: result.cacheHit });
-        } catch (e) {
-          if (e instanceof KokoroUnavailableError) throw new CliError(e.message, EXIT.environment);
-          throw e;
+  try {
+    for (const scene of storyboard.scenes) {
+      for (const shot of scene.shots) {
+        for (const line of shot.lines) {
+          const voiceId = voiceOf.get(line.speaker);
+          if (!voiceId) throw new CliError(`line ${line.id}: speaker "${line.speaker}" is not in the cast`, EXIT.storyboard);
+          try {
+            const result = await synthesizeLineDetailed({ engine, text: line.text, voice: view.voice(voiceId), seed: VOICE_SEED, cacheDir: cacheDir(ctx) });
+            facts[line.id] = result.facts;
+            lines[line.id] = { key: result.facts.key, voice: voiceId, cached: result.cacheHit };
+            if (result.cacheHit) cached++;
+            else synthesized++;
+            ctx.event({ event: 'line', id: line.id, cached: result.cacheHit });
+          } catch (e) {
+            if (e instanceof KokoroUnavailableError) throw new CliError(e.message, EXIT.environment);
+            throw e;
+          }
         }
       }
     }
+  } finally {
+    await engine.close?.(); // stops the Kokoro worker process (a forgotten one would keep Node alive)
   }
 
   writeJsonAtomic(project.facts, facts);
@@ -401,4 +406,47 @@ export function runQaCommand(ctx: Context, project: ProjectPaths, opts: { format
   ctx.event({ event: 'qa', ok, gates });
   if (!ok) process.exitCode = EXIT.gate;
   return { files, gates, ok };
+}
+
+// ---------------------------------------------------------------- voice samples
+
+const SAMPLE_TEXT = 'Hello! I am the voice you are listening to. Here is how I sound when I explain something clearly, one idea at a time.';
+
+/** One WAV per catalog voice (cached like any line), so the owner can choose the narrator by ear: `afplay .ideareel/samples/<id>.wav`. */
+export async function runVoiceSamples(ctx: Context, engineId: string): Promise<string[]> {
+  const view = ctx.view();
+  const engine = makeEngine(engineId, ctx);
+  const dir = path.join(ctx.repoRoot, '.ideareel', 'samples');
+  mkdirSync(dir, { recursive: true });
+  const files: string[] = [];
+  try {
+    for (const id of view.ids('voice')) {
+      const voice = view.voice(id);
+      try {
+        const { facts } = await synthesizeLineDetailed({ engine, text: SAMPLE_TEXT, voice, seed: VOICE_SEED, cacheDir: cacheDir(ctx) });
+        const out = path.join(dir, `${engineId}-${id}.wav`);
+        const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', '48000', '-ac', '1', '-i', facts.pcm, out]);
+        if (r.status !== 0) throw new Error(`ffmpeg could not write ${out}`);
+        files.push(out);
+        const preset = engineId === 'kokoro' ? voice.kokoro?.voice : voice.say?.voice;
+        ctx.say(`  ${id.padEnd(20)} ${String(preset ?? '').padEnd(10)} ${voice.tags.filter((t) => t !== 'narrator').join(', ').padEnd(32)} afplay ${path.relative(ctx.repoRoot, out)}`);
+        ctx.event({ event: 'sample', voice: id, file: out });
+      } catch (e) {
+        if (e instanceof KokoroUnavailableError) throw new CliError(e.message, EXIT.environment);
+        throw e;
+      }
+    }
+  } finally {
+    await engine.close?.();
+  }
+  ctx.say(`${files.length} samples in ${path.relative(ctx.repoRoot, dir)}. Pick one with \`ideareel make ... --voice <id>\`.`);
+  return files;
+}
+
+/** Set the narrator's voice in a project's storyboard (make --voice). */
+export function applyNarratorVoice(ctx: Context, project: ProjectPaths, voiceId: string): void {
+  if (!ctx.view().has(voiceId, 'voice')) throw new CliError(`unknown voice "${voiceId}" (known: ${ctx.view().ids('voice').join(', ')})`, EXIT.environment);
+  const storyboard = readJson<Storyboard>(project.storyboard);
+  const next = { ...storyboard, cast: storyboard.cast.map((c) => (c.role === 'narrator' ? { ...c, voice: voiceId } : c)) };
+  writeJsonAtomic(project.storyboard, next);
 }

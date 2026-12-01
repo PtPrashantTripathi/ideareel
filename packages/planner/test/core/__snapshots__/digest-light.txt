@@ -20,6 +20,12 @@ tr.cut | Instant hard cut. Default between scenes; use for fast pacing or an abr
 tr.fade | Soft cross-fade of about a third of a second. Use between related scenes or when time passes.
 
 ## VOICES
+voice.british_f | narrator, female, british, clear
+voice.british_m | narrator, male, british, authoritative
+voice.calm_f | narrator, female, calm, soft
+voice.deep_m | narrator, male, deep, serious
+voice.energetic_f | narrator, female, energetic, friendly
+voice.lively_m | narrator, male, lively, playful
 voice.narrator_f | narrator, female, warm, clear
 voice.narrator_m | narrator, male, steady, calm
 

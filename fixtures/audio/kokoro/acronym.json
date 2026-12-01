@@ -1,0 +1,164 @@
+{
+ "description": "prepareSpeech spells \"SQL\" and \"API\" out letter by letter: 6 display words, 10 spoken words, 10 tokens.",
+ "text": "Use the SQL API now.",
+ "spoken": "Use the S Q L A P I now.",
+ "response": {
+  "id": "r1",
+  "ok": true,
+  "sr": 24000,
+  "samples": 85800,
+  "phonemes": "jˈuz ðə ˈɛs kjˈu ˈɛl ˈA pˈi ˈI nˈW.",
+  "pred_dur": [
+   5,
+   3,
+   4,
+   4,
+   4,
+   4,
+   2,
+   3,
+   4,
+   4,
+   5,
+   2,
+   4,
+   4,
+   3,
+   4,
+   4,
+   4,
+   4,
+   5,
+   5,
+   4,
+   4,
+   2,
+   4,
+   4,
+   4,
+   2,
+   4,
+   4,
+   5,
+   4,
+   2,
+   4,
+   4,
+   8,
+   3
+  ],
+  "tokens": [
+   {
+    "text": "Use",
+    "ws": " ",
+    "start_ts": 0.05,
+    "end_ts": 0.475,
+    "phonemes": "jˈuz"
+   },
+   {
+    "text": "the",
+    "ws": " ",
+    "start_ts": 0.475,
+    "end_ts": 0.7,
+    "phonemes": "ðə"
+   },
+   {
+    "text": "S",
+    "ws": " ",
+    "start_ts": 0.7,
+    "end_ts": 1.075,
+    "phonemes": "ˈɛs"
+   },
+   {
+    "text": "Q",
+    "ws": " ",
+    "start_ts": 1.075,
+    "end_ts": 1.55,
+    "phonemes": "kjˈu"
+   },
+   {
+    "text": "L",
+    "ws": " ",
+    "start_ts": 1.55,
+    "end_ts": 2,
+    "phonemes": "ˈɛl"
+   },
+   {
+    "text": "A",
+    "ws": " ",
+    "start_ts": 2,
+    "end_ts": 2.25,
+    "phonemes": "ˈA"
+   },
+   {
+    "text": "P",
+    "ws": " ",
+    "start_ts": 2.25,
+    "end_ts": 2.6,
+    "phonemes": "pˈi"
+   },
+   {
+    "text": "I",
+    "ws": " ",
+    "start_ts": 2.6,
+    "end_ts": 2.925,
+    "phonemes": "ˈI"
+   },
+   {
+    "text": "now",
+    "ws": "",
+    "start_ts": 2.925,
+    "end_ts": 3.225,
+    "phonemes": "nˈW"
+   },
+   {
+    "text": ".",
+    "ws": "",
+    "start_ts": 3.225,
+    "end_ts": 3.425,
+    "phonemes": "."
+   }
+  ],
+  "graphemes": "Use the S Q L A P I now.",
+  "chunks": [
+   {
+    "start": 0,
+    "samples": 85800,
+    "n_ps": 35,
+    "n_dur": 37
+   }
+  ],
+  "rtf": 0.21
+ },
+ "expected": {
+  "timing": "native",
+  "words": [
+   {
+    "i": 0,
+    "t0": 2400,
+    "t1": 22800
+   },
+   {
+    "i": 1,
+    "t0": 22800,
+    "t1": 33600
+   },
+   {
+    "i": 2,
+    "t0": 33600,
+    "t1": 96000
+   },
+   {
+    "i": 3,
+    "t0": 96000,
+    "t1": 140400
+   },
+   {
+    "i": 4,
+    "t0": 140400,
+    "t1": 154800
+   }
+  ],
+  "notes": []
+ }
+}

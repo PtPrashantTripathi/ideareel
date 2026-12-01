@@ -1,3 +1,5 @@
+import { homedir } from 'node:os';
+import path from 'node:path';
 import { catalogView, loadCatalog, type Catalog, type CatalogView } from '@ideareel/catalog';
 import type { Diag } from '@ideareel/contracts';
 import { loadConfig, repoRootFrom, type Config } from './config.ts';
@@ -7,6 +9,8 @@ import { loadConfig, repoRootFrom, type Config } from './config.ts';
 
 export interface Context {
   repoRoot: string;
+  /** Per-user state (Kokoro venv, model cache, voice.lock.json): ~/.ideareel, or $IDEAREEL_HOME. */
+  home: string;
   config: Config;
   json: boolean;
   catalog(): Catalog;
@@ -24,6 +28,7 @@ export function makeContext(opts: { json?: boolean | undefined }): Context {
   const json = opts.json === true;
   return {
     repoRoot,
+    home: process.env.IDEAREEL_HOME ?? path.join(homedir(), '.ideareel'),
     config,
     json,
     catalog: () => (catalog ??= loadCatalog()),

@@ -23,3 +23,39 @@ manifests:
     kokoro: { voice: am_michael, speed: 1.0 }
     say: { voice: Alex, rate: 175 }
     gainDb: 0
+  - id: voice.energetic_f
+    tags: [narrator, female, energetic, friendly]
+    description_for_llm: Bright, energetic female voice. Good for upbeat or youthful topics.
+    kokoro: { voice: af_bella, speed: 1.0 }
+    say: { voice: Karen, rate: 180 }
+    gainDb: 0
+  - id: voice.calm_f
+    tags: [narrator, female, calm, soft]
+    description_for_llm: Soft, calm female voice. Good for gentle or reflective topics.
+    kokoro: { voice: af_nicole, speed: 0.97 }
+    say: { voice: Kathy, rate: 170 }
+    gainDb: 0
+  - id: voice.british_f
+    tags: [narrator, female, british, clear]
+    description_for_llm: Clear British female voice. Good for formal or educational topics.
+    kokoro: { voice: bf_emma, speed: 1.0 }
+    say: { voice: Moira, rate: 175 }
+    gainDb: 0
+  - id: voice.deep_m
+    tags: [narrator, male, deep, serious]
+    description_for_llm: Deep, serious male voice. Good for weighty or dramatic topics.
+    kokoro: { voice: am_fenrir, speed: 0.97 }
+    say: { voice: Daniel, rate: 170 }
+    gainDb: 0
+  - id: voice.lively_m
+    tags: [narrator, male, lively, playful]
+    description_for_llm: Lively, playful male voice. Good for fun topics and sidekick characters.
+    kokoro: { voice: am_puck, speed: 1.03 }
+    say: { voice: Ralph, rate: 180 }
+    gainDb: 0
+  - id: voice.british_m
+    tags: [narrator, male, british, authoritative]
+    description_for_llm: Authoritative British male voice. Good for history, science and documentary style.
+    kokoro: { voice: bm_george, speed: 1.0 }
+    say: { voice: Daniel, rate: 172 }
+    gainDb: 0

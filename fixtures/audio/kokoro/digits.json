@@ -1,0 +1,204 @@
+{
+ "description": "Digits stay one token each (misaki expands them itself); the currency sign has no phonemes, hence no times.",
+ "text": "Revenue hit 2026 units and $4.5 million.",
+ "spoken": "Revenue hit 2026 units and $4.5 million.",
+ "response": {
+  "id": "r1",
+  "ok": true,
+  "sr": 24000,
+  "samples": 166800,
+  "phonemes": "ɹˈɛvənˌu hˈɪt twˈɛnti twˈɛnti sˈɪks jˈunəts ænd fˈɔɹ pɔɪnt fˈIv mˈɪljən.",
+  "pred_dur": [
+   5,
+   5,
+   4,
+   5,
+   5,
+   3,
+   2,
+   3,
+   4,
+   4,
+   6,
+   4,
+   5,
+   3,
+   4,
+   3,
+   6,
+   4,
+   5,
+   2,
+   3,
+   2,
+   4,
+   3,
+   6,
+   4,
+   5,
+   2,
+   3,
+   2,
+   4,
+   2,
+   4,
+   5,
+   4,
+   2,
+   4,
+   3,
+   4,
+   4,
+   2,
+   3,
+   3,
+   2,
+   4,
+   2,
+   2,
+   2,
+   4,
+   4,
+   4,
+   3,
+   5,
+   4,
+   4,
+   3,
+   5,
+   2,
+   3,
+   4,
+   4,
+   4,
+   5,
+   5,
+   4,
+   6,
+   4,
+   5,
+   5,
+   3,
+   3,
+   2,
+   8,
+   3
+  ],
+  "tokens": [
+   {
+    "text": "Revenue",
+    "ws": " ",
+    "start_ts": 0.05,
+    "end_ts": 0.875,
+    "phonemes": "ɹˈɛvənˌu"
+   },
+   {
+    "text": "hit",
+    "ws": " ",
+    "start_ts": 0.875,
+    "end_ts": 1.425,
+    "phonemes": "hˈɪt"
+   },
+   {
+    "text": "2026",
+    "ws": " ",
+    "start_ts": 1.425,
+    "end_ts": 3.4,
+    "phonemes": "twˈɛnti twˈɛnti sˈɪks"
+   },
+   {
+    "text": "units",
+    "ws": " ",
+    "start_ts": 3.4,
+    "end_ts": 4.025,
+    "phonemes": "jˈunəts"
+   },
+   {
+    "text": "and",
+    "ws": " ",
+    "start_ts": 4.025,
+    "end_ts": 4.275,
+    "phonemes": "ænd"
+   },
+   {
+    "text": "$",
+    "ws": "",
+    "start_ts": null,
+    "end_ts": null,
+    "phonemes": null
+   },
+   {
+    "text": "4.5",
+    "ws": " ",
+    "start_ts": 4.275,
+    "end_ts": 5.85,
+    "phonemes": "fˈɔɹ pɔɪnt fˈIv"
+   },
+   {
+    "text": "million",
+    "ws": "",
+    "start_ts": 5.85,
+    "end_ts": 6.6,
+    "phonemes": "mˈɪljən"
+   },
+   {
+    "text": ".",
+    "ws": "",
+    "start_ts": 6.6,
+    "end_ts": 6.8,
+    "phonemes": "."
+   }
+  ],
+  "graphemes": "Revenue hit 2026 units and $4.5 million.",
+  "chunks": [
+   {
+    "start": 0,
+    "samples": 166800,
+    "n_ps": 72,
+    "n_dur": 74
+   }
+  ],
+  "rtf": 0.21
+ },
+ "expected": {
+  "timing": "native",
+  "words": [
+   {
+    "i": 0,
+    "t0": 2400,
+    "t1": 42000
+   },
+   {
+    "i": 1,
+    "t0": 42000,
+    "t1": 68400
+   },
+   {
+    "i": 2,
+    "t0": 68400,
+    "t1": 163200
+   },
+   {
+    "i": 3,
+    "t0": 163200,
+    "t1": 193200
+   },
+   {
+    "i": 4,
+    "t0": 193200,
+    "t1": 205200
+   },
+   {
+    "i": 5,
+    "t0": 205200,
+    "t1": 280800
+   },
+   {
+    "i": 6,
+    "t0": 280800,
+    "t1": 316800
+   }
+  ],
+  "notes": []
+ }
+}

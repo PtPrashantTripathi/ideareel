@@ -32,4 +32,6 @@ export interface TtsEngine {
    */
   fingerprint(): string;
   synthesize(request: SynthRequest): Promise<SynthResult>;
+  /** Release what the engine holds (a worker process). Engines without resources omit it; callers use `await engine.close?.()`. */
+  close?(): Promise<void>;
 }

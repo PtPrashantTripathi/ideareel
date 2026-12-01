@@ -1,0 +1,149 @@
+{
+ "description": "misaki merges contractions into one token (\"don't\", \"it's\"); the comma is its own token.",
+ "text": "I don't think so, it's fine.",
+ "spoken": "I don't think so, it's fine.",
+ "response": {
+  "id": "r1",
+  "ok": true,
+  "sr": 24000,
+  "samples": 75600,
+  "phonemes": "ˌI dˈOnt θˈɪŋk sˈO, ɪts fˈIn.",
+  "pred_dur": [
+   5,
+   3,
+   5,
+   4,
+   2,
+   4,
+   6,
+   2,
+   3,
+   4,
+   4,
+   4,
+   5,
+   3,
+   4,
+   4,
+   2,
+   4,
+   6,
+   8,
+   4,
+   5,
+   3,
+   2,
+   4,
+   4,
+   4,
+   5,
+   2,
+   8,
+   3
+  ],
+  "tokens": [
+   {
+    "text": "I",
+    "ws": " ",
+    "start_ts": 0.05,
+    "end_ts": 0.3,
+    "phonemes": "ˌI"
+   },
+   {
+    "text": "don't",
+    "ws": " ",
+    "start_ts": 0.3,
+    "end_ts": 0.825,
+    "phonemes": "dˈOnt"
+   },
+   {
+    "text": "think",
+    "ws": " ",
+    "start_ts": 0.825,
+    "end_ts": 1.425,
+    "phonemes": "θˈɪŋk"
+   },
+   {
+    "text": "so",
+    "ws": "",
+    "start_ts": 1.425,
+    "end_ts": 1.775,
+    "phonemes": "sˈO"
+   },
+   {
+    "text": ",",
+    "ws": " ",
+    "start_ts": 1.775,
+    "end_ts": 2.025,
+    "phonemes": ","
+   },
+   {
+    "text": "it's",
+    "ws": " ",
+    "start_ts": 2.025,
+    "end_ts": 2.375,
+    "phonemes": "ɪts"
+   },
+   {
+    "text": "fine",
+    "ws": "",
+    "start_ts": 2.375,
+    "end_ts": 2.8,
+    "phonemes": "fˈIn"
+   },
+   {
+    "text": ".",
+    "ws": "",
+    "start_ts": 2.8,
+    "end_ts": 3,
+    "phonemes": "."
+   }
+  ],
+  "graphemes": "I don't think so, it's fine.",
+  "chunks": [
+   {
+    "start": 0,
+    "samples": 75600,
+    "n_ps": 29,
+    "n_dur": 31
+   }
+  ],
+  "rtf": 0.21
+ },
+ "expected": {
+  "timing": "native",
+  "words": [
+   {
+    "i": 0,
+    "t0": 2400,
+    "t1": 14400
+   },
+   {
+    "i": 1,
+    "t0": 14400,
+    "t1": 39600
+   },
+   {
+    "i": 2,
+    "t0": 39600,
+    "t1": 68400
+   },
+   {
+    "i": 3,
+    "t0": 68400,
+    "t1": 85200
+   },
+   {
+    "i": 4,
+    "t0": 97200,
+    "t1": 114000
+   },
+   {
+    "i": 5,
+    "t0": 114000,
+    "t1": 134400
+   }
+  ],
+  "notes": []
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "description": "A symbol-only word at the end of the line is interpolated in the trailing gap.",
+ "text": "Wait for it —",
+ "spoken": "Wait for it —",
+ "response": {
+  "id": "r1",
+  "ok": true,
+  "sr": 24000,
+  "samples": 37800,
+  "phonemes": "wˈAt fɔɹ ɪt —",
+  "pred_dur": [
+   5,
+   6,
+   4,
+   2,
+   3,
+   4,
+   4,
+   3,
+   5,
+   4,
+   5,
+   3,
+   4,
+   8,
+   3
+  ],
+  "tokens": [
+   {
+    "text": "Wait",
+    "ws": " ",
+    "start_ts": 0.05,
+    "end_ts": 0.475,
+    "phonemes": "wˈAt"
+   },
+   {
+    "text": "for",
+    "ws": " ",
+    "start_ts": 0.475,
+    "end_ts": 0.875,
+    "phonemes": "fɔɹ"
+   },
+   {
+    "text": "it",
+    "ws": " ",
+    "start_ts": 0.875,
+    "end_ts": 1.175,
+    "phonemes": "ɪt"
+   },
+   {
+    "text": "—",
+    "ws": "",
+    "start_ts": 1.175,
+    "end_ts": 1.425,
+    "phonemes": "—"
+   }
+  ],
+  "graphemes": "Wait for it —",
+  "chunks": [
+   {
+    "start": 0,
+    "samples": 37800,
+    "n_ps": 13,
+    "n_dur": 15
+   }
+  ],
+  "rtf": 0.21
+ },
+ "expected": {
+  "timing": "native",
+  "words": [
+   {
+    "i": 0,
+    "t0": 2400,
+    "t1": 22800
+   },
+   {
+    "i": 1,
+    "t0": 22800,
+    "t1": 42000
+   },
+   {
+    "i": 2,
+    "t0": 42000,
+    "t1": 56400
+   },
+   {
+    "i": 3,
+    "t0": 56400,
+    "t1": 75600,
+    "est": true
+   }
+  ],
+  "notes": []
+ }
+}

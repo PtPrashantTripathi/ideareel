@@ -1,0 +1,136 @@
+{
+ "description": "\"50%\" is spoken \"50 percent\" (two spoken words for one display word); the lone dash is a symbol-only word with no timing of its own.",
+ "text": "Rates rose 50% — fast",
+ "spoken": "Rates rose 50 percent — fast",
+ "response": {
+  "id": "r1",
+  "ok": true,
+  "sr": 24000,
+  "samples": 83400,
+  "phonemes": "ɹˈATs ɹˈOz fˈɪfti pəɹsˈɛnt — fˈæst",
+  "pred_dur": [
+   5,
+   5,
+   4,
+   2,
+   6,
+   2,
+   4,
+   5,
+   4,
+   6,
+   4,
+   4,
+   4,
+   4,
+   5,
+   4,
+   3,
+   2,
+   4,
+   4,
+   3,
+   5,
+   2,
+   4,
+   5,
+   2,
+   3,
+   4,
+   8,
+   4,
+   4,
+   4,
+   2,
+   2,
+   3,
+   3
+  ],
+  "tokens": [
+   {
+    "text": "Rates",
+    "ws": " ",
+    "start_ts": 0.05,
+    "end_ts": 0.575,
+    "phonemes": "ɹˈATs"
+   },
+   {
+    "text": "rose",
+    "ws": " ",
+    "start_ts": 0.575,
+    "end_ts": 1.15,
+    "phonemes": "ɹˈOz"
+   },
+   {
+    "text": "50",
+    "ws": " ",
+    "start_ts": 1.15,
+    "end_ts": 1.8,
+    "phonemes": "fˈɪfti"
+   },
+   {
+    "text": "percent",
+    "ws": " ",
+    "start_ts": 1.8,
+    "end_ts": 2.6,
+    "phonemes": "pəɹsˈɛnt"
+   },
+   {
+    "text": "—",
+    "ws": " ",
+    "start_ts": 2.6,
+    "end_ts": 2.9,
+    "phonemes": "—"
+   },
+   {
+    "text": "fast",
+    "ws": "",
+    "start_ts": 2.9,
+    "end_ts": 3.325,
+    "phonemes": "fˈæst"
+   }
+  ],
+  "graphemes": "Rates rose 50 percent — fast",
+  "chunks": [
+   {
+    "start": 0,
+    "samples": 83400,
+    "n_ps": 34,
+    "n_dur": 36
+   }
+  ],
+  "rtf": 0.21
+ },
+ "expected": {
+  "timing": "native",
+  "words": [
+   {
+    "i": 0,
+    "t0": 2400,
+    "t1": 27600
+   },
+   {
+    "i": 1,
+    "t0": 27600,
+    "t1": 55200
+   },
+   {
+    "i": 2,
+    "t0": 55200,
+    "t1": 124800
+   },
+   {
+    "i": 3,
+    "t0": 124800,
+    "t1": 139200,
+    "est": true
+   },
+   {
+    "i": 4,
+    "t0": 139200,
+    "t1": 159600
+   }
+  ],
+  "notes": []
+ }
+}

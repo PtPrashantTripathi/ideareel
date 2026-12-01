@@ -1,0 +1,6 @@
+# Top-level pins for the Kokoro voice venv (Python 3.10-3.12; ideareel uses /opt/homebrew/bin/python3.12 -> ~/.ideareel/venv).
+# torch is deliberately not pinned here: kokoro depends on it and pip picks the wheel for this machine. After the first working
+# install, `pip freeze` into requirements.lock.txt so the owner's machine reproduces the exact set.
+kokoro==0.9.4
+misaki[en]==0.9.4
+soundfile

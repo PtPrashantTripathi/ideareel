@@ -1,0 +1,100 @@
+{
+ "description": "A hyphenated word is ONE token.",
+ "text": "A state-of-the-art engine.",
+ "spoken": "A state-of-the-art engine.",
+ "response": {
+  "id": "r1",
+  "ok": true,
+  "sr": 24000,
+  "samples": 57600,
+  "phonemes": "ɐ stˈATəvðɪˈɑɹt ˈɛnʤən.",
+  "pred_dur": [
+   5,
+   4,
+   4,
+   2,
+   3,
+   4,
+   2,
+   6,
+   3,
+   5,
+   2,
+   5,
+   4,
+   5,
+   5,
+   3,
+   4,
+   4,
+   5,
+   2,
+   3,
+   3,
+   2,
+   8,
+   3
+  ],
+  "tokens": [
+   {
+    "text": "A",
+    "ws": " ",
+    "start_ts": 0.05,
+    "end_ts": 0.2,
+    "phonemes": "ɐ"
+   },
+   {
+    "text": "state-of-the-art",
+    "ws": " ",
+    "start_ts": 0.2,
+    "end_ts": 1.525,
+    "phonemes": "stˈATəvðɪˈɑɹt"
+   },
+   {
+    "text": "engine",
+    "ws": "",
+    "start_ts": 1.525,
+    "end_ts": 2.05,
+    "phonemes": "ˈɛnʤən"
+   },
+   {
+    "text": ".",
+    "ws": "",
+    "start_ts": 2.05,
+    "end_ts": 2.25,
+    "phonemes": "."
+   }
+  ],
+  "graphemes": "A state-of-the-art engine.",
+  "chunks": [
+   {
+    "start": 0,
+    "samples": 57600,
+    "n_ps": 23,
+    "n_dur": 25
+   }
+  ],
+  "rtf": 0.21
+ },
+ "expected": {
+  "timing": "native",
+  "words": [
+   {
+    "i": 0,
+    "t0": 2400,
+    "t1": 9600
+   },
+   {
+    "i": 1,
+    "t0": 9600,
+    "t1": 73200
+   },
+   {
+    "i": 2,
+    "t0": 73200,
+    "t1": 98400
+   }
+  ],
+  "notes": []
+ }
+}

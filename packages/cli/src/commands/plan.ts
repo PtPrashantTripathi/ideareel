@@ -21,7 +21,7 @@ import { formatDiags, type Context } from '../context.ts';
 import { CliError, EXIT } from '../errors.ts';
 import { MOCK_SECONDS, makeLlmClient, type LlmMode } from '../llm.ts';
 import { createEmptyProject, readJson, slugFromIdea, type ProjectPaths } from '../project.ts';
-import { runCompile, runRender, runVoice } from './stages.ts';
+import { applyNarratorVoice, runCompile, runRender, runVoice } from './stages.ts';
 
 // `plan` (idea -> storyboard) and `make` (idea -> reviewed storyboard -> voice -> timeline -> optionally video). The planner package does the
 // thinking; this file is glue: the brief, the model client, the spend gate, the fit loop around voice + compile, the review gate and exit codes.
@@ -42,6 +42,8 @@ export interface PlanCommandOptions {
 export interface MakeOptions extends PlanCommandOptions {
   formats: string;
   engine?: string | undefined;
+  /** narrator voice id (catalog), e.g. voice.deep_m; overrides the one the planner chose */
+  voice?: string | undefined;
   /** continue through render after the review gate */
   render: boolean;
   allowDevVoice: boolean;
@@ -179,6 +181,7 @@ export async function runMake(ctx: Context, o: MakeOptions): Promise<void> {
     return;
   }
 
+  if (o.voice) applyNarratorVoice(ctx, project, o.voice);
   let fitted: Awaited<ReturnType<typeof fitLoop>>;
   try {
     fitted = await fitLoop(ctx, prepared, engine, result);

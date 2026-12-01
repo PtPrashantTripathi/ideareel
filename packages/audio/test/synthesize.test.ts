@@ -341,11 +341,11 @@ describe('atomic writes', () => {
   });
 });
 
-describe('KokoroTts stub', () => {
+describe('KokoroTts without a voice setup', () => {
   it('fails clearly until the voice setup exists', async () => {
-    const kokoro = new KokoroTts();
+    const kokoro = new KokoroTts({ home: dirs.make() }); // an empty home: no venv, so the engine must say how to set it up
     expect(kokoro.id).toBe('kokoro');
     await expect(kokoro.synthesize({ text: 'hi', spoken: 'hi', voice, seed: 's' })).rejects.toThrow(/ideareel setup voice/);
-    await expect(synthesizeLine({ engine: kokoro, text: 'hi there', voice, seed: 's', cacheDir: dirs.make() })).rejects.toThrow(/M3/);
+    await expect(synthesizeLine({ engine: kokoro, text: 'hi there', voice, seed: 's', cacheDir: dirs.make() })).rejects.toThrow(/ideareel setup voice/);
   });
 });
