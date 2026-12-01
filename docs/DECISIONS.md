@@ -53,6 +53,8 @@ code is written. Full specs live in `docs/design/` (exported from the research a
 
 ## Operational decisions
 
+- 2026-12-01: **the repository root is `/Users/ptripathi/.personal/hobby/`** (moved up from `hobby/ideareel/` at the owner's request); the older design docs still mention the old path. Remote `origin` = `git@github.com:PtPrashantTripathi/ideareel.git` (not pushed yet).
+- 2026-12-01: twice the `dist/` folders inside `node_modules/` vanished (cause unknown, not ours); `pnpm install --frozen-lockfile --force` repairs it.
 - 2026-11-30: `git init` had to run outside the Claude Code sandbox (the sandbox blocks writing `.git/config` and
   `.git/hooks`). No commits yet; no remote.
 - 2026-11-30: the env template is `env.example` (no leading dot) because the assistant's permission settings block
