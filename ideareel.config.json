@@ -8,7 +8,7 @@
     "fallbacks": "off"
   },
   "voice": {
-    "engine": "say",
+    "engine": "kokoro",
     "device": "auto"
   },
   "render": {

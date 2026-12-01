@@ -22,7 +22,7 @@ export async function runWeb(ctx: Context, opts: { port?: number | undefined; ll
       // children inherit the environment (the API key from .env included) and the chosen model mode
       cli: { node: process.execPath, script: bin, env: { ...process.env, IDEAREEL_LLM: opts.llm } },
       info: {
-        engines: ['say', 'kokoro'],
+        engines: ['kokoro', 'say'],
         anthropicKeyPresent: opts.llm !== 'live' || hasAnthropicKey(),
         limits: { minS: ctx.config.duration.minS, maxS: ctx.config.duration.maxS, defaultS: ctx.config.duration.defaultS },
         model: ctx.config.llm.model,
