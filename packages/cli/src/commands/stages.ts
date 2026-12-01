@@ -338,7 +338,7 @@ export async function runRender(ctx: Context, project: ProjectPaths, opts: Rende
   const devVoice = devVoiceUsed(project);
   let master: MasterResult | undefined;
   for (const attempt of [0, 1]) {
-    master = await masterAudio({ stems: stems.files, totalSamples: timeline.audio.totalSamples, out: path.join(audioDir, 'master.wav'), ...(attempt === 1 ? { preLimiterTrimDb: -1 } : {}) });
+    master = await masterAudio({ stems: stems.files, totalSamples: timeline.audio.totalSamples, out: path.join(audioDir, 'master.wav'), preLimiterTrimDb: attempt === 0 ? -0.8 : -1.8 }); // a first ceiling a little lower than the plain recipe: Kokoro's peaks are higher than macOS say's
     writeJsonAtomic(path.join(audioDir, 'master.json'), master);
     ctx.say(`  master: ${master.loudness.integrated.toFixed(1)} LUFS, true peak ${master.loudness.truePeak.toFixed(1)} dBTP (${master.method}${attempt === 1 ? ', retry with a lower ceiling' : ''})`);
     for (const format of opts.formats) {
