@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const IGNORED_DIRS = new Set([
-  '.git', 'node_modules', '.ideareel', 'videos', '.pnpm-store', '.pnpm-cache', 'generated', 'coverage', 'dist', 'user-assets',
+  '.git', 'node_modules', 'Kokoro-82M', '.ideareel', 'videos', '.pnpm-store', '.pnpm-cache', 'generated', 'coverage', 'dist', 'user-assets',
 ]);
 
 export interface Limits {
