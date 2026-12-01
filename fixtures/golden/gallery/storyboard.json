@@ -1,0 +1,541 @@
+{
+  "schema": "ideareel.storyboard/1",
+  "meta": {
+    "title": "How Planes Stay Up",
+    "logline": "Four forces keep a hundred tons of metal in the sky.",
+    "style": "explainer",
+    "music_mood": "calm",
+    "palette": "pal.paper",
+    "idea": "how planes stay in the air",
+    "ask": "about 80 seconds",
+    "target_seconds": 80,
+    "provenance": {
+      "promptVersion": "hand-written",
+      "model": "none",
+      "effort": "none",
+      "catalogHash": "hand-written",
+      "schemaHash": "none",
+      "costUsd": 0,
+      "createdAt": "2026-11-30T00:00:00Z"
+    }
+  },
+  "cast": [
+    {
+      "id": "narr",
+      "name": "Narrator",
+      "role": "narrator",
+      "char": "none",
+      "variant": "default",
+      "voice": "voice.narrator_f"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "takeaway": "Planes stay up thanks to four forces.",
+      "bg": "bg.abstract",
+      "energy": "mid",
+      "transition_in": "tr.cut",
+      "hint": {
+        "words": 17,
+        "seconds": 6
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s1.1",
+          "layout": {
+            "template": "tpl.title",
+            "slots": {
+              "title": "How Planes Stay Up",
+              "subtitle": "The four forces behind every flight"
+            },
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s1.1.1",
+              "speaker": "narr",
+              "text": "Hundreds of tons of metal, {#a1}floating miles above the ground.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s1.1.2",
+              "speaker": "narr",
+              "text": "So {#a2}how does a plane stay up?",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "emphasize",
+              "target": "title",
+              "style": "pulse"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "subtitle"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "data",
+      "takeaway": "A jet cruises at about 900 kilometers per hour.",
+      "bg": "bg.paper",
+      "energy": "mid",
+      "transition_in": "tr.fade",
+      "hint": {
+        "words": 31,
+        "seconds": 10
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s2.1",
+          "layout": {
+            "template": "tpl.big_number",
+            "slots": {
+              "value": "900 km/h",
+              "label": "typical cruising speed",
+              "context": "Fast enough to cross a country in hours"
+            },
+            "props": [],
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s2.1.1",
+              "speaker": "narr",
+              "text": "A modern airliner cruises at {#a1}about nine hundred kilometers per hour.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s2.1.2",
+              "speaker": "narr",
+              "text": "That is {#a2}typical cruising speed for a passenger jet.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s2.1.3",
+              "speaker": "narr",
+              "text": "{#a3}Fast enough to cross a whole country in a few hours.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "value"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "label"
+            },
+            {
+              "at": "a3",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "context"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "explain",
+      "takeaway": "Lift, weight, thrust and drag.",
+      "bg": "bg.whiteboard",
+      "energy": "mid",
+      "transition_in": "tr.cut",
+      "hint": {
+        "words": 35,
+        "seconds": 12
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s3.1",
+          "layout": {
+            "template": "tpl.bullets",
+            "slots": {
+              "title": "Four forces on every plane",
+              "items": [
+                {
+                  "text": "Lift pulls the plane up",
+                  "icon": "icon.lucide.trending_up"
+                },
+                {
+                  "text": "Weight pulls it down",
+                  "icon": "icon.lucide.scale"
+                },
+                {
+                  "text": "Thrust pushes it forward",
+                  "icon": "icon.lucide.rocket"
+                },
+                {
+                  "text": "Drag slows it down",
+                  "icon": "icon.lucide.cloud"
+                }
+              ]
+            },
+            "props": []
+          },
+          "camera": {
+            "move": "cam.drift",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s3.1.1",
+              "speaker": "narr",
+              "text": "Every flying plane is in a tug of war between four forces.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s3.1.2",
+              "speaker": "narr",
+              "text": "{#a1}Lift pushes it up, and {#a2}weight pulls it down.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s3.1.3",
+              "speaker": "narr",
+              "text": "{#a3}Thrust from the engines drives it forward, while {#a4}drag from the air slows it.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item1"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item2"
+            },
+            {
+              "at": "a3",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item3"
+            },
+            {
+              "at": "a4",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item4"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "explain",
+      "takeaway": "Faster air has lower pressure.",
+      "bg": "bg.grid",
+      "energy": "low",
+      "transition_in": "tr.fade",
+      "hint": {
+        "words": 23,
+        "seconds": 8
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s4.1",
+          "layout": {
+            "template": "tpl.quote",
+            "slots": {
+              "quote": "Faster-moving air has lower pressure.",
+              "attribution": "Bernoulli's principle"
+            },
+            "props": [],
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s4.1.1",
+              "speaker": "narr",
+              "text": "A wing is shaped so that air flows faster over its top surface.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s4.1.2",
+              "speaker": "narr",
+              "text": "{#a1}Faster-moving air has lower pressure.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s4.1.3",
+              "speaker": "narr",
+              "text": "Scientists call this {#a2}Bernoulli's principle.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "emphasize",
+              "target": "quote",
+              "style": "highlight"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "attribution"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "explain",
+      "takeaway": "Lift is more than air pushed down.",
+      "bg": "bg.whiteboard",
+      "energy": "mid",
+      "transition_in": "tr.cut",
+      "hint": {
+        "words": 27,
+        "seconds": 9
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s5.1",
+          "layout": {
+            "template": "tpl.callout",
+            "slots": {
+              "kicker": "Myth",
+              "headline": "Wings do not just push air down",
+              "body": "Pressure differences and the downward turn of the air work together to create lift."
+            },
+            "props": [],
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s5.1.1",
+              "speaker": "narr",
+              "text": "A common myth says {#a1}wings simply push air downward.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s5.1.2",
+              "speaker": "narr",
+              "text": "{#a2}In truth, pressure differences and the way the wing turns the airflow work together.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s5.1.3",
+              "speaker": "narr",
+              "text": "{#a3}Both effects create lift.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "headline"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "body"
+            },
+            {
+              "at": "a3",
+              "sync": "on",
+              "act": "emphasize",
+              "target": "headline",
+              "style": "highlight"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "data",
+      "takeaway": "Jets cruise about eleven kilometers up.",
+      "bg": "bg.paper",
+      "energy": "mid",
+      "transition_in": "tr.fade",
+      "hint": {
+        "words": 33,
+        "seconds": 11
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s6.1",
+          "layout": {
+            "template": "tpl.big_number",
+            "slots": {
+              "value": "11 km",
+              "label": "typical cruising altitude",
+              "context": "Thin, cold air means less drag"
+            },
+            "props": [],
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s6.1.1",
+              "speaker": "narr",
+              "text": "Most jets fly {#a1}about eleven kilometers above the ground.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s6.1.2",
+              "speaker": "narr",
+              "text": "{#a2}That is the typical cruising altitude of a jet.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s6.1.3",
+              "speaker": "narr",
+              "text": "{#a3}Up there the air is thin and cold, which helps engines and wings work efficiently.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "value"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "label"
+            },
+            {
+              "at": "a3",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "context"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "outro",
+      "takeaway": "Four forces in balance keep a plane flying.",
+      "bg": "bg.abstract",
+      "energy": "low",
+      "transition_in": "tr.fade",
+      "hint": {
+        "words": 18,
+        "seconds": 6
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s7.1",
+          "layout": {
+            "template": "tpl.outro",
+            "slots": {
+              "headline": "Four forces, one clever wing",
+              "sub": "Lift, weight, thrust and drag",
+              "cta": "Keep looking up"
+            }
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s7.1.1",
+              "speaker": "narr",
+              "text": "{#a1}Lift, weight, thrust and drag, working in balance.",
+              "pause_after_ms": 500
+            },
+            {
+              "id": "s7.1.2",
+              "speaker": "narr",
+              "text": "{#a2}Next time you fly, you will know why it works.",
+              "pause_after_ms": 0
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "sub"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "cta"
+            }
+          ],
+          "hold_ms": 1000
+        }
+      ]
+    }
+  ]
+}

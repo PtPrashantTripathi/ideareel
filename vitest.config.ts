@@ -12,14 +12,14 @@ export default defineConfig({
           name: 'unit',
           environment: 'node',
           include: ['packages/*/test/**/*.test.ts', 'tools/**/*.test.ts'],
-          exclude: ['packages/*/test/render/**', 'packages/*/test/live/**', '**/node_modules/**'],
+          exclude: ['packages/*/test/render/**', 'packages/*/test/live/**', 'tools/**/*.render.test.ts', '**/node_modules/**'],
         },
       },
       {
         test: {
           name: 'render',
           environment: 'node',
-          include: ['packages/*/test/render/**/*.test.ts'],
+          include: ['packages/*/test/render/**/*.test.ts', 'tools/**/*.render.test.ts'],
           fileParallelism: false,
           testTimeout: 600_000,
           hookTimeout: 600_000,

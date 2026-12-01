@@ -1,0 +1,22 @@
+# Camera moves wrap the scene layers (background, props, actors); UI and captions never move with the camera.
+defaults:
+  kind: camera
+  schemaVersion: 1
+  version: '1'
+  license: LicenseRef-ideareel-original
+  source: original
+  author: ideareel
+  attribution_required: false
+  redistributable: true
+  files: []
+manifests:
+  - id: cam.hold
+    tags: [static, hold]
+    description_for_llm: Locked-off frame, no movement.
+    zoom: 0
+    pan: 0
+  - id: cam.drift
+    tags: [drift, slow, ken-burns]
+    description_for_llm: Barely perceptible slow push-in (about 3% over the shot) so the frame never feels frozen.
+    zoom: 0.03
+    pan: 0

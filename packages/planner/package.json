@@ -6,5 +6,10 @@
   "description": "Claude planner: LlmClient (live/replay/mock), digest, script + scene staging, validators, repair, fit loop",
   "exports": {
     ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ideareel/catalog": "workspace:*",
+    "@ideareel/contracts": "workspace:*",
+    "zod": "4.6.7"
   }
 }

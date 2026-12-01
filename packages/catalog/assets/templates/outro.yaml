@@ -1,0 +1,25 @@
+id: tpl.outro
+kind: template
+schemaVersion: 1
+version: '1'
+family: explainer
+tags: [ending, closing, recap, call-to-action]
+description_for_llm: Closing card with a headline, a short line below and an optional call to action.
+use_when: the last scene of a video
+avoid_when: anywhere except the end
+license: LicenseRef-ideareel-original
+source: original
+author: ideareel
+attribution_required: false
+redistributable: true
+files: []
+talkingHead: false
+usesBackground: true
+avoidRepeatWithin: 99
+slots:
+  headline: { kind: text, role: headline, maxChars: 50, maxLines: 2 }
+  sub: { kind: text, role: subtitle, maxChars: 60, maxLines: 2, optional: true }
+  cta: { kind: text, role: cta, maxChars: 30, maxLines: 1, optional: true }
+beatTargets: [headline, sub, cta]
+acts: [reveal, emphasize, sfx, camera]
+timing: { leadIn: 12, min: 90, tail: 24, beatTail: 24 }

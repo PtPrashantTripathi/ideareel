@@ -1,0 +1,14 @@
+{
+  "name": "@ideareel/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local web page: prompt box, progress, review, player. A thin shell over the CLI (spawns it with --json and streams its events)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ideareel/catalog": "workspace:*",
+    "@ideareel/contracts": "workspace:*"
+  }
+}

@@ -10,14 +10,16 @@
   },
   "scripts": {
     "ideareel": "node packages/cli/src/bin.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p packages/renderer/tsconfig.json",
     "lint": "eslint .",
     "test": "vitest run --project unit",
     "test:render": "vitest run --project render",
     "test:live": "IDEAREEL_LIVE=1 vitest run --project live",
     "catalog:build": "node packages/catalog/scripts/build-catalog.ts",
     "verify": "pnpm catalog:build && pnpm typecheck && pnpm lint && pnpm test && node tools/check-large-files.ts",
-    "spike:mix": "node spikes/sp3-mix/run.ts"
+    "spike:mix": "node spikes/sp3-mix/run.ts",
+    "spike:remotion": "node packages/renderer/spikes/sp1/run.ts",
+    "spike:throughput": "node packages/renderer/spikes/sp2/run.ts"
   },
   "devDependencies": {
     "@types/node": "26.6.11",

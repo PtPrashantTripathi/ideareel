@@ -1,0 +1,14 @@
+# Beat actions: the closed vocabulary shared by the storyboard schema, validators, compiler and renderer.
+# leadFrames is the ONE place the visual lead lives: the compiler subtracts it once for `sync: lead` anchors
+# (timeline beat frames are final; the interpreter does no lead math).
+schemaVersion: 1
+acts:
+  - { act: reveal, targetKind: slot, leadFrames: 3, defaultFrames: 10, spring: pop, defaultSfx: sfx.pop }
+  - { act: emphasize, targetKind: slot, valueEnum: [pulse, underline, highlight, shake], leadFrames: 2, defaultFrames: 12, spring: snappy }
+  - { act: pose, targetKind: actor, leadFrames: 3, defaultFrames: 12, spring: pose }
+  - { act: expr, targetKind: actor, leadFrames: 2, defaultFrames: 8, spring: pose }
+  - { act: look, targetKind: actor, leadFrames: 4, defaultFrames: 10, spring: gaze }
+  - { act: emote, targetKind: actor, leadFrames: 2, defaultFrames: 30, spring: bouncy }
+  - { act: point, targetKind: actor, leadFrames: 3, defaultFrames: 14, spring: pose }
+  - { act: sfx, targetKind: none, leadFrames: 0, defaultFrames: 0 }
+  - { act: camera, targetKind: none, leadFrames: 0, defaultFrames: 30, spring: soft }

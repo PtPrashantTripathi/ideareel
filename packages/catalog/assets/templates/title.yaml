@@ -1,0 +1,24 @@
+id: tpl.title
+kind: template
+schemaVersion: 1
+version: '1'
+family: explainer
+tags: [opening, title, intro, heading]
+description_for_llm: Big title card with an optional subtitle that fades up.
+use_when: the first scene of a video, or a chapter heading
+avoid_when: the middle of an explanation that needs detail or numbers
+license: LicenseRef-ideareel-original
+source: original
+author: ideareel
+attribution_required: false
+redistributable: true
+files: []
+talkingHead: false
+usesBackground: true
+avoidRepeatWithin: 99
+slots:
+  title: { kind: text, role: title, maxChars: 40, maxLines: 2 }
+  subtitle: { kind: text, role: subtitle, maxChars: 80, maxLines: 2, optional: true }
+beatTargets: [title, subtitle]
+acts: [reveal, emphasize, sfx, camera]
+timing: { leadIn: 12, min: 90, tail: 15, beatTail: 18 }

@@ -1,0 +1,25 @@
+id: tpl.callout
+kind: template
+schemaVersion: 1
+version: '1'
+family: explainer
+tags: [key-idea, takeaway, myth, fact, warning, tip, definition, highlight]
+description_for_llm: A bold coloured panel with a small kicker label (Key idea, Myth, Fun fact), a headline and a short explanation.
+use_when: one key idea, a myth versus fact, a warning, a tip or a takeaway should stand out from the rest of the video
+avoid_when: listing several parallel points (use bullets) or showing a single number (use big_number)
+license: LicenseRef-ideareel-original
+source: original
+author: ideareel
+attribution_required: false
+redistributable: true
+files: []
+talkingHead: false
+usesBackground: true
+avoidRepeatWithin: 2
+slots:
+  kicker: { kind: text, role: label, maxChars: 24, maxLines: 1, optional: true }
+  headline: { kind: text, role: headline, maxChars: 44, maxLines: 2 }
+  body: { kind: text, role: body, maxChars: 130, maxLines: 4, optional: true }
+beatTargets: [kicker, headline, body]
+acts: [reveal, emphasize, sfx, camera]
+timing: { leadIn: 12, min: 105, tail: 18, beatTail: 24 }

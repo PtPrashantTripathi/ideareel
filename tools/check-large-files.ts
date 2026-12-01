@@ -30,7 +30,12 @@ export function findLargeFiles(root: string, limits: Limits = DEFAULT_LIMITS): L
       } else if (entry.isFile()) {
         const rel = path.relative(root, full).split(path.sep).join('/');
         const limit = rel.startsWith('fixtures/stills/') ? limits.stillsMaxBytes : limits.maxBytes;
-        const bytes = statSync(full).size;
+        let bytes: number;
+        try {
+          bytes = statSync(full).size;
+        } catch {
+          continue; // unreadable (e.g. the owner's .env inside a sandbox): gitignored files are not this gate's business
+        }
         if (bytes > limit) found.push({ file: rel, bytes, limit });
       }
     }

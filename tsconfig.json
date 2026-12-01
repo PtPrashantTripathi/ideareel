@@ -8,5 +8,5 @@
     "spikes/**/*.ts",
     "vitest.config.ts"
   ],
-  "exclude": ["node_modules", "**/generated/**"]
+  "exclude": ["node_modules", "**/generated/**", "packages/renderer/**"]
 }

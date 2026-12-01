@@ -1,0 +1,25 @@
+id: tpl.big_number
+kind: template
+schemaVersion: 1
+version: '1'
+family: explainer
+tags: [number, statistic, figure, percentage, quantity, data, price]
+description_for_llm: One huge figure that pops in, with a label under it and an optional line of context.
+use_when: a single striking number, percentage, price, date or quantity is the point of the scene
+avoid_when: several numbers have to be compared (use bullets) or there is no figure
+license: LicenseRef-ideareel-original
+source: original
+author: ideareel
+attribution_required: false
+redistributable: true
+files: []
+talkingHead: false
+usesBackground: true
+avoidRepeatWithin: 2
+slots:
+  value: { kind: text, role: headline, maxChars: 8, maxLines: 1 }
+  label: { kind: text, role: label, maxChars: 40, maxLines: 2 }
+  context: { kind: text, role: body, maxChars: 70, maxLines: 2, optional: true }
+beatTargets: [value, label, context]
+acts: [reveal, emphasize, sfx, camera]
+timing: { leadIn: 12, min: 90, tail: 18, beatTail: 24 }

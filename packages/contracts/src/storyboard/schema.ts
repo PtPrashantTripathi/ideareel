@@ -48,7 +48,8 @@ export const BeatSchema = z.discriminatedUnion('act', [
     ...beatBase,
     act: z.literal('emphasize'),
     target: TargetIdSchema,
-    style: z.enum(['pulse', 'underline', 'highlight', 'shake']),
+    /** Validated against the catalog's beat_actions.yaml valueEnum (pulse | underline | highlight | shake), not hard-coded here. */
+    style: z.string().min(1),
   }),
   z.object({ ...beatBase, act: z.literal('pose'), who: CastIdSchema, value: z.string() }),
   z.object({ ...beatBase, act: z.literal('expr'), who: CastIdSchema, value: z.string() }),

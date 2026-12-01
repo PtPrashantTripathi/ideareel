@@ -4,6 +4,7 @@ import { homedir } from 'node:os';
 import net from 'node:net';
 import path from 'node:path';
 import { loadConfig } from './config.ts';
+import { hasAnthropicKey, type DotEnvResult } from './env.ts';
 
 // `ideareel doctor` - READ-ONLY environment checks. It never installs, downloads or writes anything,
 // never prints secret values (API key: presence only), and never sends a network request.
@@ -168,20 +169,30 @@ async function checkSay(run: Runner): Promise<Check> {
   return { id: 'say', status: 'ok', detail: `${voices.length} voices (dev/CI only; final renders refuse say audio)`, required: false };
 }
 
+/**
+ * The default render browser is Remotion's pinned Chrome Headless Shell (about 9x faster than a normal Chrome in SP2).
+ * An installed Google Chrome works as a slower fallback via render.browserExecutable.
+ */
 function checkChrome(root: string): Check {
-  const shell = path.join(root, 'node_modules', '.remotion', 'chrome-headless-shell');
+  // pnpm installs Remotion under packages/renderer, so the shell lives in that package's node_modules
+  const shellDirs = [
+    path.join(root, 'packages', 'renderer', 'node_modules', '.remotion', 'chrome-headless-shell'),
+    path.join(root, 'node_modules', '.remotion', 'chrome-headless-shell'),
+  ];
   const chrome = '/Applications/Google Chrome.app';
-  if (existsSync(shell)) return { id: 'chrome', status: 'ok', detail: 'Remotion Chrome Headless Shell present', required: false };
+  if (shellDirs.some((d) => existsSync(d))) {
+    return { id: 'chrome', status: 'ok', detail: 'Remotion Chrome Headless Shell present (pinned, default render browser)', required: false };
+  }
   if (existsSync(chrome)) {
     return {
       id: 'chrome',
-      status: 'ok',
-      detail: 'Google Chrome installed; Remotion can use it via render.browserExecutable, or download its pinned Headless Shell',
-      hint: 'Recommended: `ideareel setup browser` (asks first) for a reproducible pinned shell.',
+      status: 'warn',
+      detail: 'no Headless Shell yet; installed Google Chrome works as a ~9x slower fallback (render.browserExecutable)',
+      hint: 'Run `ideareel setup browser` (asks first; ~140 MB) for the fast, pinned shell.',
       required: false,
     };
   }
-  return { id: 'chrome', status: 'warn', detail: 'no Chrome found', hint: 'Run `ideareel setup browser` (asks first).', required: false };
+  return { id: 'chrome', status: 'warn', detail: 'no browser found', hint: 'Run `ideareel setup browser` (asks first).', required: false };
 }
 
 /** Remotion and every @remotion/* package must be exact-pinned to ONE version (Remotion 5 will break APIs). */
@@ -235,17 +246,19 @@ async function checkPortBinding(): Promise<Check> {
   };
 }
 
-function checkApiKey(env: NodeJS.ProcessEnv): Check {
+function checkApiKey(env: NodeJS.ProcessEnv, dotEnv: DotEnvResult | undefined): Check {
   // Presence only. The value is never printed, logged or stored.
-  return env.ANTHROPIC_API_KEY
-    ? { id: 'anthropic.key', status: 'ok', detail: 'ANTHROPIC_API_KEY is set (value not shown)', required: false }
-    : {
-        id: 'anthropic.key',
-        status: 'warn',
-        detail: 'ANTHROPIC_API_KEY not set (needed for plan/make; replay and mock modes work without it)',
-        hint: 'cp env.example .env and add your key, or export it in your shell.',
-        required: false,
-      };
+  if (hasAnthropicKey(env)) return { id: 'anthropic.key', status: 'ok', detail: 'ANTHROPIC_API_KEY is set (value not shown)', required: false };
+  return {
+    id: 'anthropic.key',
+    status: 'warn',
+    detail: 'ANTHROPIC_API_KEY not set (needed for plan/make; replay and mock modes work without it)',
+    hint:
+      dotEnv === 'unreadable'
+        ? '.env exists but could not be read from here (a sandbox blocks it); run this command in your own terminal, or export the key in your shell.'
+        : 'cp env.example .env and add your key, or export it in your shell.',
+    required: false,
+  };
 }
 
 function checkHomeState(home: string): Check {
@@ -273,6 +286,7 @@ async function checkWorkspace(): Promise<Check> {
     ['@ideareel/planner', () => import('@ideareel/planner')],
     ['@ideareel/audio', () => import('@ideareel/audio')],
     ['@ideareel/compiler', () => import('@ideareel/compiler')],
+    ['@ideareel/renderer', () => import('@ideareel/renderer')],
   ];
   const failures: string[] = [];
   for (const [name, load] of loaders) {
@@ -310,6 +324,8 @@ export interface DoctorOptions {
   env?: NodeJS.ProcessEnv;
   home?: string;
   nodeVersion?: string;
+  /** what loading .env did, so the key check can say "unreadable" instead of "not set" */
+  dotEnv?: DotEnvResult;
 }
 
 export async function runDoctor(opts: DoctorOptions): Promise<Check[]> {
@@ -338,7 +354,7 @@ export async function runDoctor(opts: DoctorOptions): Promise<Check[]> {
     checkChrome(opts.root),
     checkRemotionAlignment(opts.root),
     port,
-    checkApiKey(env),
+    checkApiKey(env, opts.dotEnv),
     checkHomeState(home),
     checkConfig(opts.root, env, home),
   ];

@@ -1,0 +1,39 @@
+# Backgrounds are procedural (drawn by the renderer from the palette); nothing is downloaded.
+defaults:
+  kind: background
+  schemaVersion: 1
+  version: '1'
+  license: LicenseRef-ideareel-original
+  source: original
+  author: ideareel
+  attribution_required: false
+  redistributable: true
+  files: []
+manifests:
+  - id: bg.paper
+    tags: [neutral, paper, clean, warm]
+    description_for_llm: Warm off-white paper with a faint texture. Safe default for any explainer.
+    layers:
+      - { id: paper, parallax: 0 }
+      - { id: specks, parallax: 0.2 }
+    busy: false
+  - id: bg.grid
+    tags: [neutral, grid, technical, notebook]
+    description_for_llm: Paper with a soft graph-paper grid. Good for technical, data or how-it-works topics.
+    layers:
+      - { id: paper, parallax: 0 }
+      - { id: grid, parallax: 0.3 }
+    busy: false
+  - id: bg.whiteboard
+    tags: [classroom, whiteboard, teaching, sketch, clean]
+    description_for_llm: A clean whiteboard in a thin frame with faint marker smudges. Good for teaching, definitions and step-by-step scenes.
+    layers:
+      - { id: board, parallax: 0 }
+      - { id: smudges, parallax: 0.15 }
+    busy: false
+  - id: bg.abstract
+    tags: [abstract, shapes, modern, colorful, playful, bold]
+    description_for_llm: Soft overlapping circles in the palette colours drifting slowly. Good for hooks, big ideas and conclusions.
+    layers:
+      - { id: shapes, parallax: 0.25 }
+    busy: false

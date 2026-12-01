@@ -1,0 +1,27 @@
+# Fonts ship as fontsource npm packages (SIL OFL 1.1), installed by packages/renderer. Keep the OFL text in THIRD_PARTY_LICENSES.md.
+defaults:
+  kind: font
+  schemaVersion: 1
+  version: '1'
+  license: OFL-1.1
+  licenseUrl: https://openfontlicense.org/open-font-license-official-text/
+  attribution_required: false
+  redistributable: true
+  files: []
+manifests:
+  - id: font.inter
+    tags: [sans, body, ui, neutral]
+    description_for_llm: Inter, a clean neutral sans-serif used for body text and UI.
+    family: Inter
+    npm: '@fontsource/inter'
+    weights: [400, 600, 700]
+    source: https://github.com/rsms/inter
+    author: The Inter Project Authors
+  - id: font.fredoka
+    tags: [rounded, display, friendly, titles]
+    description_for_llm: Fredoka, a friendly rounded display face used for titles and captions.
+    family: Fredoka
+    npm: '@fontsource/fredoka'
+    weights: [400, 600, 700]
+    source: https://github.com/hafontia-zz/Fredoka-Font
+    author: Milena Brandao, Hafontia

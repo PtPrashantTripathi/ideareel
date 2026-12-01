@@ -1,0 +1,60 @@
+# Design tokens shared by the compiler and the renderer. The catalog owns every shared number.
+# Sources: docs/design/03-renderer-catalog-characters.md (style system, slot/layout engine) and docs/design/04-integration.md.
+schemaVersion: 1
+fps: 30
+
+transitions:
+  minFrames: 8
+  maxFrames: 15
+  defaultFrames: 10
+
+# Caption limits per format. The compiler segments cues to these; the renderer draws them (ffmpeg here has no libass/drawtext).
+captions:
+  landscape: { maxLines: 2, maxChars: 42, fontPx: 48 }
+  portrait: { maxLines: 3, maxChars: 26, fontPx: 54 }
+
+# Safe margins in px (format-native coordinates). Portrait also reserves 12% extra at the bottom for platform UI.
+safeArea:
+  landscape: { marginX: 96, marginY: 54 }
+  portrait: { marginX: 54, marginY: 96 }
+
+# Named zones [x, y, width, height]. Characters stand on groundY; captions sit just below on the floor band.
+zones:
+  landscape:
+    content: [96, 54, 1728, 784]
+    captions: [210, 856, 1500, 148]
+    groundY: 838
+  portrait:
+    content: [54, 96, 972, 1138]
+    captions: [60, 1252, 960, 232]
+    groundY: 1234
+
+# Type scale (px). Text is fitted with fitText between min and max; it is never shrunk below min (overflow => shorten the text).
+type:
+  landscape:
+    title: { px: 104, min: 64, max: 120 }
+    h2: { px: 72, min: 52, max: 84 }
+    body: { px: 52, min: 44, max: 60 }
+    label: { px: 34, min: 28, max: 40 }
+  portrait:
+    title: { px: 92, min: 60, max: 108 }
+    h2: { px: 64, min: 48, max: 76 }
+    body: { px: 54, min: 46, max: 60 }
+    label: { px: 36, min: 30, max: 42 }
+
+# Palettes: bg, surface, ink, primary, accent, neutral. Ink on bg/surface is unit-tested for >= 4.5:1 contrast.
+palettes:
+  paper: { bg: '#FAF6EE', surface: '#FFFFFF', ink: '#1E2335', primary: '#2A5FE8', accent: '#FF8A3D', neutral: '#6B7385' }
+  midnight: { bg: '#12172B', surface: '#1D2440', ink: '#F3F5FB', primary: '#6EA8FF', accent: '#FFC857', neutral: '#9AA3BF' }
+  pop: { bg: '#FFD84D', surface: '#FFFFFF', ink: '#231942', primary: '#FF4F81', accent: '#2EC4B6', neutral: '#5E4B8B' }
+
+motion:
+  springs:
+    pop: { damping: 15, stiffness: 150 }
+    soft: { damping: 22, stiffness: 120 }
+    snappy: { damping: 26, stiffness: 260 }
+    bouncy: { damping: 10, stiffness: 140 }
+    pose: { damping: 18, stiffness: 170 }
+    gaze: { damping: 22, stiffness: 200 }
+  staggerFrames: 6
+  anticipationFrames: 4

@@ -40,7 +40,13 @@ The two renderer-agnostic contracts (Storyboard, ResolvedTimeline) live in `pack
 
 - `git init` / anything writing `.git/config` or `.git/hooks` fails inside the sandbox; run those outside it (with approval).
 - Commands cannot read `.env*` files; the CLI must degrade gracefully (warn) when it cannot.
-- Local port binding (render server, Studio, web page) needs `sandbox.network.allowLocalBinding` or an unsandboxed run.
+- Local port binding (render server, Studio, web page) needs `sandbox.network.allowLocalBinding` or an unsandboxed run, and
+  Chrome must run unsandboxed: every render/Studio/spike command that starts a browser is run with the sandbox disabled (the owner approves each).
+- macOS `say` (the dev voice) exits 0 with an empty file inside the sandbox; `ideareel voice --engine say` therefore runs unsandboxed too. The
+  `fake` engine (`--engine fake`) is pure and works anywhere.
+- Never start background load with `$!` lists in zsh (`kill $pids` does not word-split); kill explicit PIDs.
+- Render browser: Remotion's pinned Chrome Headless Shell (default; ~9x faster than the installed Chrome in SP2). Installed Chrome is a fallback only.
+  Always pass `colorSpace: 'bt709'` to `renderMedia` (otherwise JPEG capture yields full-range yuvj420p).
 - The default npm cache gives EPERM; use pnpm (its store and cache are project-local via `pnpm-workspace.yaml`) or
   `npm ... --cache "$TMPDIR/npm-cache"`.
 - zsh does not word-split unquoted variables: write `--store-dir "$PWD/.pnpm-store"`, never `$FLAGS` holding two words.

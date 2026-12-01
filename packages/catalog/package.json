@@ -5,6 +5,14 @@
   "type": "module",
   "description": "Node-safe catalog data: manifests, tokens, slot specs, license enforcement, generated ids/menu/digest (no React)",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./browser": "./generated/browser.ts"
+  },
+  "dependencies": {
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "lucide-static": "1.84.0"
   }
 }

@@ -1,0 +1,526 @@
+{
+  "schema": "ideareel.storyboard/1",
+  "meta": {
+    "title": "How a Bill Becomes Law",
+    "logline": "From a spark of an idea to the statute books, in six steps.",
+    "style": "explainer",
+    "music_mood": "calm",
+    "palette": "pal.paper",
+    "idea": "how a bill becomes law",
+    "ask": "about 90 seconds",
+    "target_seconds": 90,
+    "provenance": {
+      "promptVersion": "hand-written",
+      "model": "none",
+      "effort": "none",
+      "catalogHash": "hand-written",
+      "schemaHash": "none",
+      "costUsd": 0,
+      "createdAt": "2026-11-30T00:00:00Z"
+    }
+  },
+  "cast": [
+    {
+      "id": "narr",
+      "name": "Narrator",
+      "role": "narrator",
+      "char": "none",
+      "variant": "default",
+      "voice": "voice.narrator_f"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "takeaway": "Every law starts as an idea.",
+      "bg": "bg.paper",
+      "energy": "mid",
+      "transition_in": "tr.cut",
+      "hint": {
+        "words": 34,
+        "seconds": 11
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s1.1",
+          "layout": {
+            "template": "tpl.title",
+            "slots": {
+              "title": "How a Bill Becomes Law",
+              "subtitle": "From idea to the statute books"
+            },
+            "actors": []
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s1.1.1",
+              "speaker": "narr",
+              "text": "Every law you live under {#a1}started as an idea.",
+              "pause_after_ms": 500
+            },
+            {
+              "id": "s1.1.2",
+              "speaker": "narr",
+              "text": "Here is the journey that idea takes {#a2}through Congress.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s1.1.3",
+              "speaker": "narr",
+              "text": "Follow along and you will see every step, from the first sponsor to the final signature.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "on",
+              "act": "emphasize",
+              "target": "title",
+              "style": "pulse"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "subtitle"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "explain",
+      "takeaway": "A bill is sponsored, numbered and sent to committee.",
+      "bg": "bg.grid",
+      "energy": "mid",
+      "transition_in": "tr.fade",
+      "hint": {
+        "words": 44,
+        "seconds": 15
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s2.1",
+          "layout": {
+            "template": "tpl.bullets",
+            "slots": {
+              "title": "Where bills begin",
+              "items": [
+                {
+                  "text": "A member of Congress sponsors it",
+                  "icon": "icon.lucide.landmark"
+                },
+                {
+                  "text": "Voters and groups pitch ideas",
+                  "icon": "icon.lucide.users"
+                },
+                {
+                  "text": "It gets a number and a committee",
+                  "icon": "icon.lucide.file_text"
+                }
+              ]
+            },
+            "props": []
+          },
+          "camera": {
+            "move": "cam.drift",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s2.1.1",
+              "speaker": "narr",
+              "text": "A bill starts when a {#a1}member of Congress sponsors it.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s2.1.2",
+              "speaker": "narr",
+              "text": "The idea itself can come from {#a2}voters and advocacy groups, or even the White House.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s2.1.3",
+              "speaker": "narr",
+              "text": "Only members of Congress can formally introduce it, though.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s2.1.4",
+              "speaker": "narr",
+              "text": "Once introduced, it is {#a3}numbered and sent to a committee.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item1"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item2"
+            },
+            {
+              "at": "a3",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item3"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "explain",
+      "takeaway": "Committees study, amend and vote, and many bills stop here.",
+      "bg": "bg.grid",
+      "energy": "mid",
+      "transition_in": "tr.cut",
+      "hint": {
+        "words": 59,
+        "seconds": 20
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s3.1",
+          "layout": {
+            "template": "tpl.bullets",
+            "slots": {
+              "title": "Committees do the heavy lifting",
+              "items": [
+                {
+                  "text": "Experts and the public testify",
+                  "icon": "icon.lucide.users"
+                },
+                {
+                  "text": "Members debate and amend the text",
+                  "icon": "icon.lucide.message_circle"
+                },
+                {
+                  "text": "A vote decides if it moves on",
+                  "icon": "icon.lucide.vote"
+                }
+              ]
+            },
+            "props": []
+          },
+          "camera": {
+            "move": "cam.drift",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s3.1.1",
+              "speaker": "narr",
+              "text": "Committees do the heavy lifting.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s3.1.2",
+              "speaker": "narr",
+              "text": "Each one is a small group of members that specializes in a single subject.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s3.1.3",
+              "speaker": "narr",
+              "text": "They {#a1}hear from experts and the public, {#a2}debate and amend the text, and finally {#a3}vote on whether the bill moves forward.",
+              "pause_after_ms": 500
+            },
+            {
+              "id": "s3.1.4",
+              "speaker": "narr",
+              "text": "In fact, most bills never make it out of this stage, which is why committees hold so much power.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item1"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item2"
+            },
+            {
+              "at": "a3",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item3"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "explain",
+      "takeaway": "Both chambers must pass the same text.",
+      "bg": "bg.paper",
+      "energy": "mid",
+      "transition_in": "tr.fade",
+      "hint": {
+        "words": 43,
+        "seconds": 14
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s4.1",
+          "layout": {
+            "template": "tpl.bullets",
+            "slots": {
+              "title": "Both chambers must agree",
+              "items": [
+                {
+                  "text": "The House votes",
+                  "icon": "icon.lucide.building_2"
+                },
+                {
+                  "text": "The Senate votes",
+                  "icon": "icon.lucide.landmark"
+                },
+                {
+                  "text": "Differences are reconciled",
+                  "icon": "icon.lucide.scale"
+                }
+              ]
+            },
+            "props": []
+          },
+          "camera": {
+            "move": "cam.drift",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s4.1.1",
+              "speaker": "narr",
+              "text": "Next, the full {#a1}House of Representatives votes, and then the {#a2}Senate does the same.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s4.1.2",
+              "speaker": "narr",
+              "text": "If their versions differ, a conference committee {#a3}reconciles the two into one text.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s4.1.3",
+              "speaker": "narr",
+              "text": "Every one of these steps is a chance for a bill to change, stall, or disappear.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item1"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item2"
+            },
+            {
+              "at": "a3",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item3"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "explain",
+      "takeaway": "The President signs or vetoes; Congress can override a veto.",
+      "bg": "bg.grid",
+      "energy": "high",
+      "transition_in": "tr.cut",
+      "hint": {
+        "words": 44,
+        "seconds": 15
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s5.1",
+          "layout": {
+            "template": "tpl.bullets",
+            "slots": {
+              "title": "The President decides",
+              "items": [
+                {
+                  "text": "Sign it and it becomes law",
+                  "icon": "icon.lucide.circle_check"
+                },
+                {
+                  "text": "Veto it and it goes back",
+                  "icon": "icon.lucide.arrow_right"
+                },
+                {
+                  "text": "Two thirds can override a veto",
+                  "icon": "icon.lucide.vote"
+                }
+              ]
+            },
+            "props": []
+          },
+          "camera": {
+            "move": "cam.drift",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s5.1.1",
+              "speaker": "narr",
+              "text": "Finally, the bill lands on the President's desk.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s5.1.2",
+              "speaker": "narr",
+              "text": "The President can {#a1}sign it into law, or {#a2}veto it.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s5.1.3",
+              "speaker": "narr",
+              "text": "Congress can still {#a3}override a veto, but only with a two-thirds vote in both chambers.",
+              "pause_after_ms": 250
+            },
+            {
+              "id": "s5.1.4",
+              "speaker": "narr",
+              "text": "It is the final and most dramatic step on the journey.",
+              "pause_after_ms": 800
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item1"
+            },
+            {
+              "at": "a2",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item2"
+            },
+            {
+              "at": "a3",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "item3"
+            }
+          ],
+          "hold_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "outro",
+      "takeaway": "Idea, committee, two chambers, a signature.",
+      "bg": "bg.paper",
+      "energy": "low",
+      "transition_in": "tr.fade",
+      "hint": {
+        "words": 23,
+        "seconds": 8
+      },
+      "locked": false,
+      "hash": "",
+      "shots": [
+        {
+          "id": "s6.1",
+          "layout": {
+            "template": "tpl.outro",
+            "slots": {
+              "headline": "That is how a bill becomes law",
+              "sub": "Idea, committee, two votes, a signature",
+              "cta": "Follow the next one"
+            }
+          },
+          "camera": {
+            "move": "cam.hold",
+            "focus": "full"
+          },
+          "lines": [
+            {
+              "id": "s6.1.1",
+              "speaker": "narr",
+              "text": "Idea, {#a1}committee, two chambers, and a {#a2}signature.",
+              "pause_after_ms": 500
+            },
+            {
+              "id": "s6.1.2",
+              "speaker": "narr",
+              "text": "That is how a bill becomes law. {#a3}Now you know where to follow the next one.",
+              "pause_after_ms": 0
+            }
+          ],
+          "beats": [
+            {
+              "at": "a1",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "sub"
+            },
+            {
+              "at": "a2",
+              "sync": "on",
+              "act": "emphasize",
+              "target": "sub",
+              "style": "highlight"
+            },
+            {
+              "at": "a3",
+              "sync": "lead",
+              "act": "reveal",
+              "target": "cta"
+            }
+          ],
+          "hold_ms": 1000
+        }
+      ]
+    }
+  ]
+}

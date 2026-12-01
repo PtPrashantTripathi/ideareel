@@ -1,0 +1,24 @@
+id: tpl.quote
+kind: template
+schemaVersion: 1
+version: '1'
+family: explainer
+tags: [quote, principle, saying, statement, definition, rule]
+description_for_llm: A big quotation mark, one memorable sentence and an optional attribution line.
+use_when: a principle, a famous saying, a rule of thumb or a definition deserves to be read in full
+avoid_when: the sentence is long, technical or needs several parts (use bullets or a callout)
+license: LicenseRef-ideareel-original
+source: original
+author: ideareel
+attribution_required: false
+redistributable: true
+files: []
+talkingHead: false
+usesBackground: true
+avoidRepeatWithin: 3
+slots:
+  quote: { kind: text, role: body, maxChars: 130, maxLines: 4 }
+  attribution: { kind: text, role: label, maxChars: 48, maxLines: 1, optional: true }
+beatTargets: [quote, attribution]
+acts: [reveal, emphasize, sfx, camera]
+timing: { leadIn: 12, min: 105, tail: 18, beatTail: 24 }

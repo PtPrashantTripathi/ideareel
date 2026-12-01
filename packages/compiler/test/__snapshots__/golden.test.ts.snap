@@ -1,0 +1,870 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden explainer (6 scenes, fabricated facts, real catalog) > matches the golden snapshot 1`] = `
+{
+  "cueCounts": {
+    "landscape": 26,
+    "portrait": 30,
+  },
+  "diagnosticCodes": [
+    [
+      "GAP_EXTENDED",
+      3,
+    ],
+  ],
+  "digest": "10432b0d6093925ce2f638594a19e0d15d2736e9948980311f9329e0b8903b71",
+  "duck": [
+    [
+      0,
+      0,
+    ],
+    [
+      7,
+      0,
+    ],
+    [
+      12,
+      -8,
+    ],
+    [
+      370,
+      -8,
+    ],
+    [
+      382,
+      0,
+    ],
+    [
+      399,
+      0,
+    ],
+    [
+      404,
+      -8,
+    ],
+    [
+      878,
+      -8,
+    ],
+    [
+      890,
+      0,
+    ],
+    [
+      897,
+      0,
+    ],
+    [
+      902,
+      -8,
+    ],
+    [
+      1509,
+      -8,
+    ],
+    [
+      1521,
+      0,
+    ],
+    [
+      1538,
+      0,
+    ],
+    [
+      1543,
+      -8,
+    ],
+    [
+      1996,
+      -8,
+    ],
+    [
+      2008,
+      0,
+    ],
+    [
+      2015,
+      0,
+    ],
+    [
+      2020,
+      -8,
+    ],
+    [
+      2467,
+      -8,
+    ],
+    [
+      2479,
+      0,
+    ],
+    [
+      2499,
+      0,
+    ],
+    [
+      2504,
+      -8,
+    ],
+    [
+      2738,
+      -8,
+    ],
+    [
+      2750,
+      0,
+    ],
+    [
+      2768,
+      0,
+    ],
+  ],
+  "fit": {
+    "actualS": 92.26666666666667,
+    "devPct": 2.5185185185185177,
+    "scenes": [
+      {
+        "frames": 395,
+        "id": "s1",
+        "voiceSeconds": 11.1,
+        "words": 34,
+      },
+      {
+        "frames": 508,
+        "id": "s2",
+        "voiceSeconds": 14.94,
+        "words": 44,
+      },
+      {
+        "frames": 641,
+        "id": "s3",
+        "voiceSeconds": 19.14,
+        "words": 59,
+      },
+      {
+        "frames": 487,
+        "id": "s4",
+        "voiceSeconds": 14.52,
+        "words": 43,
+      },
+      {
+        "frames": 481,
+        "id": "s5",
+        "voiceSeconds": 14.04,
+        "words": 44,
+      },
+      {
+        "frames": 286,
+        "id": "s6",
+        "voiceSeconds": 7.26,
+        "words": 23,
+      },
+    ],
+    "status": "ok",
+    "targetS": 90,
+    "wpsByVoice": {
+      "voice.narrator_f": 3.049,
+    },
+  },
+  "landscapeCues": [
+    {
+      "cast": "narr",
+      "from": 10,
+      "lines": [
+        "Every law you live under",
+        "started as an idea.",
+      ],
+      "n": 1,
+      "to": 98,
+      "w": [
+        0,
+        8,
+      ],
+    },
+    {
+      "cast": "narr",
+      "from": 105,
+      "lines": [
+        "Here is the journey that",
+        "idea takes through Congress.",
+      ],
+      "n": 2,
+      "to": 209,
+      "w": [
+        9,
+        17,
+      ],
+    },
+    {
+      "cast": "narr",
+      "from": 209,
+      "lines": [
+        "Follow along and you will see every step,",
+      ],
+      "n": 3,
+      "to": 286,
+      "w": [
+        18,
+        25,
+      ],
+    },
+    {
+      "cast": "narr",
+      "from": 286,
+      "lines": [
+        "from the first sponsor",
+        "to the final signature.",
+      ],
+      "n": 4,
+      "to": 376,
+      "w": [
+        26,
+        33,
+      ],
+    },
+    {
+      "cast": "narr",
+      "from": 402,
+      "lines": [
+        "A bill starts when a member",
+        "of Congress sponsors it.",
+      ],
+      "n": 5,
+      "to": 504,
+      "w": [
+        34,
+        43,
+      ],
+    },
+    {
+      "cast": "narr",
+      "from": 504,
+      "lines": [
+        "The idea itself can come from voters and",
+        "advocacy groups, or even the White House.",
+      ],
+      "n": 6,
+      "to": 660,
+      "w": [
+        44,
+        58,
+      ],
+    },
+  ],
+  "music": [
+    {
+      "asset": "music.calm_1",
+      "duck": true,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 30,
+      "file": "audio/music.calm_1.wav",
+      "from": 0,
+      "gainDb": 0,
+      "loop": "seamless",
+      "to": 2768,
+      "xfadeFrames": 0,
+    },
+  ],
+  "narrationOffsets": [
+    [
+      "s1.1.1",
+      19200,
+      126720,
+      0,
+    ],
+    [
+      "s1.1.2",
+      171200,
+      152640,
+      0,
+    ],
+    [
+      "s1.1.3",
+      337600,
+      253440,
+      0,
+    ],
+    [
+      "s2.1.1",
+      646400,
+      149760,
+      0,
+    ],
+    [
+      "s2.1.2",
+      809600,
+      236160,
+      0,
+    ],
+    [
+      "s2.1.3",
+      1059200,
+      169920,
+      0,
+    ],
+    [
+      "s2.1.4",
+      1243200,
+      161280,
+      0,
+    ],
+    [
+      "s3.1.1",
+      1443200,
+      92160,
+      0,
+    ],
+    [
+      "s3.1.2",
+      1548800,
+      213120,
+      0,
+    ],
+    [
+      "s3.1.3",
+      1776000,
+      336960,
+      0,
+    ],
+    [
+      "s3.1.4",
+      2137600,
+      276480,
+      0,
+    ],
+    [
+      "s4.1.1",
+      2468800,
+      233280,
+      0,
+    ],
+    [
+      "s4.1.2",
+      2715200,
+      236160,
+      0,
+    ],
+    [
+      "s4.1.3",
+      2964800,
+      227520,
+      0,
+    ],
+    [
+      "s5.1.1",
+      3232000,
+      138240,
+      0,
+    ],
+    [
+      "s5.1.2",
+      3384000,
+      135360,
+      0,
+    ],
+    [
+      "s5.1.3",
+      3532800,
+      244800,
+      0,
+    ],
+    [
+      "s5.1.4",
+      3790400,
+      155520,
+      0,
+    ],
+    [
+      "s6.1.1",
+      4006400,
+      135360,
+      0,
+    ],
+    [
+      "s6.1.2",
+      4166400,
+      213120,
+      0,
+    ],
+  ],
+  "portraitCues": [
+    {
+      "cast": "narr",
+      "from": 10,
+      "lines": [
+        "Every law you live under",
+        "started as an idea.",
+      ],
+      "n": 1,
+      "to": 98,
+      "w": [
+        0,
+        8,
+      ],
+    },
+    {
+      "cast": "narr",
+      "from": 105,
+      "lines": [
+        "Here is the journey",
+        "that idea takes",
+        "through Congress.",
+      ],
+      "n": 2,
+      "to": 209,
+      "w": [
+        9,
+        17,
+      ],
+    },
+    {
+      "cast": "narr",
+      "from": 209,
+      "lines": [
+        "Follow along and you",
+        "will see every step,",
+      ],
+      "n": 3,
+      "to": 286,
+      "w": [
+        18,
+        25,
+      ],
+    },
+    {
+      "cast": "narr",
+      "from": 286,
+      "lines": [
+        "from the first sponsor",
+        "to the final signature.",
+      ],
+      "n": 4,
+      "to": 376,
+      "w": [
+        26,
+        33,
+      ],
+    },
+    {
+      "cast": "narr",
+      "from": 402,
+      "lines": [
+        "A bill starts when a",
+        "member of Congress",
+        "sponsors it.",
+      ],
+      "n": 5,
+      "to": 504,
+      "w": [
+        34,
+        43,
+      ],
+    },
+    {
+      "cast": "narr",
+      "from": 504,
+      "lines": [
+        "The idea itself can",
+        "come from voters and",
+        "advocacy groups,",
+      ],
+      "n": 6,
+      "to": 610,
+      "w": [
+        44,
+        53,
+      ],
+    },
+  ],
+  "scenes": [
+    {
+      "frames": 395,
+      "from": 0,
+      "id": "s1",
+      "shots": [
+        {
+          "beats": [
+            [
+              57,
+              "emphasize",
+              "title",
+              "word",
+            ],
+            [
+              168,
+              "reveal",
+              "subtitle",
+              "word",
+            ],
+          ],
+          "contentFrom": 12,
+          "contentTo": 370,
+          "frames": 395,
+          "from": 0,
+          "id": "s1.1",
+          "lines": [
+            [
+              "s1.1.1",
+              12,
+              92,
+            ],
+            [
+              "s1.1.2",
+              107,
+              203,
+            ],
+            [
+              "s1.1.3",
+              211,
+              370,
+            ],
+          ],
+        },
+      ],
+      "transitionIn": null,
+    },
+    {
+      "frames": 508,
+      "from": 385,
+      "id": "s2",
+      "shots": [
+        {
+          "beats": [
+            [
+              438,
+              "reveal",
+              "item1",
+              "word",
+            ],
+            [
+              557,
+              "reveal",
+              "item2",
+              "word",
+            ],
+            [
+              815,
+              "reveal",
+              "item3",
+              "word",
+            ],
+          ],
+          "contentFrom": 404,
+          "contentTo": 878,
+          "frames": 508,
+          "from": 385,
+          "id": "s2.1",
+          "lines": [
+            [
+              "s2.1.1",
+              404,
+              498,
+            ],
+            [
+              "s2.1.2",
+              506,
+              654,
+            ],
+            [
+              "s2.1.3",
+              662,
+              769,
+            ],
+            [
+              "s2.1.4",
+              777,
+              878,
+            ],
+          ],
+        },
+      ],
+      "transitionIn": {
+        "frames": 10,
+        "id": "tr.fade",
+      },
+    },
+    {
+      "frames": 641,
+      "from": 893,
+      "id": "s3",
+      "shots": [
+        {
+          "beats": [
+            [
+              1116,
+              "reveal",
+              "item1",
+              "word",
+            ],
+            [
+              1177,
+              "reveal",
+              "item2",
+              "word",
+            ],
+            [
+              1247,
+              "reveal",
+              "item3",
+              "word",
+            ],
+          ],
+          "contentFrom": 902,
+          "contentTo": 1509,
+          "frames": 641,
+          "from": 893,
+          "id": "s3.1",
+          "lines": [
+            [
+              "s3.1.1",
+              902,
+              960,
+            ],
+            [
+              "s3.1.2",
+              968,
+              1102,
+            ],
+            [
+              "s3.1.3",
+              1110,
+              1321,
+            ],
+            [
+              "s3.1.4",
+              1336,
+              1509,
+            ],
+          ],
+        },
+      ],
+      "transitionIn": null,
+    },
+    {
+      "frames": 487,
+      "from": 1524,
+      "id": "s4",
+      "shots": [
+        {
+          "beats": [
+            [
+              1567,
+              "reveal",
+              "item1",
+              "word",
+            ],
+            [
+              1648,
+              "reveal",
+              "item2",
+              "word",
+            ],
+            [
+              1782,
+              "reveal",
+              "item3",
+              "word",
+            ],
+          ],
+          "contentFrom": 1543,
+          "contentTo": 1996,
+          "frames": 487,
+          "from": 1524,
+          "id": "s4.1",
+          "lines": [
+            [
+              "s4.1.1",
+              1543,
+              1689,
+            ],
+            [
+              "s4.1.2",
+              1697,
+              1845,
+            ],
+            [
+              "s4.1.3",
+              1853,
+              1996,
+            ],
+          ],
+        },
+      ],
+      "transitionIn": {
+        "frames": 10,
+        "id": "tr.fade",
+      },
+    },
+    {
+      "frames": 481,
+      "from": 2011,
+      "id": "s5",
+      "shots": [
+        {
+          "beats": [
+            [
+              2144,
+              "reveal",
+              "item1",
+              "word",
+            ],
+            [
+              2182,
+              "reveal",
+              "item2",
+              "word",
+            ],
+            [
+              2239,
+              "reveal",
+              "item3",
+              "word",
+            ],
+          ],
+          "contentFrom": 2020,
+          "contentTo": 2467,
+          "frames": 481,
+          "from": 2011,
+          "id": "s5.1",
+          "lines": [
+            [
+              "s5.1.1",
+              2020,
+              2107,
+            ],
+            [
+              "s5.1.2",
+              2115,
+              2200,
+            ],
+            [
+              "s5.1.3",
+              2208,
+              2361,
+            ],
+            [
+              "s5.1.4",
+              2369,
+              2467,
+            ],
+          ],
+        },
+      ],
+      "transitionIn": null,
+    },
+    {
+      "frames": 286,
+      "from": 2482,
+      "id": "s6",
+      "shots": [
+        {
+          "beats": [
+            [
+              2511,
+              "reveal",
+              "sub",
+              "word",
+            ],
+            [
+              2570,
+              "emphasize",
+              "sub",
+              "word",
+            ],
+            [
+              2658,
+              "reveal",
+              "cta",
+              "word",
+            ],
+          ],
+          "contentFrom": 2504,
+          "contentTo": 2738,
+          "frames": 286,
+          "from": 2482,
+          "id": "s6.1",
+          "lines": [
+            [
+              "s6.1.1",
+              2504,
+              2589,
+            ],
+            [
+              "s6.1.2",
+              2604,
+              2738,
+            ],
+          ],
+        },
+      ],
+      "transitionIn": {
+        "frames": 10,
+        "id": "tr.fade",
+      },
+    },
+  ],
+  "sfx": [
+    [
+      "sfx.pop",
+      268608,
+    ],
+    [
+      "sfx.pop",
+      700608,
+    ],
+    [
+      "sfx.pop",
+      891008,
+    ],
+    [
+      "sfx.pop",
+      1303808,
+    ],
+    [
+      "sfx.pop",
+      1785408,
+    ],
+    [
+      "sfx.pop",
+      1883008,
+    ],
+    [
+      "sfx.pop",
+      1995008,
+    ],
+    [
+      "sfx.pop",
+      2507008,
+    ],
+    [
+      "sfx.pop",
+      2636608,
+    ],
+    [
+      "sfx.pop",
+      2851008,
+    ],
+    [
+      "sfx.pop",
+      3430208,
+    ],
+    [
+      "sfx.pop",
+      3491008,
+    ],
+    [
+      "sfx.pop",
+      3582208,
+    ],
+    [
+      "sfx.pop",
+      4017408,
+    ],
+    [
+      "sfx.pop",
+      4252608,
+    ],
+  ],
+  "totalFrames": 2768,
+}
+`;

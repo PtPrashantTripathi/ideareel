@@ -1,0 +1,25 @@
+# Voice presets. Claude only ever sees the ids; the audio package maps them to engine settings.
+# kokoro: Kokoro-82M voice id + speed (M3). say: macOS `say` voice + words-per-minute rate (dev/CI only; final renders refuse say audio).
+defaults:
+  kind: voice
+  schemaVersion: 1
+  version: '1'
+  license: LicenseRef-ideareel-original
+  source: original
+  author: ideareel
+  attribution_required: false
+  redistributable: true
+  files: []
+manifests:
+  - id: voice.narrator_f
+    tags: [narrator, female, warm, clear]
+    description_for_llm: Warm, clear female narrator. Default explainer voice.
+    kokoro: { voice: af_heart, speed: 1.0 }
+    say: { voice: Samantha, rate: 175 }
+    gainDb: 0
+  - id: voice.narrator_m
+    tags: [narrator, male, steady, calm]
+    description_for_llm: Steady, calm male narrator.
+    kokoro: { voice: am_michael, speed: 1.0 }
+    say: { voice: Alex, rate: 175 }
+    gainDb: 0

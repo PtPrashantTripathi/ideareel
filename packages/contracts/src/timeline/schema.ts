@@ -128,6 +128,7 @@ export const AudioPlanSchema = z.object({
   /** Piecewise-linear duck envelope: [frame, dB <= 0]. */
   duck: z.array(z.tuple([Frame, z.number().max(0)])),
   sfx: z.array(z.object({ asset: z.string(), file: z.string(), offset: z.number().int().nonnegative(), gainDb: z.number(), src: z.string() })),
+  /** The delivered target of the final file. The master WAV aims 0.6 dB lower on true peak (-2.1) so the AAC file lands below this. */
   master: z.object({ lufs: z.literal(-14), tp: z.literal(-1.5) }),
 });
 

@@ -6,5 +6,9 @@
   "description": "Pure timeline compiler: Storyboard + utterance facts -> ResolvedTimeline (integer frames, no IO)",
   "exports": {
     ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ideareel/catalog": "workspace:*",
+    "@ideareel/contracts": "workspace:*"
   }
 }

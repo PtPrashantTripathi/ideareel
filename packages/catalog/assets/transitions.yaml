@@ -1,0 +1,22 @@
+# Transitions exist only at scene boundaries (Scene.transition_in). At most two non-cut transition types per video.
+defaults:
+  kind: transition
+  schemaVersion: 1
+  version: '1'
+  license: LicenseRef-ideareel-original
+  source: original
+  author: ideareel
+  attribution_required: false
+  redistributable: true
+  files: []
+manifests:
+  - id: tr.cut
+    tags: [cut, hard, instant]
+    description_for_llm: Instant hard cut. Default between scenes; use for fast pacing or an abrupt topic change.
+    frames: 0
+    presentation: null
+  - id: tr.fade
+    tags: [fade, soft, crossfade]
+    description_for_llm: Soft cross-fade of about a third of a second. Use between related scenes or when time passes.
+    frames: 10
+    presentation: fade

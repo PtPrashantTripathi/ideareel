@@ -69,8 +69,54 @@ code is written. Full specs live in `docs/design/` (exported from the research a
   `ceiling_dBFS = TP_target - (-14 - I_measured) - 0.4`, clamped to `alimiter limit` in [0.0625, 0.5], re-measure, then pass 2 with
   `linear=true`. Without this, ffmpeg silently falls back to dynamic loudnorm. Fallback (unchanged): plain `volume` gain + `alimiter`.
   Always finish with `aresample=48000,apad=whole_len=N,atrim=end_sample=N` (loudnorm outputs 192 kHz; the master must be exactly N samples).
+- 2026-11-30 (SP1): **Node 26.12 stays** (Remotion 4.0.547 renders fine). **Chrome: the installed Google Chrome**
+  (`/Applications/Google Chrome.app`, 158.0.8127.37) via `browserExecutable` + `chromeMode: 'chrome-for-testing'`; no Headless Shell download.
+  Because Chrome auto-updates, golden stills record the Chrome version and are refreshed deliberately after a bump.
+  **`renderMedia` always gets `colorSpace: 'bt709'`** (default JPEG capture yields yuvj420p/full-range/bt470bg). Render/Studio/web commands need an
+  unsandboxed run (local port binding). pnpm 12 gates dependency build scripts: `esbuild` is denied (`allowBuilds`), its native binary works.
+- 2026-11-30 (SP2, supersedes the SP1 browser choice above): **the renderer browser is Remotion's pinned Chrome Headless Shell**
+  (`chromeMode: 'headless-shell'`, no `browserExecutable`; 140 MB download via `ideareel setup browser`, owner-approved). It renders the same heavy
+  scene ~9x faster than the installed Chrome (134 fps vs 14.6 fps; a 3-minute video takes ~42 s per format instead of 6.2 min). The installed Google
+  Chrome stays a documented fallback (`render.browserExecutable` = its path -> `chromeMode: 'chrome-for-testing'`), because new-headless capture has a
+  fixed ~65 ms/frame floor and does not scale with tabs. Use Remotion's default concurrency (half the threads, capped at 8: 105 fps at 8 tabs).
+  Scene complexity, resolution and image format barely move render time, so visual richness is not constrained by render speed. Goldens record the browser version.
 - 2026-11-30: `ffmpeg -filters` flag columns differ by version (3 chars before ffmpeg 9, 2 chars in 9.0.2); `doctor` recognises filters
   by their `A->A` I/O signature instead of the flag column.
+
+## M1 integration notes (2026-11-30)
+
+M1 (hand-written storyboard to two MP4s) is done: `fixtures/golden/explainer-90s` (247 words, 6 scenes) goes `new` -> `voice` -> `compile` ->
+`check` -> `render` and produces `golden-bill.16x9.mp4` (1920x1080) and `.9x16.mp4` (1080x1920): 86.2 s, 2585 frames, H.264 yuv420p bt709, AAC 48 kHz,
+-14.0 LUFS, true peak -2.4 dBTP, A/V drift 0.00 frames, all 14 final-file gates pass (the `dev-voice` gate is bypassed with `--allow-dev-voice`
+because the voice is macOS `say`). Both pictures render in about 20 s each (130 fps); the whole `render` command takes about 55 s. Editing one line
+makes `voice` print `synthesized 1, cached 19`; recompiling is byte-identical; the second format needs no synthesis or compile.
+
+What the two build agents changed relative to `docs/design/` (all accepted):
+
+- **Compiler.** Across every shot or scene boundary the gap is at least hold-out + transition + hold-in, so an authored pause can be stretched
+  (reported as the info diag `GAP_EXTENDED`); there is no "continuous cut" case, so every line sits inside exactly one shot. `ResolvedShot.contentFrom/contentTo`
+  are the SPOKEN span `[first line start, last line end)`, not the non-overlap window (the renderer computes that from the transitions: `settledFrame`).
+  `start`/`end` anchors resolve to `contentFrom` / `contentTo - 1`. A camera beat travels as `{ref: move id, target: focus}` (the beat schema has no move/focus
+  fields). The final shot ends 30 frames after the last word. Ordinal items with no authored reveal get reveals spread over the speech, at least 6 frames
+  apart (`src: 'spread'`). Caption cues come from a two-stage segmenter (hard breaks, then the fewest balanced cues that fit the format's lines x characters);
+  adjacent cues may touch. Words of a line can overlap by one frame, so the active karaoke word is "the last word with `from <= frame`".
+- **Audio.** The adaptive pre-limiter is iterative (up to 4 secant steps), because the single SP3 step left loudnorm in dynamic mode on a speech-like signal
+  whose peaks are 16.8 dB above its loudness. The utterance cache key hashes the engine fingerprint, the voice's synthesis parameters (not `gainDb`), the clean
+  display text, the spoken text, the seed and a processing version; one flat cache `<repo>/.ideareel/cache/pcm/<key>.f32 + .json`. `say` gets its text on stdin.
+  VTT text is entity-escaped. `say` only works outside the Claude Code sandbox (inside it exits 0 with an empty file; the engine detects that and says so).
+- **`AudioPlan.master`** stays `{lufs: -14, tp: -1.5}`: the delivered ceiling of the final file. The master WAV aims at -2.1 dBTP so the AAC file lands below it
+  (measured -2.4 on the golden video); the audio package uses its own constants and does not read the plan field.
+- **Renderer, known gaps.** `camera` beats (a camera move in the middle of a shot) are compiled but not drawn yet: only the shot's own camera move is
+  (M5). The timeline has no viseme data beyond a stub (M4).
+- **Chrome tile-seam noise.** About one render in a hundred of the SAME frame in a fresh browser differs from another by up to ~30 levels on the one-pixel
+  lines where Chrome's 256 px raster tiles meet (columns/rows 254k + 1), with our code unchanged and an idle machine; more often while vitest runs.
+  It is below visibility (PSNR about 83 dB; one frame, one pixel line) and survives JPEG + H.264. The purity test therefore ignores those lines and requires
+  every other pixel to match exactly (and tests its own comparator). The earlier "byte-identical PNG" wording in the plan is relaxed accordingly.
+- **CLI.** Stage commands refuse stale inputs by modification time (`facts.json` older than `storyboard.json`, `timeline.json` older than `facts.json`) and name the
+  command to run. A development voice (`say`, `fake`) fails the `dev-voice` QA gate unless `--allow-dev-voice`; the real voice arrives in M3. `render` re-masters
+  once with a lower limiter ceiling if the loudness or true-peak gate fails.
+- **Golden fixture length.** 247 words give 86.2 s with `say` (3.4 words/s) and fake facts give 92 s; Kokoro is slower (about 2.7 words/s), so expect about 105 s and
+  re-baseline the fixture and the compiler snapshot in M3.
 
 ## Verification debt (claims the integrator flagged; each is owned by a spike)
 

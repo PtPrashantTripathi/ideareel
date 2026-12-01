@@ -1,0 +1,42 @@
+# Music beds and sound effects. All procedural: scripts/gen-audio.ts synthesizes them deterministically into
+# packages/catalog/generated/audio/ (gitignored) at `pnpm catalog:build`. A user's own music goes in a gitignored
+# folder (see docs/CATALOG.md) and is never exported or committed.
+defaults:
+  schemaVersion: 1
+  version: '1'
+  license: LicenseRef-ideareel-original
+  source: original
+  author: ideareel
+  attribution_required: false
+  redistributable: true
+  files: []
+manifests:
+  - id: music.calm_1
+    kind: music
+    tags: [calm, pad, soft, background]
+    description_for_llm: Soft evolving synth pad, calm and unobtrusive. Default bed for explainers.
+    mood: calm
+    generator: pad_calm
+    file: audio/music.calm_1.wav
+    loopSeconds: 24
+  - id: sfx.pop
+    kind: sfx
+    tags: [reveal, ui, pop]
+    description_for_llm: Short soft pop. Default for an item appearing.
+    generator: pop
+    file: audio/sfx.pop.wav
+    onsetMs: 4
+  - id: sfx.whoosh
+    kind: sfx
+    tags: [transition, swipe, whoosh]
+    description_for_llm: Quick airy whoosh. Use for movement and scene changes.
+    generator: whoosh
+    file: audio/sfx.whoosh.wav
+    onsetMs: 60
+  - id: sfx.ding
+    kind: sfx
+    tags: [success, highlight, ding]
+    description_for_llm: Bright single bell ding. Use to mark a key point or a correct answer.
+    generator: ding
+    file: audio/sfx.ding.wav
+    onsetMs: 3

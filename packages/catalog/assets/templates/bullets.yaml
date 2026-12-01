@@ -1,0 +1,24 @@
+id: tpl.bullets
+kind: template
+schemaVersion: 1
+version: '1'
+family: explainer
+tags: [list, points, steps, summary, features]
+description_for_llm: Title with 2-5 short bullet points, each with an icon, revealed one by one as they are spoken.
+use_when: listing 2-5 parallel points, features, steps or causes
+avoid_when: a single big idea, a number, or a comparison of two sides
+license: LicenseRef-ideareel-original
+source: original
+author: ideareel
+attribution_required: false
+redistributable: true
+files: []
+talkingHead: false
+usesBackground: true
+avoidRepeatWithin: 1
+slots:
+  title: { kind: text, role: title, maxChars: 40, maxLines: 2 }
+  items: { kind: items, ordinal: item, min: 2, max: 5, itemMaxChars: 60, itemMaxLines: 2, icon: true }
+beatTargets: [title, item1, item2, item3, item4, item5]
+acts: [reveal, emphasize, sfx, camera]
+timing: { leadIn: 9, min: 120, tail: 15, beatTail: 24 }
