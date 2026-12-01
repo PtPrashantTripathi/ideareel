@@ -41,13 +41,13 @@ describe('requestKey', () => {
     expect(PROMPT_VERSION).not.toBe('');
     expect(requestKey(sampleRequest())).not.toBe(hashOf(sampleRequest()));
     expect(requestKey(sampleRequest())).toBe(
-      hashOf({ promptVersion: PROMPT_VERSION, model: 'claude-opus-5-5', effort: 'high', schemaHash: hashOf(SAMPLE_SCHEMA), request: sampleRequest() }),
+      hashOf({ promptVersion: PROMPT_VERSION, model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator', effort: 'high', schemaHash: hashOf(SAMPLE_SCHEMA), request: sampleRequest() }),
     );
   });
 
   it('describes a request by stage, label, model, effort and a short hash per prompt part', () => {
     const text = describeRequest(sampleRequest());
-    expect(text).toMatch(/^stage\/s1 claude-opus-5-5 effort=high maxTokens=24000 schema=[0-9a-f]{8} system\[0\]=[0-9a-f]{8} system\[1\]=[0-9a-f]{8} user\[0\]=[0-9a-f]{8} user\[1\]=[0-9a-f]{8}$/);
+    expect(text).toMatch(/^stage\/s1 bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator effort=high maxTokens=24000 schema=[0-9a-f]{8} system\[0\]=[0-9a-f]{8} system\[1\]=[0-9a-f]{8} user\[0\]=[0-9a-f]{8} user\[1\]=[0-9a-f]{8}$/);
   });
 });
 

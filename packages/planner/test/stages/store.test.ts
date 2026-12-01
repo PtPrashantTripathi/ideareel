@@ -13,7 +13,7 @@ const row = (over: Partial<LlmLogRow> = {}): LlmLogRow => ({
   label: 's1',
   mode: 'STAGE',
   attempt: 1,
-  model: 'claude-opus-5-5',
+  model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator',
   effort: 'high',
   maxTokens: 24_000,
   stopReason: 'end_turn',

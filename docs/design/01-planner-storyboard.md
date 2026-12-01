@@ -39,7 +39,7 @@ Claude plans in two constrained-JSON stages, then deterministic code takes over.
 - **Rejected:** LLM-authored ids.
 
 ### Model settings
-- **Choice:** claude-opus-5-5, output_config.effort 'high' pinned, thinking omitted (always on), no sampling params, max_tokens 32K (S1) / 24K (S2), always streamed. Effort pinned per route so cache is stable.
+- **Choice:** bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator, output_config.effort 'high' pinned, thinking omitted (always on), no sampling params, max_tokens 32K (S1) / 24K (S2), always streamed. Effort pinned per route so cache is stable.
 - **Why:** Settled stack; Opus 5.5 rejects thinking disabled and its default effort is medium, so set explicitly. Spike S10 tests medium for S2/repair. Sonnet 5.5 is a config switch.
 - **Rejected:** Switching effort per call (invalidates cache).
 
@@ -222,7 +222,7 @@ Dialogue scene:
 
 ## 7. API settings, refusals, errors
 
-One wrapper callClaude(stage, req) does everything: client.beta.messages.stream when fallbacks are enabled (betas ['server-side-fallback-2026-07-01'], fallbacks 'default'), else client.messages.stream; model claude-opus-5-5; max_tokens 32K (S1) / 24K (S2 and repair); output_config {effort:'high', format: zodOutputFormat(...)}; thinking omitted; system as blocks with cache_control. Read content by block type (thinking and fallback blocks may precede the text block).
+One wrapper callClaude(stage, req) does everything: client.beta.messages.stream when fallbacks are enabled (betas ['server-side-fallback-2026-07-01'], fallbacks 'default'), else client.messages.stream; model bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator; max_tokens 32K (S1) / 24K (S2 and repair); output_config {effort:'high', format: zodOutputFormat(...)}; thinking omitted; system as blocks with cache_control. Read content by block type (thinking and fallback blocks may precede the text block).
 
 - stop_reason checked before content. refusal: the server fallback has already run; if the final stop is still refusal, log stop_details.category, mark the scene or run failed, tell the user which scene and category, exit code 3, never silently drop a scene. A reasoning_extraction refusal means a prompt bug.
 - max_tokens: retry once with 2x max_tokens; then mark the scene failed.
@@ -363,7 +363,7 @@ Acceptance:
 ## Spikes
 
 ### S1: Does a full-size wire schema (one Layout branch per template for 14+ templates, Beat union, enums for about 60 props, 100 icons, 40 sfx, 12 bgs) compile and behave under the documented limits (24 optional, 16 union, 'Schema is too complex', 180 s compile timeout)?
-- **How:** Generate the schema from a synthetic catalog at 1x and 2x size; send a trivial scene prompt to claude-opus-5-5 via messages.stream with output_config.format; repeat 20 times; measure first-request vs later latency, usage.input_tokens (to size the injected schema text), and L2 pass rate.
+- **How:** Generate the schema from a synthetic catalog at 1x and 2x size; send a trivial scene prompt to bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator via messages.stream with output_config.format; repeat 20 times; measure first-request vs later latency, usage.input_tokens (to size the injected schema text), and L2 pass rate.
 - **Pass:** No 400; cold-start extra latency at most 30 s and warm at most 3 s; 20/20 parse; at least 95% of outputs pass catalog-ref validation first try; injected schema at most 6K tokens at 1x.
 - **If it fails:** Ladder: (1) demote icons to free strings plus Node resolver; (2) demote props and sfx; (3) replace Layout union with one generic slot list {slot, text, items[]} validated per template in Node; (4) split S2 into two calls (layout, then beats).
 
@@ -431,7 +431,7 @@ Acceptance:
 
 ## Open questions for the owner
 
-- Is an expected cost of about $1-1.5 per 90 s video acceptable with claude-opus-5-5 at effort high, or should the default be claude-sonnet-5-5 (about half the price) until the eval shows a quality gap?
+- Is an expected cost of about $1-1.5 per 90 s video acceptable with bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator at effort high, or should the default be claude-sonnet-5-5 (about half the price) until the eval shows a quality gap?
 - Should `ideareel make` pause for approval after the script stage by default, or run straight through and rely on the storyboard review step?
 - Is English-only narration acceptable for v1 (Kokoro timestamps are English-only)?
 - Do you have an ANTHROPIC_API_KEY, and do you want a hard default spend cap per run (I propose $5)?

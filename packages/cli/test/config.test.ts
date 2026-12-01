@@ -25,7 +25,7 @@ describe('loadConfig', () => {
   it('loads the committed project defaults', () => {
     const emptyHome = mkdtempSync(path.join(tmpdir(), 'ideareel-home-'));
     const { config, sources } = loadConfig({ root, home: emptyHome, env: {} });
-    expect(config.llm.model).toBe('claude-opus-5-5');
+    expect(config.llm.model).toBe('bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator');
     expect(config.llm.maxCostUsd).toBe(5);
     expect(config.llm.confirmAboveUsd).toBe(1.5);
     expect(config.duration).toMatchObject({ minS: 60, maxS: 180, defaultS: 90 });
@@ -39,8 +39,8 @@ describe('loadConfig', () => {
     const fromFile = loadConfig({ root, home, env: {} }).config;
     expect(fromFile.llm.model).toBe('claude-sonnet-5-5');
     expect(fromFile.llm.concurrency).toBe(2);
-    const fromEnv = loadConfig({ root, home, env: { IDEAREEL_MODEL: 'claude-opus-5-5', IDEAREEL_MAX_COST: '2.5' } }).config;
-    expect(fromEnv.llm.model).toBe('claude-opus-5-5');
+    const fromEnv = loadConfig({ root, home, env: { IDEAREEL_MODEL: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator', IDEAREEL_MAX_COST: '2.5' } }).config;
+    expect(fromEnv.llm.model).toBe('bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator');
     expect(fromEnv.llm.maxCostUsd).toBe(2.5);
   });
 

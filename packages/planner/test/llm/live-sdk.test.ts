@@ -47,7 +47,7 @@ function messageEvents(over: { text?: string; stopReason?: string; stopDetails?:
         id: 'msg_canned',
         type: 'message',
         role: 'assistant',
-        model: 'claude-opus-5-5',
+        model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator',
         content: [],
         stop_reason: null,
         stop_sequence: null,
@@ -103,7 +103,7 @@ describe.skipIf(blockedBySandbox)('the live client on the real SDK (canned trans
     expect(request?.headers.get('anthropic-version')).toMatch(/^\d{4}-\d\d-\d\d$/);
     expect(request?.headers.get('anthropic-beta')).toBeNull();
     expect(request?.body).toMatchObject({
-      model: 'claude-opus-5-5',
+      model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator',
       max_tokens: 24_000,
       stream: true,
       output_config: { effort: 'high', format: { type: 'json_schema', schema: SAMPLE_SCHEMA } },
@@ -123,7 +123,7 @@ describe.skipIf(blockedBySandbox)('the live client on the real SDK (canned trans
     expect(response).toMatchObject({ stopReason: 'end_turn', cached: false, fellBack: false, requestId: 'req_canned_1' });
     // the split comes from message_start, the total from message_delta: 200 + 400 = 600, nothing left over
     expect(response.usage).toEqual({ inputTokens: 120, outputTokens: 3500, cacheWrite5m: 200, cacheWrite1h: 400, cacheRead: 10_000 });
-    expect(response.usd).toBe(estimateCostUsd(response.usage, 'claude-opus-5-5'));
+    expect(response.usd).toBe(estimateCostUsd(response.usage, 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator'));
   });
 
   it('charges a cache write that only the final delta reports to the 1h TTL of the request', async () => {
@@ -148,7 +148,7 @@ describe.skipIf(blockedBySandbox)('the live client on the real SDK (canned trans
 
   it('opts in to the server-side fallback through the beta namespace and prices a fallback run from usage.iterations', async () => {
     const iterations = [
-      { type: 'message', model: 'claude-opus-5-5', input_tokens: 50, output_tokens: 10, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, cache_creation: null },
+      { type: 'message', model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator', input_tokens: 50, output_tokens: 10, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, cache_creation: null },
       { type: 'fallback_message', model: 'claude-sonnet-5-5', input_tokens: 100, output_tokens: 1000, cache_read_input_tokens: 5000, cache_creation_input_tokens: 0, cache_creation: null },
     ];
     const transport = cannedFetch(messageEvents({ text: '{"ok":true}', startUsage: { cache_read_input_tokens: 0, cache_creation: null }, deltaUsage: { cache_creation_input_tokens: 0, iterations } }));
@@ -160,7 +160,7 @@ describe.skipIf(blockedBySandbox)('the live client on the real SDK (canned trans
     expect(response.fellBack).toBe(true);
     expect(response.usage).toEqual({ inputTokens: 150, outputTokens: 1010, cacheWrite5m: 0, cacheWrite1h: 0, cacheRead: 5000 });
     const tokens = (inputTokens: number, outputTokens: number, cacheRead: number) => ({ inputTokens, outputTokens, cacheWrite5m: 0, cacheWrite1h: 0, cacheRead });
-    expect(response.usd).toBeCloseTo(estimateCostUsd(tokens(50, 10, 0), 'claude-opus-5-5') + estimateCostUsd(tokens(100, 1000, 5000), 'claude-sonnet-5-5'), 8);
+    expect(response.usd).toBeCloseTo(estimateCostUsd(tokens(50, 10, 0), 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator') + estimateCostUsd(tokens(100, 1000, 5000), 'claude-sonnet-5-5'), 8);
   });
 
   it('lets the SDK raise API errors with their status, and never puts the key in the message', async () => {

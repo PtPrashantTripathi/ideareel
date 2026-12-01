@@ -1,6 +1,6 @@
 {
   "llm": {
-    "model": "claude-opus-5-5",
+    "model": "bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator",
     "effort": "high",
     "maxCostUsd": 5,
     "confirmAboveUsd": 1.5,

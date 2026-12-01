@@ -47,9 +47,9 @@ export interface MakeOptions extends PlanCommandOptions {
   allowDevVoice: boolean;
 }
 
-/** A rough price before the first call: about $0.2 for the script plus $0.12 per scene on Opus (Sonnet is half). Replaced by measurements in M7. */
+/** A deliberately generous price before the first call (a real 9-scene run on Opus 4.5 cost $0.14): $0.30 for the script plus $0.10 per scene on Opus, Sonnet half. */
 export function estimateRunUsd(brief: Brief, model: string): number {
-  const opus = 0.2 + 0.12 * brief.budget.sceneCount;
+  const opus = 0.3 + 0.1 * brief.budget.sceneCount;
   return /sonnet/i.test(model) ? opus / 2 : opus;
 }
 

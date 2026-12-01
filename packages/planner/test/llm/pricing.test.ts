@@ -9,11 +9,11 @@ const usage: LlmUsage = { inputTokens: 1000, outputTokens: 500, cacheWrite5m: 20
 describe('pricing table', () => {
   it('is dated and holds the documented Opus 5.5 rates per million tokens', () => {
     expect(PRICING_CHECKED_ON).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(PRICING['claude-opus-5-5']).toEqual({ input: 4, output: 20, cacheWrite5m: 5, cacheWrite1h: 8, cacheRead: 0.2 });
+    expect(PRICING['bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator']).toEqual({ input: 4, output: 20, cacheWrite5m: 5, cacheWrite1h: 8, cacheRead: 0.2 });
   });
 
   it('prices Sonnet 5.5 at half of Opus 5.5 on every line', () => {
-    const opus = pricesFor('claude-opus-5-5');
+    const opus = pricesFor('bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator');
     const sonnet = pricesFor('claude-sonnet-5-5');
     expect(sonnet).toEqual({ input: 2, output: 10, cacheWrite5m: 2.5, cacheWrite1h: 4, cacheRead: 0.1 });
     for (const line of Object.keys(opus) as (keyof typeof opus)[]) expect(sonnet[line]).toBe(opus[line] / 2);
@@ -21,24 +21,24 @@ describe('pricing table', () => {
 
   it('estimates a call from all five token classes', () => {
     // (1000*4 + 500*20 + 2000*5 + 3000*8 + 4000*0.2) / 1e6
-    expect(estimateCostUsd(usage, 'claude-opus-5-5')).toBe(0.0488);
+    expect(estimateCostUsd(usage, 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator')).toBe(0.0488);
     // (1000*2 + 500*10 + 2000*2.5 + 3000*4 + 4000*0.1) / 1e6
     expect(estimateCostUsd(usage, 'claude-sonnet-5-5')).toBe(0.0244);
-    expect(estimateCostUsd(emptyUsage(), 'claude-opus-5-5')).toBe(0);
+    expect(estimateCostUsd(emptyUsage(), 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator')).toBe(0);
   });
 
   it('prices an unknown model like Opus 5.5, the safe (most expensive) default', () => {
-    expect(isKnownModel('claude-opus-5-5')).toBe(true);
+    expect(isKnownModel('bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator')).toBe(true);
     expect(isKnownModel('claude-mystery-9')).toBe(false);
     expect(pricesFor('claude-mystery-9')).toEqual(pricesFor(DEFAULT_PRICED_MODEL));
-    expect(estimateCostUsd(usage, 'claude-mystery-9')).toBe(estimateCostUsd(usage, 'claude-opus-5-5'));
+    expect(estimateCostUsd(usage, 'claude-mystery-9')).toBe(estimateCostUsd(usage, 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator'));
     // not a prototype lookup either
     expect(isKnownModel('constructor')).toBe(false);
   });
 
   it('models the cache arithmetic of the design: a 10K prefix read from cache costs 5% of writing it uncached', () => {
-    const read = estimateCostUsd({ ...emptyUsage(), cacheRead: 10_000 }, 'claude-opus-5-5');
-    const uncached = estimateCostUsd({ ...emptyUsage(), inputTokens: 10_000 }, 'claude-opus-5-5');
+    const read = estimateCostUsd({ ...emptyUsage(), cacheRead: 10_000 }, 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator');
+    const uncached = estimateCostUsd({ ...emptyUsage(), inputTokens: 10_000 }, 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator');
     expect(read / uncached).toBeCloseTo(0.05, 10);
   });
 });

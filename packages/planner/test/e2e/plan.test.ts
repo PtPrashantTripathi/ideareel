@@ -80,7 +80,7 @@ describe('plan() with a perfect model', () => {
     expect(validatePlan(storyboard, wire.brief, view).filter((d) => d.level === 'error')).toEqual([]);
     expect(storyboard.meta.provenance).toEqual({
       promptVersion: PROMPT_VERSION,
-      model: 'claude-opus-5-5',
+      model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator',
       effort: 'high',
       catalogHash: view.hash,
       schemaHash: schemas.schemaHash,
@@ -103,7 +103,7 @@ describe('plan() with a perfect model', () => {
     const { dir } = await run(wire, [{ respond: (req) => ({ json: req.stage === 'script' ? wire.script : wire.scenes[Number(req.label.slice(1)) - 1], usage, latencyMs: 25, requestId: `req_${req.label}` }) }]);
     const rows = logRows(dir);
     expect(rows).toHaveLength(7);
-    expect(rows[0]).toMatchObject({ stage: 'script', label: 'script', mode: 'SCRIPT', attempt: 1, model: 'claude-opus-5-5', effort: 'high', maxTokens: 32_000, stopReason: 'end_turn', latencyMs: 25, requestId: 'req_script', cached: false, fellBack: false });
+    expect(rows[0]).toMatchObject({ stage: 'script', label: 'script', mode: 'SCRIPT', attempt: 1, model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator', effort: 'high', maxTokens: 32_000, stopReason: 'end_turn', latencyMs: 25, requestId: 'req_script', cached: false, fellBack: false });
     expect(rows[1]).toMatchObject({ stage: 'stage', label: 's1', mode: 'STAGE', attempt: 1, maxTokens: 24_000, usage });
     expect(rows[1]?.usd).toBeCloseTo(0.004 + 0.01 + 0.0018, 8);
     expect(rows.map((r) => r.label).sort()).toEqual(['s1', 's2', 's3', 's4', 's5', 's6', 'script']);

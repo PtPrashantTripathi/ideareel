@@ -7,6 +7,7 @@ import { LLM_MODES, type LlmMode } from '../llm.ts';
 import { CliError, EXIT } from '../errors.ts';
 import { runMake, runPlan } from './plan.ts';
 import { runNew, runStatus, runValidate } from './project-commands.ts';
+import { runModels } from './models.ts';
 import { runWeb } from './web.ts';
 import { runSetupBrowser } from './setup.ts';
 import { ENGINE_IDS, runCheck, runCompile, runQaCommand, runRender, runVoice } from './stages.ts';
@@ -129,6 +130,14 @@ export function registerCommands(program: Command): void {
     .action(async (idea: string, opts: PlanOpts & { formats: string; engine?: string; render?: boolean; allowDevVoice?: boolean }) => {
       const ctx = makeContext(opts);
       await runMake(ctx, { idea, seconds: seconds(opts.seconds), style: style(opts.style), slug: opts.slug, llm: llmMode(opts.llm), model: opts.model, maxCost: opts.maxCost === undefined ? undefined : Number(opts.maxCost), yes: opts.yes === true, formats: opts.formats, engine: opts.engine, render: opts.render === true, allowDevVoice: opts.allowDevVoice === true });
+    });
+
+  program
+    .command('models')
+    .description('List the models your API key can use (free; never prints the key)')
+    .option('--json', 'machine-readable JSON-lines output')
+    .action(async (opts: { json?: boolean }) => {
+      await runModels(makeContext(opts));
     });
 
   program

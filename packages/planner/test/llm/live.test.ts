@@ -36,7 +36,7 @@ function fakeSdk(message: SdkMessage | (() => Promise<SdkMessage>), requestId: s
 
 const goodMessage = (over: Partial<SdkMessage> = {}): SdkMessage => ({
   id: 'msg_1',
-  model: 'claude-opus-5-5',
+  model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator',
   stop_reason: 'end_turn',
   stop_details: null,
   content: [{ type: 'text', text: '{"ok":true}' }],
@@ -58,7 +58,7 @@ const client = (message: SdkMessage, fallbacks: 'off' | 'default' = 'off', reque
 describe('buildLiveRequestBody', () => {
   it('maps blocks to cache_control with an explicit ttl and sets the structured-output format and effort', () => {
     const body = buildLiveRequestBody(sampleRequest(), 'off');
-    expect(body.model).toBe('claude-opus-5-5');
+    expect(body.model).toBe('bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator');
     expect(body.max_tokens).toBe(24_000);
     expect(body.system).toEqual([
       { type: 'text', text: 'RULES', cache_control: { type: 'ephemeral', ttl: '1h' } },
@@ -101,7 +101,7 @@ describe('createLiveClient', () => {
     expect(response.text).toBe('{"ok":true}');
     expect(response).toMatchObject({ stopReason: 'end_turn', cached: false, fellBack: false, requestId: 'req_fake_1' });
     expect(response.usage).toEqual({ inputTokens: 120, outputTokens: 3500, cacheWrite5m: 200, cacheWrite1h: 400, cacheRead: 10_000 });
-    expect(response.usd).toBe(estimateCostUsd(response.usage, 'claude-opus-5-5'));
+    expect(response.usd).toBe(estimateCostUsd(response.usage, 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator'));
     expect(response.latencyMs).toBeGreaterThanOrEqual(0);
     expect(response.refusalCategory).toBeUndefined();
   });
@@ -166,7 +166,7 @@ describe('createLiveClient', () => {
     expect(response.usage).toMatchObject({ inputTokens: 150, outputTokens: 1010 });
     // each attempt at its own model's rates: the serving one at the fallback model's, the declined one (model null) at the requested model's
     const tokens = (inputTokens: number, outputTokens: number) => ({ inputTokens, outputTokens, cacheWrite5m: 0, cacheWrite1h: 0, cacheRead: 0 });
-    expect(response.usd).toBeCloseTo(estimateCostUsd(tokens(100, 1000), 'claude-sonnet-5-5') + estimateCostUsd(tokens(50, 10), 'claude-opus-5-5'), 8);
+    expect(response.usd).toBeCloseTo(estimateCostUsd(tokens(100, 1000), 'claude-sonnet-5-5') + estimateCostUsd(tokens(50, 10), 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator'), 8);
   });
 
   it('does not report a fallback when no iteration was served by one', async () => {

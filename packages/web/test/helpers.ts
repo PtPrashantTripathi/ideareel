@@ -24,7 +24,7 @@ export const INFO: WebInfo = {
   engines: ['say', 'kokoro'],
   anthropicKeyPresent: true,
   limits: { minS: 60, maxS: 180, defaultS: 90 },
-  model: 'claude-opus-5-5',
+  model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator',
   maxCostUsd: 5,
   confirmAboveUsd: 1.5,
 };

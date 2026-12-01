@@ -12,6 +12,7 @@ import type { PlanOptions, PlanResult } from './types.ts';
 // plan(): the whole pipeline of the planner (docs/design/m2-interfaces.md section 3):
 //   S0 brief (given) -> S1 script -> S2 staging (scene 1 first, then the rest at `concurrency`) -> assemble -> validate -> autofix
 //   -> scoped repair -> write storyboard.json, storyboard.md and report.json (brief.json, script.json and llm.jsonl are written on the way).
+// A script that is off the word budget is only a warning here: the real length is measured after the voice and the fit loop corrects it.
 // Outcomes: 'ok'; 'needs_attention' (a storyboard is written, errors remain, edit it by hand); 'stopped' (stopAfter); 'failed' (the
 // model never gave a usable script). A refusal, the cost cap, an API failure or an abort end the run with an exception AFTER
 // report.json (and, once there is a storyboard, the best one so far) has been written.
@@ -27,7 +28,7 @@ function withFinalCost(storyboard: Storyboard, run: Run): Storyboard {
  */
 function finalDiags(earlier: readonly PlannerDiag[], assessment: Assessment): PlannerDiag[] {
   const notes = earlier.filter((d) => d.level === 'info');
-  return dedupeDiags([...notes, ...settleDiags([...earlier.filter((d) => d.level !== 'info'), ...assessment.diags])]);
+  return dedupeDiags([...notes, ...settleDiags([...earlier.filter((d) => d.level !== 'info'), ...assessment.diags], ['L5_WORDS_TOTAL'])]);
 }
 
 function conclude(run: Run, state: RepairState, assessment: Assessment, earlier: readonly PlannerDiag[]): PlanResult {

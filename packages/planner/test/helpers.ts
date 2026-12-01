@@ -39,7 +39,7 @@ export function sampleRequest(overrides: Partial<LlmRequest> = {}): LlmRequest {
       { text: 'STAGE s1', cache: null },
     ],
     jsonSchema: SAMPLE_SCHEMA,
-    model: 'claude-opus-5-5',
+    model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator',
     effort: 'high',
     maxTokens: 24_000,
     ...overrides,
@@ -87,7 +87,7 @@ export const FIXED_NOW = (): Date => new Date('2026-11-30T12:00:00.000Z');
 
 export const PROVENANCE: Provenance = {
   promptVersion: 'fixture',
-  model: 'claude-opus-5-5',
+  model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator',
   effort: 'high',
   catalogHash: 'fixture',
   schemaHash: 'fixture',
@@ -139,7 +139,7 @@ export function perfectHandlers(wire: Pick<WireFixture, 'script' | 'scenes'>): S
 }
 
 export function planOptions(over: Partial<PlanOptions> & Pick<PlanOptions, 'brief' | 'llm' | 'projectDir'>): PlanOptions {
-  return { view: realCatalog().view, model: 'claude-opus-5-5', effort: 'high', maxCostUsd: 5, concurrency: 3, now: FIXED_NOW, ...over };
+  return { view: realCatalog().view, model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator', effort: 'high', maxCostUsd: 5, concurrency: 3, now: FIXED_NOW, ...over };
 }
 
 /** The storyboard without what legitimately differs between two runs (provenance), for comparing outputs. */

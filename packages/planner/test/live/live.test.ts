@@ -34,7 +34,7 @@ describe.skipIf(!enabled)('the real Anthropic API (IDEAREEL_LIVE=1)', () => {
         { text: buildSceneTask(plannedFacts(wire.script, 1), { mode: 'STAGE' }), cache: null },
       ],
       jsonSchema: schemas.sceneJsonSchema,
-      model: 'claude-opus-5-5',
+      model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator',
       effort: 'low',
       maxTokens: 16_000,
     };

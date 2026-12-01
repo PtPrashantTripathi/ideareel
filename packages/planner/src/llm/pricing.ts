@@ -18,13 +18,13 @@ export interface ModelPrices {
 }
 
 export const PRICING: Readonly<Record<string, ModelPrices>> = {
-  'claude-opus-5-5': { input: 4, output: 20, cacheWrite5m: 5, cacheWrite1h: 8, cacheRead: 0.2 },
+  'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator': { input: 4, output: 20, cacheWrite5m: 5, cacheWrite1h: 8, cacheRead: 0.2 },
   // Sonnet 5.5 costs half of Opus 5.5 on every line of the table.
   'claude-sonnet-5-5': { input: 2, output: 10, cacheWrite5m: 2.5, cacheWrite1h: 4, cacheRead: 0.1 },
 };
 
 /** Unknown models are priced like Opus 5.5: the most expensive documented model, so the cost cap errs on the safe side. */
-export const DEFAULT_PRICED_MODEL = 'claude-opus-5-5';
+export const DEFAULT_PRICED_MODEL = 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator';
 
 export function isKnownModel(model: string): boolean {
   return Object.hasOwn(PRICING, model);

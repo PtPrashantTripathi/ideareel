@@ -111,7 +111,7 @@ describe('the requests the page makes', () => {
     const h = harness();
     makeProject(h.root, SLUG, { 'timeline.json': '{"totalFrames":2585}', 'out/golden-bill.16x9.mp4': 'v', 'out/golden-bill.9x16.mp4': 'v' });
     const state = bodyJson(await h.get('/api/state'));
-    expect(state.info).toMatchObject({ anthropicKeyPresent: true, model: 'claude-opus-5-5', maxCostUsd: 5, engines: ['say', 'kokoro'] });
+    expect(state.info).toMatchObject({ anthropicKeyPresent: true, model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator', maxCostUsd: 5, engines: ['say', 'kokoro'] });
     const [project] = bodyJson(await h.get('/api/projects')).projects as Record<string, unknown>[];
     expect(project).toMatchObject({ slug: SLUG, title: 'How a Bill Becomes Law', idea: 'how a bill becomes law', actualSeconds: 2585 / 30, runId: null });
     expect(Object.keys((project as { stages: object }).stages).sort()).toEqual(['compile', 'render', 'storyboard', 'voice']);

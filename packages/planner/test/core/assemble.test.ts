@@ -21,7 +21,7 @@ import { briefFor, codesOf, errorsOf, gallery, golden, goldenEraView, schemas, v
 // assembleStoryboard, its inverse storyboardToWire, sceneHash, sceneContextFor. The round trip is the acceptance test of the core:
 // golden -> wire -> JSON text -> parse -> validate -> assemble gives back the golden, except provenance and hashes.
 
-const provenance: Provenance = { promptVersion: 'v1', model: 'claude-opus-5-5', effort: 'high', catalogHash: 'abc', schemaHash: 'def', costUsd: 1.23, createdAt: '2026-11-30T12:00:00Z' };
+const provenance: Provenance = { promptVersion: 'v1', model: 'bedrock-claude-opus-4-5-20251101-v1:nsm-growth-simulator', effort: 'high', catalogHash: 'abc', schemaHash: 'def', costUsd: 1.23, createdAt: '2026-11-30T12:00:00Z' };
 
 /**
  * The storyboard in the planner's canonical form. The hand-written goldens carry empty `actors: []` and `props: []` on layouts whose
